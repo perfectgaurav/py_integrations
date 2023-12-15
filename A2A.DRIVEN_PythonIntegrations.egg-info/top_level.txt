@@ -1,5 +1,0 @@
-Project_FlatFiles
-Project_Non_Relational_Database
-Project_PowerBI
-Project_Relational_Database
-Reporter_Config
