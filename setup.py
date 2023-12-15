@@ -5,7 +5,7 @@ from setuptools import setup, find_packages
 
 setup(  # to setup customized_report
     name='A2A.DRIVEN_PythonIntegrations',
-    author='sanyam.gupta@nagarro.com',
+    author='Nagarro',
     version='1.0.0',
     packages=find_packages(),
     include_package_data=True,
