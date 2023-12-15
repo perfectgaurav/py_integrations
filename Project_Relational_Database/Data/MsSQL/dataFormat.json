@@ -1,0 +1,60 @@
+{
+  "dbType": "MSSQL",
+  "format": [
+    {
+      "e_Mail":
+        {
+          "schema": "person",
+          "table_name": "emailaddress",
+          "column": "emailaddress",
+          "email_domain": null
+        }
+    },
+    {
+      "date_time":
+        {
+          "schema": "humanresources",
+          "table_name": "employee",
+          "column": "birthdate",
+          "date_time_format": "%Y-%m-%d"
+        }
+    },
+    {
+      "phone_number":
+        {
+          "schema": "person",
+          "table_name": "personphone",
+          "column": "phonenumber"
+        }
+    },
+    {
+      "credit_debit_card": [
+        {
+          "schema": "sales",
+          "table_name": "creditcard",
+          "column": "cardnumber"
+        }
+      ]
+    },
+    {
+      "number_validation": {
+        "schema": "humanresources",
+        "table_name": "employee",
+        "column": "nationalidnumber",
+        "precision": "2"
+      }
+    },
+    {
+      "sequence_generator": {
+        "schema": "person",
+        "table_name": "businessentity",
+        "columns": "businessentityid",
+        "range_start": 1,
+        "range_upto": 100000,
+        "prefix": "",
+        "padlength": 0
+      }
+    }
+
+  ]
+}

@@ -1,0 +1,25 @@
+source_query,target_query
+"select BusinessEntityID,Full_name,EmailAddress,Address,phone_number,AddressTypeName from (
+select p.BusinessEntityID,CONCAT(firstname,' ', MiddleName,' ',LastName) as Full_Name,
+e.EmailAddress ,replace(phonenumber,RIGHT(PhoneNumber,5),'*****') phone_number,
+concat(ad.addressline1,',',City,',',StateProvinceID,',',PostalCode)
+ as Address,
+Case 
+when add_type.AddressTypeID='1' then 'Billing'
+when add_type.AddressTypeID='2' then 'Home'
+when add_type.AddressTypeID='3'then 'Main Office'
+when add_type.AddressTypeID='4'	then 'Primary'
+when add_type.AddressTypeID='5' then 'Shipping'
+when add_type.AddressTypeID='6' then 'Archive'
+else 'Other'
+end as AddressTypeName,
+ dense_rank() over(partition by en_add.BusinessEntityID order by ad.AddressID) AS Ran,
+dense_rank()over (partition by e.BusinessEntityID order by e.emailaddressid )r
+
+from Person.Person p 
+left join Person.EmailAddress e on e.BusinessEntityID=p.BusinessEntityID
+left join person.PersonPhone ph on ph.BusinessEntityID=p.BusinessEntityID
+left join person.BusinessEntityAddress en_add on en_add.BusinessEntityID=p.BusinessEntityID
+left join person.AddressType add_type on en_add.AddressID=add_type.AddressTypeID
+left join person.Address ad on ad.AddressID=en_add.AddressID
+) aa where r=1 and ran=1 order by 1;",select * from dbo.Person_target order by 1;

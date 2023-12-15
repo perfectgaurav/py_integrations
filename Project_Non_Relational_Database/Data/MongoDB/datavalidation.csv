@@ -1,0 +1,2 @@
+relational_db_query,database,collection,source_columns,migrated_columns
+select * from dbo.person_target,DB1,person_target_new,"BusinessEntityID, FULL_NAME, EmailAddress, Address, phone_number, AddressTypeName","BusinessEntityID, FULL_NAME, EmailAddress, Address, phone_number, AddressTypeName"

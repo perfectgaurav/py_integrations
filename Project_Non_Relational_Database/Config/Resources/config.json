@@ -1,0 +1,29 @@
+{
+  "connection": {
+    "username": "",
+    "password": "",
+    "host_name": "localhost",
+    "port_number": "27017"
+  },
+   "MSSQL": {
+    "driver": "SQL Server",
+    "server": "IN-6VC3GK3",
+    "database": "AdventureWorks2019",
+    "password": "",
+    "username": ""
+  },
+  "MySQL": {
+    "host": "localhost",
+    "database": "person",
+    "password": "root",
+    "username": "root",
+    "port": "3306"
+  },
+  "PostGres": {
+    "port": "5432",
+    "host": "localhost",
+    "user": "postgres",
+    "password": "root",
+    "database": "adventureworks"
+  }
+}

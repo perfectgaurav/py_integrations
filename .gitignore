@@ -1,0 +1,12 @@
+*.log
+.pytest_cache
+.idea
+__pycache__
+a2aDriven.egg-info
+.log
+archive
+Report
+Reports
+Project_FlatFiles_Data.egg-info
+build
+*.zip

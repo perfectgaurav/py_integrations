@@ -1,0 +1,5 @@
+{
+  "target_db": "MSSQL",
+  "file_path": "Project_FlatFiles\\Data\\person_target_json.json",
+  "query": "select * from Person_target order by BusinessEntityID;"
+}
