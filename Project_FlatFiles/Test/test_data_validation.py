@@ -1,5 +1,5 @@
 import pytest
-from Client.client_flatfile.validators_flat_file_test.data_validation import DataValidation
+from Client.client_flatfile.validators_flat_file.data_validator import DataValidation
 from Core.Util.file_reader import pandas_excel_data, read_parquet_data, read_file
 from Core.Util.file_reader import pandas_json_data
 from Core.Util.file_reader import xml_data

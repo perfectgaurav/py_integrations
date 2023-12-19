@@ -1,8 +1,8 @@
 import jsonpath_ng
 import pytest
 
-from Client.client_flatfile.validators_flat_file_test.flatfile_validation import FlatFileValidator
-from Client.client_flatfile.validators_flat_file_test.xml_meta_data_validator import XmlMetaDataValidator
+from Client.client_flatfile.validators_flat_file.flatfile_validation import FlatFileValidator
+from Client.client_flatfile.validators_flat_file.xml_meta_data_validator import XmlMetaDataValidator
 from Core.Util.file_reader import read_file, get_absolute
 from Project_FlatFiles.Test.base_class import BaseClass
 

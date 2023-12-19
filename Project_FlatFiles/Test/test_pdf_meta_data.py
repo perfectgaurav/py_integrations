@@ -1,7 +1,7 @@
 import pytest
 import jsonpath_ng
 from Project_FlatFiles.Test.base_class import BaseClass
-from Client.client_flatfile.validators_flat_file_test.pdf_meta_data_validator import \
+from Client.client_flatfile.validators_flat_file.pdf_meta_data_validator import \
     PdfMetaDataValidator
 
 
