@@ -4,16 +4,20 @@ import pytest
 from Core.Util.file_reader import get_absolute_framework
 from Reporter.customize_reporter.create_report import CreateReport
 from Reporter.email_reporter.mail_reporter import EMailReporter
+from Reporter.rally_reporter.rally_reporter import RallyReport
 from Reporter.slack_reporter.report_slack import SlackReport
 from allure_commons.types import AttachmentType
 from Reporter.teams_report.client_teams import TeamsReport
 from Reporter.jira_bug_logging.jira_reporter import JiraReport
 from Reporter.jira_bug_logging.Config.jira_config import JiraConfiguration
 from Reporter_Config.config import ReporterConfiguration
+from Reporter.results_in_DB.Config.db_config import DBConfiguration
+from Reporter.results_in_DB.DB_reporter import DBReporter
 
 # Initialize configuration
 jira_config = JiraConfiguration()
 reporter_config = ReporterConfiguration()
+db_config = DBConfiguration()
 
 
 # Hook to capture test results and store them
@@ -86,6 +90,16 @@ def pytest_sessionfinish(session):
                              passed=len(passed_test_name),
                              failed=len(failed_test_name),
                              skipped=len(skipped_test_case_name))
+
+    dbtype = db_config.json_config("db_type")
+    database_config = db_config.json_config(f"{dbtype}")
+    database_reporter = DBReporter(database_type=dbtype)
+    database_reporter.check_and_create_database(database_name=database_config['database'],
+                                                total_test_cases=total_amount, passed=len(passed_test_name),
+                                                failed=len(failed_test_name), skipped=len(skipped_test_case_name),
+                                                test_case_name=[result.head_line for result in session.results.values()],
+                                                result=[result.outcome for result in session.results.values()],
+                                                start_execution=start_date, end_execution=end_date)
 
 
 # Function to summarize the test results and attach them to Allure report
@@ -160,14 +174,14 @@ def summarize_result(results):
                                   injected_phase=jira_config['injected_phase']
                                   )
 
-    # rally_config = reporter_config.json_config("rally_config")
-    # rally_report = RallyReport()
-    # rally_report.create_rally_issue(results=results,
-    #                                 server=rally_config['server'],
-    #                                 user=rally_config['user'],
-    #                                 password=rally_config['password'],
-    #                                 api_key=rally_config['api_key'],
-    #                                 workspace=rally_config['workspace'],
-    #                                 project=rally_config['project'],
-    #                                 priority=rally_config['priority'],
-    #                                 severity=rally_config['severity'])
+    rally_config = reporter_config.json_config("rally_config")
+    rally_report = RallyReport()
+    rally_report.create_rally_issue(results=results,
+                                    server=rally_config['server'],
+                                    user=rally_config['user'],
+                                    password=rally_config['password'],
+                                    api_key=rally_config['api_key'],
+                                    workspace=rally_config['workspace'],
+                                    project=rally_config['project'],
+                                    priority=rally_config['priority'],
+                                    severity=rally_config['severity'])

@@ -1,4 +1,26 @@
 {
+  "db_type": "MSSQL",
+  "PostGres": {
+    "port": "5432",
+    "host": "localhost",
+    "user": "postgres",
+    "password": "root",
+    "database": "adventureworks"
+  },
+  "MSSQL": {
+    "driver": "SQL Server",
+    "server": "IN-6VC3GK3",
+    "database": "TestResults",
+    "password": "",
+    "username": ""
+  },
+  "MySQL": {
+    "host": "localhost",
+    "database": "person",
+    "password": "root",
+    "username": "root",
+    "port": "3306"
+  },
   "teams_config": {
     "teams_report_url": "https://nagarro.webhook.office.com/webhookb2/6503dc1d-2a59-40ed-857b-cfc4dce5ab5c@a45fe71a-f480-4e42-ad5e-aff33165aa35/IncomingWebhook/6d20bdfe53654d48874570123ed111ed/4ce1adff-e1f2-48f2-8a1f-d51ec86d23ca"
   },
@@ -7,11 +29,11 @@
     "slack_channel": "C0693J651V2"
   },
   "email_config": {
-"sender_email":"sanyamnagarro@outlook.com",
-  "sender_password":"Testemail@123",
-  "recipient_email":"mr.mohitsharma@hotmail.com",
-  "smtp_server": "smtp.office365.com",
-  "smtp_port":"587"
+    "sender_email": "sanyamnagarro@outlook.com",
+    "sender_password": "Testemail@123",
+    "recipient_email": "sanyamgupta297@gmail.com",
+    "smtp_server": "smtp.office365.com",
+    "smtp_port": "587"
   },
   "jira_config": {
     "jira_report_url": "https://jira.nagarro.com/",
