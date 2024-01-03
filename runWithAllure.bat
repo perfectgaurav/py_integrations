@@ -1,4 +1,3 @@
-call .\venv\Scripts\activate
 pytest -v --color=no Project_Relational_Database/Test/test_meta_data.py --alluredir=./Reports/Allure/allure-results
 pytest -v --color=no Project_Relational_Database/Test/test_data_format.py --alluredir=./Reports/Allure/allure-results
 pytest -v --color=no Project_Relational_Database/Test/test_scd.py --alluredir=./Reports/Allure/allure-results
