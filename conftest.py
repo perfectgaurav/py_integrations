@@ -3,9 +3,9 @@ import allure
 import pytest
 from Core.Util.file_reader import get_absolute_framework
 from Reporter.customize_reporter.create_report import CreateReport
-from Reporter.email_reporter.email_reporter import EMailReporter
+from Reporter.email_reporter.mail_reporter import EMailReporter
 from Reporter.rally_reporter.rally_reporter import RallyReport
-from Reporter.email_reporter.email_reporter import EMailReporter
+from Reporter.email_reporter.mail_reporter import EMailReporter
 from Reporter.rally_reporter.rally_reporter import RallyReport
 from Reporter.slack_reporter.report_slack import SlackReport
 from allure_commons.types import AttachmentType
