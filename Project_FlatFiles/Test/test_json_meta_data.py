@@ -25,7 +25,7 @@ class TestJsonMetaData(BaseClass):
 
     @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
     def test_json_data_validation(self, database_connection):
-        json_data = jsonpath_ng.parse(f"$.flat_file[*].json [*]").find(self.json_data)
+        json_data = jsonpath_ng.parse("$.flat_file[*].json [*]").find(self.json_data)
         for data in json_data:
             self.flat_file_validator.validate_data(database_obj=database_connection,
                                                    table_name=data.value['target_table'],
@@ -34,7 +34,7 @@ class TestJsonMetaData(BaseClass):
 
     @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
     def test_json_data_count_validation(self, database_connection):
-        json_data = jsonpath_ng.parse(f"$.flat_file[*].json [*]").find(self.json_data)
+        json_data = jsonpath_ng.parse("$.flat_file[*].json [*]").find(self.json_data)
         for data in json_data:
             self.flat_file_validator.validate_count(database_obj=database_connection,
                                                     table_name=data.value['target_table'],

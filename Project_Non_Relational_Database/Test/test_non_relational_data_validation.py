@@ -14,13 +14,13 @@ class TestNonRelationalDataValidation(BaseClass):
     data_validation = read_file('Project_Non_Relational_Database\\Data\\MongoDB\\dataValidation.json')
     database_type = data_validation['database_type']
     data_list_csv = read_file("Project_Non_Relational_Database\\Data\\MongoDB\\datavalidation.csv",
-                              return_csv_Dictionaries=True)
+                              return_csv_dictionaries=True)
 
     @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
     @pytest.mark.parametrize("data_validation", [data_validation])
     def test_source_target_validation_using_json(self, database_connection, data_validation):
         mongo_connection, relational_connection = database_connection
-        data_list = jsonpath_ng.parse(f"$.data_validation[*]").find(data_validation)
+        data_list = jsonpath_ng.parse("$.data_validation[*]").find(data_validation)
         for data in data_list:
             self.data_validation.mongodb_data_validation(relational_database_obj=relational_connection,
                                                          relational_database_query=data.value['relational_db_query'],

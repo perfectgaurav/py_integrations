@@ -7,7 +7,7 @@ from Core.Util.logger_helper import setup_logging
 from Project_PowerBI.config.config import Configuration
 
 
-class BaseClass():
+class BaseClass:
     # Create a Configuration instance
     config = Configuration()
 

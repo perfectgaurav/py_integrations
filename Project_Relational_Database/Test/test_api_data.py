@@ -19,7 +19,7 @@ class TestAPIData(BaseClass):
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
     def test_API_Data_validation(self, database_connection_source):
         # Parse the 'input_data' using JSONPath to get a list of data validation objects
-        data_list = jsonpath_ng.parse(f"$.table_data[*]").find(self.input_data)
+        data_list = jsonpath_ng.parse("$.table_data[*]").find(self.input_data)
         # Iterate through the list of data validation objects
         for table in data_list:
             # Call the 'data_validation_json' method for each data validation object
