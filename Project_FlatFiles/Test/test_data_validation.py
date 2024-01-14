@@ -1,5 +1,5 @@
 import pytest
-from Client.client_flatfile.validators_flat_file.flat_file_data_validator_using_df import FlatFileDataValidationUsingDF
+from Client.client_flatfile.validators_flat_file.data_validator_using_df import FlatFileDataValidationUsingDF
 from Core.Util.file_reader import read_file
 from Project_FlatFiles.Test.base_class import BaseClass
 

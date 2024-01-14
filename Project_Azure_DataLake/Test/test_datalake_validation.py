@@ -1,7 +1,6 @@
 import pytest
-from Client.client_azure.validators.datalake_validator import DataLakeDataValidator
+from Client.client_azure.validators.data_validator import DataLakeDataValidator
 from Core.Util.file_reader import read_file
-
 from Project_Azure_DataLake.Test.base_class import BaseClass
 
 

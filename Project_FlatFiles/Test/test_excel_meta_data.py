@@ -1,6 +1,6 @@
 import pytest
 import jsonpath_ng
-from Client.client_flatfile.validators_flat_file.flatfile_validation import FlatFileValidator
+from Client.client_flatfile.validators_flat_file.data_validator import FlatFileValidator
 from Core.Util.file_reader import read_file
 from Project_FlatFiles.Test.base_class import BaseClass
 from Client.client_flatfile.validators_flat_file.excel_meta_data_validator import ExcelMetaDataValidator
