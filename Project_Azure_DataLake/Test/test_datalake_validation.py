@@ -15,7 +15,7 @@ class TestDatalake(BaseClass):
     @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
     def test_datalake_validation(self, database_connection):
         for table in self.datalake_input['tables']:
-            self.datalake_validator.download_file_and_validate(azure_service_client= self.data_lake_connection,
+            self.datalake_validator.validate(azure_service_client= self.data_lake_connection,
                                                                file_system_name=table["file_system_name"],
                                                                directory_name=table["directory_name"],
                                                                file_name=table["file_name"],
