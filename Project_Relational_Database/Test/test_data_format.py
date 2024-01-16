@@ -17,7 +17,7 @@ class TestDataFormat(BaseClass):
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
     def test_date_validation(self, database_connection_source):
         # Find date columns in the data_format using JSONPath
-        date_column_list = jsonpath_ng.parse(f"$.format[*].date_time[*]").find(self.data_format)
+        date_column_list = jsonpath_ng.parse("$.format[*].date_time[*]").find(self.data_format)
 
         # Iterate over the date columns and perform date and time validation
         for column in date_column_list:
@@ -32,7 +32,7 @@ class TestDataFormat(BaseClass):
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
     def test_creditDebitCard_validation(self, database_connection_source):
         # Find credit/debit card columns in the data_format using JSONPath
-        date_column_list = jsonpath_ng.parse(f"$.format[*].credit_debit_card[*]").find(self.data_format)
+        date_column_list = jsonpath_ng.parse("$.format[*].credit_debit_card[*]").find(self.data_format)
 
         # Iterate over the credit/debit card columns and perform validation
         for column in date_column_list:
@@ -45,7 +45,7 @@ class TestDataFormat(BaseClass):
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
     def test_email_validation(self, database_connection_source):
         # Find email columns in the data_format using JSONPath
-        date_column_list = jsonpath_ng.parse(f"$.format[*].e_Mail[*]").find(self.data_format)
+        date_column_list = jsonpath_ng.parse("$.format[*].e_Mail[*]").find(self.data_format)
 
         # Iterate over the email columns and perform validation
         for column in date_column_list:
@@ -58,7 +58,7 @@ class TestDataFormat(BaseClass):
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
     def test_phone_number_validation(self, database_connection_source):
         # Find phone number columns in the data_format using JSONPath
-        date_column_list = jsonpath_ng.parse(f"$.format[*].phone_number[*]").find(self.data_format)
+        date_column_list = jsonpath_ng.parse("$.format[*].phone_number[*]").find(self.data_format)
 
         # Iterate over the phone number columns and perform validation
         for column in date_column_list:
@@ -70,7 +70,7 @@ class TestDataFormat(BaseClass):
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
     def test_number_format_validation(self, database_connection_source):
         # Find number validation columns in the data_format using JSONPath
-        numbers_list = jsonpath_ng.parse(f"$.format[*].number_validation[*]").find(self.data_format)
+        numbers_list = jsonpath_ng.parse("$.format[*].number_validation[*]").find(self.data_format)
 
         # Iterate over numbers and perform format validation
         for column in numbers_list:
@@ -83,7 +83,7 @@ class TestDataFormat(BaseClass):
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
     def test_sequence_generator_validation(self, database_connection_source):
         # Find sequence columns in the data_format using JSONPath
-        data_list = jsonpath_ng.parse(f"$.format[*].sequence_generator[*]").find(self.data_format)
+        data_list = jsonpath_ng.parse("$.format[*].sequence_generator[*]").find(self.data_format)
 
         # Iterate over the sequence columns and perform validation
         for column in data_list:

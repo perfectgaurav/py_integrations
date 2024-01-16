@@ -1,7 +1,8 @@
-from Client.client_relational_database.validators.base_validator import BaseValidator
 from Client.client_selenium.get_locator import GetLocator
-from Core.Util.validate import assert_equals
+from Core.Util.validate import assert_equals, BaseValidator
 from Project_PowerBI.test.base_class import BaseClass
+
+REPORT_VALIDATION_FAILED = "Reports Validation Failed"
 
 
 def convert_string_numbers_to_int(numbers_string):
@@ -53,88 +54,88 @@ class SocialMediaPage(BaseValidator):
         impressions_view_expected = database_obj.get_record(query)
         impressions_view_actual = convert_string_numbers_to_int(self.instagram_total_impressions())
         result = assert_equals(impressions_view_actual, impressions_view_expected[0],
-                               f"Reports Validation Failed")
+                               REPORT_VALIDATION_FAILED)
         self.log_result(result=result,
                         expected=impressions_view_expected[0],
                         actual=impressions_view_actual,
-                        error_log=f"Instagram Total Impressions Validation unsuccessful")
+                        error_log="Instagram Total Impressions Validation unsuccessful")
 
     def validate_twitter_total_impressions(self, database_obj, query):
         impressions_view_expected = database_obj.get_record(query)
         impressions_view_actual = convert_string_numbers_to_int(self.twitter_total_impressions())
         result = assert_equals(impressions_view_actual, impressions_view_expected[0],
-                               f"Reports Validation Failed")
+                               REPORT_VALIDATION_FAILED)
         self.log_result(result=result,
                         expected=impressions_view_expected[0],
                         actual=impressions_view_actual,
-                        error_log=f"Twitter Total Impressions Validation unsuccessful")
+                        error_log="Twitter Total Impressions Validation unsuccessful")
 
     def validate_facebook_total_impressions(self, database_obj, query):
         impressions_view_expected = database_obj.get_record(query)
         impressions_view_actual = convert_string_numbers_to_int(self.facebook_total_impressions())
         result = assert_equals(impressions_view_actual, impressions_view_expected[0],
-                               f"Reports Validation Failed")
+                               REPORT_VALIDATION_FAILED)
         self.log_result(result=result,
                         expected=impressions_view_expected[0],
                         actual=impressions_view_actual,
-                        error_log=f"Facebook Total ImpressionsValidation unsuccessful")
+                        error_log="Facebook Total ImpressionsValidation unsuccessful")
 
     def validate_instagram_comments_impressions(self, database_obj, query):
         impressions_view_expected = database_obj.get_record(query)
         impressions_view_actual = convert_string_numbers_to_int(self.instagram_comments_impressions())
         result = assert_equals(impressions_view_actual, impressions_view_expected[0],
-                               f"Reports Validation Failed")
+                               REPORT_VALIDATION_FAILED)
         self.log_result(result=result,
                         expected=impressions_view_expected[0],
                         actual=impressions_view_actual,
-                        error_log=f"Instagram Comments Impressions Validation unsuccessful")
+                        error_log="Instagram Comments Impressions Validation unsuccessful")
 
     def validate_instagram_story_opens_impressions(self, database_obj, query):
         impressions_view_expected = database_obj.get_record(query)
         impressions_view_actual = convert_string_numbers_to_int(self.instagram_story_opens_impressions())
         result = assert_equals(impressions_view_actual, impressions_view_expected[0],
-                               f"Reports Validation Failed")
+                               REPORT_VALIDATION_FAILED)
         self.log_result(result=result,
                         expected=impressions_view_expected[0],
                         actual=impressions_view_actual,
-                        error_log=f"Instagram Story Opens Impressions Validation unsuccessful")
+                        error_log="Instagram Story Opens Impressions Validation unsuccessful")
 
     def validate_facebook_post_engagements_impressions(self, database_obj, query):
         impressions_view_expected = database_obj.get_record(query)
         impressions_view_actual = convert_string_numbers_to_int(self.facebook_post_engagements_impressions())
         result = assert_equals(impressions_view_actual, impressions_view_expected[0],
-                               f"Reports Validation Failed")
+                               REPORT_VALIDATION_FAILED)
         self.log_result(result=result,
                         expected=impressions_view_expected[0],
                         actual=impressions_view_actual,
-                        error_log=f"Facebook Post Engagements Impressions Validation unsuccessful")
+                        error_log="Facebook Post Engagements Impressions Validation unsuccessful")
 
     def validate_instagram_likes_impressions(self, database_obj, query):
         impressions_view_expected = database_obj.get_record(query)
         impressions_view_actual = convert_string_numbers_to_int(self.instagram_likes_impressions())
         result = assert_equals(impressions_view_actual, impressions_view_expected[0],
-                               f"Reports Validation Failed")
+                               REPORT_VALIDATION_FAILED)
         self.log_result(result=result,
                         expected=impressions_view_expected[0],
                         actual=impressions_view_actual,
-                        error_log=f"Instagram Likes Impressions Validation unsuccessful")
+                        error_log="Instagram Likes Impressions Validation unsuccessful")
 
     def validate_twitter_total_engagements_impressions(self, database_obj, query):
         impressions_view_expected = database_obj.get_record(query)
         impressions_view_actual = convert_string_numbers_to_int(self.twitter_total_engagements_impressions())
         result = assert_equals(impressions_view_actual, impressions_view_expected[0],
-                               f"Reports Validation Failed")
+                               REPORT_VALIDATION_FAILED)
         self.log_result(result=result,
                         expected=impressions_view_expected[0],
                         actual=impressions_view_actual,
-                        error_log=f"Twitter Total Engagements Impressions Validation unsuccessful")
+                        error_log="Twitter Total Engagements Impressions Validation unsuccessful")
 
     def validate_facebook_videos_views_impressions(self, database_obj, query):
         impressions_view_expected = database_obj.get_record(query)
         impressions_view_actual = convert_string_numbers_to_int(self.facebook_videos_views_impressions())
         result = assert_equals(impressions_view_actual, impressions_view_expected[0],
-                               f"Reports Validation Failed")
+                               REPORT_VALIDATION_FAILED)
         self.log_result(result=result,
                         expected=impressions_view_expected[0],
                         actual=impressions_view_actual,
-                        error_log=f"Facebook Videos Views Impressions Validation unsuccessful")
+                        error_log="Facebook Videos Views Impressions Validation unsuccessful")

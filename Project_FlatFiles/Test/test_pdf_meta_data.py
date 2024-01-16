@@ -19,7 +19,7 @@ class TestMetaData(BaseClass):
 
     # Test to validate file properties
     def test_file_properties(self):
-        data_list = jsonpath_ng.parse(f"$.format[*].file_properties[*]").find(self.pdf_meta_data)
+        data_list = jsonpath_ng.parse("$.format[*].file_properties[*]").find(self.pdf_meta_data)
         for data in data_list:
             self.pdf_meta_data_validator.validate_pdf_properties(file_path=self.pdf_file_path,
                                                                  Title=data.value['title'],

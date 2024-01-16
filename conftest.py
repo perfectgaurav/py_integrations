@@ -4,11 +4,11 @@ import pytest
 from Core.Util.file_reader import get_absolute_framework
 from Reporter.customize_reporter.create_report import CreateReport
 from Reporter.email_reporter.email_reporter import EMailReporter
+from Reporter.jira_bug_reporter.jira_reporter import JiraReport
 from Reporter.rally_reporter.rally_reporter import RallyReport
-from Reporter.slack_reporter.report_slack import SlackReport
+from Reporter.slack_reporter.slack_reporter import SlackReport
+from Reporter.teams_reporter.teams_reporter import TeamsReport
 from allure_commons.types import AttachmentType
-from Reporter.teams_report.client_teams import TeamsReport
-from Reporter.jira_bug_logging.jira_reporter import JiraReport
 from Reporter_Config.config import ReporterConfiguration
 
 # Initialize the reporter configuration
@@ -17,15 +17,15 @@ reporter_config = ReporterConfiguration()
 # Initialize various reporter objects
 customized_report = CreateReport()
 teams_report = TeamsReport(
-    ENABLE_TEAMS_REPORTER=False)
+    enable_teams_reporter=False)
 slack_report = SlackReport(
-    ENABLE_SLACK_REPORTER=False)
+    enable_slack_reporter=False)
 email_reporter = EMailReporter(
-    ENABLE_EMAIL_REPORTER=False)
+    enable_email_reporter=False)
 rally_report = RallyReport(
-    ENABLE_RALLY_REPORTER=False)
+    enable_rally_reporter=False)
 jira_report = JiraReport(
-    ENABLE_JIRA_REPORTER=False)
+    enable_jira_reporter=False)
 
 # Hook to capture and store test results during test execution
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
@@ -155,7 +155,7 @@ def summarize_result(results):
 
     # Attach summary report to Allure , Customized Report and create Jira and Rally issues
     test_case_name = results.keywords.node.location[2]
-    customized_report.attach(summary_report, name=test_case_name, type="HTML")
+    customized_report.attach(summary_report, name=test_case_name, type_attachment="HTML")
 
     allure.attach(summary_report, name="Summary", attachment_type=AttachmentType.HTML)
 

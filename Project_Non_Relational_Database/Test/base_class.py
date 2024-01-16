@@ -1,5 +1,5 @@
 import pytest
-from Client.client_non_relational_database.connection.connection_mongodb import MongoDBConnection
+from Client.client_non_relational_database.connection.mongodb import MongoDBConnection
 from Client.client_relational_database.db_connectors.client_mssql.pyODBC import PyODBCConnection
 from Client.client_relational_database.db_connectors.client_mysql.mySQL import MySQLConnection
 from Client.client_relational_database.db_connectors.client_postgres.postGres import PostgresConnection

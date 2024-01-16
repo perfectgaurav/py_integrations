@@ -12,7 +12,7 @@ class TestDataValidation(BaseClass):
 
     data_transformation = read_file('Project_Relational_Database\\Data\\MsSQL\\dataTransformation.json')
     query_reader = read_file('Project_Relational_Database\\Data\\query_Input.json')
-    queries_csv = read_file('Project_Relational_Database\\Data\\query_input.csv', return_csv_Dictionaries=True)
+    queries_csv = read_file('Project_Relational_Database\\Data\\query_input.csv', return_csv_dictionaries=True)
     database_type_source = data_transformation['source_db']
     database_type_target = data_transformation['target_db']
 
@@ -32,7 +32,7 @@ class TestDataValidation(BaseClass):
     @pytest.mark.parametrize("database_connection_target", [database_type_target], indirect=True)
     def test_source_target_validation_using_json(self, database_connection_source, database_connection_target):
         # Find sequence columns in the data_format using JSONPath
-        data_list = jsonpath_ng.parse(f"$.Queries[*].test_case1[*]").find(self.query_reader)
+        data_list = jsonpath_ng.parse("$.Queries[*].test_case1[*]").find(self.query_reader)
         for table in data_list:
             self.data_validation.source_target_validation(database_obj_source=database_connection_source,
                                                           database_obj_target=database_connection_target,
@@ -44,7 +44,7 @@ class TestDataValidation(BaseClass):
     @pytest.mark.parametrize("database_connection_target", [database_type_target], indirect=True)
     def test_data_truncate_check(self, database_connection_source, database_connection_target):
         # Find sequence columns in the data_format using JSONPath
-        data_list = jsonpath_ng.parse(f"$.format[*].truncate_check[*]").find(self.data_transformation)
+        data_list = jsonpath_ng.parse("$.format[*].truncate_check[*]").find(self.data_transformation)
 
         for table in data_list:
             self.data_validation.data_truncate_check(database_obj_source=database_connection_source,
@@ -61,7 +61,7 @@ class TestDataValidation(BaseClass):
     @pytest.mark.parametrize("database_connection_target", [database_type_target], indirect=True)
     def test_data_count_validation(self, database_connection_source, database_connection_target):
         # Find sequence columns in the data_format using JSONPath
-        data_list = jsonpath_ng.parse(f"$.format[*].data_count[*]").find(self.data_transformation)
+        data_list = jsonpath_ng.parse("$.format[*].data_count[*]").find(self.data_transformation)
 
         for table in data_list:
             self.data_validation.data_count_validation(database_obj_source=database_connection_source,
@@ -76,7 +76,7 @@ class TestDataValidation(BaseClass):
     @pytest.mark.parametrize("database_connection_target", [database_type_target], indirect=True)
     def test_flag_column(self, database_connection_source, database_connection_target):
         # Find sequence columns in the data_format using JSONPath
-        data_list = jsonpath_ng.parse(f"$.format[*].flag_column.tables[*]").find(self.data_transformation)
+        data_list = jsonpath_ng.parse("$.format[*].flag_column.tables[*]").find(self.data_transformation)
 
         for table in data_list:
             self.data_validation.validate_flag_column(database_obj_source=database_connection_source,
@@ -94,7 +94,7 @@ class TestDataValidation(BaseClass):
     @pytest.mark.parametrize("database_connection_target", [database_type_target], indirect=True)
     def test_data_filter_validation(self, database_connection_source, database_connection_target):
         # Find sequence columns in the data_format using JSONPath
-        data_list = jsonpath_ng.parse(f"$.format[*].filter_logic.tables[*]").find(self.data_transformation)
+        data_list = jsonpath_ng.parse("$.format[*].filter_logic.tables[*]").find(self.data_transformation)
 
         for table in data_list:
             self.data_validation.data_filter_validation(database_obj_source=database_connection_source,
@@ -110,7 +110,7 @@ class TestDataValidation(BaseClass):
     @pytest.mark.parametrize("database_connection_target", [database_type_target], indirect=True)
     def test_sorting_transformation_validation(self, database_connection_source, database_connection_target):
         # Find sequence columns in the data_format using JSONPath
-        data_list = jsonpath_ng.parse(f"$.format[*].sorting_transformation[*]").find(self.data_transformation)
+        data_list = jsonpath_ng.parse("$.format[*].sorting_transformation[*]").find(self.data_transformation)
 
         for table in data_list:
             self.data_validation.sorting_transformation_validation(database_obj_source=database_connection_source,
@@ -129,7 +129,7 @@ class TestDataValidation(BaseClass):
     @pytest.mark.parametrize("database_connection_target", [database_type_target], indirect=True)
     def test_masking_transformation_validation(self, database_connection_source, database_connection_target):
         # Find sequence columns in the data_format using JSONPath
-        data_list = jsonpath_ng.parse(f"$.format[*].masking_transformation[*]").find(self.data_transformation)
+        data_list = jsonpath_ng.parse("$.format[*].masking_transformation[*]").find(self.data_transformation)
 
         for table in data_list:
             self.data_validation.masking_transformation_validation(database_obj_source=database_connection_source,
@@ -144,7 +144,7 @@ class TestDataValidation(BaseClass):
     @pytest.mark.parametrize("database_connection_source", [database_type_source], indirect=True)
     @pytest.mark.parametrize("database_connection_target", [database_type_target], indirect=True)
     def test_validation_after_concatenation(self, database_connection_source, database_connection_target):
-        data_list = jsonpath_ng.parse(f"$.format[*].concatenation[*].tables[*]").find(self.data_transformation)
+        data_list = jsonpath_ng.parse("$.format[*].concatenation[*].tables[*]").find(self.data_transformation)
         for concatenation_data in data_list:
             self.data_validation.validation_after_concatenation(database_obj_source=database_connection_source,
                                                                 database_obj_target=database_connection_target,

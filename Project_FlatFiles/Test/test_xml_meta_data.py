@@ -1,7 +1,6 @@
 import jsonpath_ng
 import pytest
-
-from Client.client_flatfile.validators_flat_file.flatfile_validation import FlatFileValidator
+from Client.client_flatfile.validators_flat_file.data_validator import FlatFileValidator
 from Client.client_flatfile.validators_flat_file.xml_meta_data_validator import XmlMetaDataValidator
 from Core.Util.file_reader import read_file, get_absolute
 from Project_FlatFiles.Test.base_class import BaseClass
@@ -25,7 +24,7 @@ class TestXMLMetaData(BaseClass):
 
     # Test to validate file headers
     def test_validate_headers(self):
-        data_list = jsonpath_ng.parse(f"$.format[*].file_headers[*]").find(self.xml_meta_data)
+        data_list = jsonpath_ng.parse("$.format[*].file_headers[*]").find(self.xml_meta_data)
         for table in data_list:
             self.xml_meta_data_validator.validate_headers(file_path=get_absolute(self.xml_meta_data['file_path']),
                                                           headers=table.value['headers'])
@@ -36,7 +35,7 @@ class TestXMLMetaData(BaseClass):
 
     @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
     def test_xml_validation(self, database_connection):
-        xml_data = jsonpath_ng.parse(f"$.flat_file[*].xml[*]").find(self.flat_file_data)
+        xml_data = jsonpath_ng.parse("$.flat_file[*].xml[*]").find(self.flat_file_data)
         for data in xml_data:
             self.flat_file_validator.validate_data(database_obj=database_connection,
                                                    table_name=data.value['target_table'],
@@ -45,7 +44,7 @@ class TestXMLMetaData(BaseClass):
 
     @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
     def test_xml_count_validation(self, database_connection):
-        xml_data = jsonpath_ng.parse(f"$.flat_file[*].xml[*]").find(self.flat_file_data)
+        xml_data = jsonpath_ng.parse("$.flat_file[*].xml[*]").find(self.flat_file_data)
         for data in xml_data:
             self.flat_file_validator.validate_count(database_obj=database_connection,
                                                     table_name=data.value['target_table'],
