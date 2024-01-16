@@ -1,6 +1,6 @@
 import pytest
 import jsonpath_ng
-from Client.client_flatfile.validators_flat_file.flatfile_validation import FlatFileValidator
+from Client.client_flatfile.validators_flat_file.data_validator import FlatFileValidator
 from Core.Util.file_reader import read_file
 from Project_FlatFiles.Test.base_class import BaseClass
 from Client.client_flatfile.validators_flat_file.excel_meta_data_validator import ExcelMetaDataValidator
@@ -24,7 +24,7 @@ class TestMetaData(BaseClass):
 
     # Test to get names and numbers of sheets
     def test_get_sheets(self):
-        data_list = jsonpath_ng.parse(f"$.format[*].get_sheets[*]").find(self.excel_meta_data)
+        data_list = jsonpath_ng.parse("$.format[*].get_sheets[*]").find(self.excel_meta_data)
         for table in data_list:
             self.excel_meta_data_validator.get_sheets(self.excel_meta_data['file_path'],
                                                       number_of_worksheets=table.value['number_of_sheets'],
@@ -32,14 +32,14 @@ class TestMetaData(BaseClass):
 
     # Test to get header of file
     def test_file_header(self):
-        data_list = jsonpath_ng.parse(f"$.format[*].file_headers[*]").find(self.excel_meta_data)
+        data_list = jsonpath_ng.parse("$.format[*].file_headers[*]").find(self.excel_meta_data)
         for table in data_list:
             self.excel_meta_data_validator.file_header(self.excel_meta_data['file_path'],
                                                        headers=table.value['headers'])
 
     @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
     def test_excel_validation(self, database_connection):
-        excel_data = jsonpath_ng.parse(f"$.flat_file[*].excel[*]").find(self.flat_file_data)
+        excel_data = jsonpath_ng.parse("$.flat_file[*].excel[*]").find(self.flat_file_data)
         for data in excel_data:
             self.flat_file_validator.validate_data(database_obj=database_connection,
                                                    table_name=data.value['target_table'],
@@ -49,7 +49,7 @@ class TestMetaData(BaseClass):
 
     @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
     def test_excel_count_validation(self, database_connection):
-        excel_data = jsonpath_ng.parse(f"$.flat_file[*].excel[*]").find(self.flat_file_data)
+        excel_data = jsonpath_ng.parse("$.flat_file[*].excel[*]").find(self.flat_file_data)
         for data in excel_data:
             self.flat_file_validator.validate_count(database_obj=database_connection,
                                                     table_name=data.value['target_table'],

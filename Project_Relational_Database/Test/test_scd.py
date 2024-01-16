@@ -21,7 +21,7 @@ class TestSCDValidation(BaseClass):
     @pytest.mark.parametrize("database_connection_source", [database_type_source], indirect=True)
     def test_scd_type_1(self, database_connection_source):
         # Find scd_1 columns in the scd using JSONPath
-        data_list = jsonpath_ng.parse(f"$.scd[*].scd_type_1[*]").find(self.scd_data)
+        data_list = jsonpath_ng.parse("$.scd[*].scd_type_1[*]").find(self.scd_data)
         for scd_data in data_list:
             self.scd_validator.scd_type1_validation(db_type_source=self.database_type_source,
                                                     database_obj_source=database_connection_source,
@@ -35,7 +35,7 @@ class TestSCDValidation(BaseClass):
     @pytest.mark.parametrize("database_connection_source", [database_type_source], indirect=True)
     def test_scd_type_2(self, database_connection_source):
         # Find scd_2 columns in the scd using JSONPath
-        data_list = jsonpath_ng.parse(f"$.scd[*].scd_type_2[*]").find(self.scd_data)
+        data_list = jsonpath_ng.parse("$.scd[*].scd_type_2[*]").find(self.scd_data)
         for scd_data in data_list:
             self.scd_validator.scd_type2_validation(database_obj_source=database_connection_source,
                                                     table_name_source=scd_data.value['source_table'],
@@ -51,7 +51,7 @@ class TestSCDValidation(BaseClass):
     @pytest.mark.parametrize("database_connection_source", [database_type_source], indirect=True)
     def test_scd_type_3(self, database_connection_source):
         # Find scd_3 columns in the scd using JSONPath
-        data_list = jsonpath_ng.parse(f"$.scd[*].scd_type_3[*]").find(self.scd_data)
+        data_list = jsonpath_ng.parse("$.scd[*].scd_type_3[*]").find(self.scd_data)
         for scd_data in data_list:
             self.scd_validator.scd_type3_validation(db_type_source=self.database_type_source,
                                                     database_obj_source=database_connection_source,
