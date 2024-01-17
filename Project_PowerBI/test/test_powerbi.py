@@ -1,7 +1,6 @@
 import pytest
-
-from Core.Util.file_reader import read_file
-from Project_PowerBI.page_objects.socail_media import SocialMediaPage
+from Core.utilities.file_reader import read_file
+from Project_PowerBI.page_objects.social_media import SocialMediaPage
 from Project_PowerBI.test.base_class import BaseClass
 
 

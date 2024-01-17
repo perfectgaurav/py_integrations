@@ -1,4 +1,4 @@
-from Core.Util.file_reader import read_file
+from Core.utilities.file_reader import read_file
 
 
 class Configuration:

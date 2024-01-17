@@ -3,7 +3,7 @@ from Client.client_relational_database.db_connectors.client_mssql.pyODBC import 
 from Client.client_relational_database.db_connectors.client_mysql.mySQL import MySQLConnection
 from Client.client_relational_database.db_connectors.client_postgres.postGres import PostgresConnection
 from Client.client_selenium.selenium import SeleniumClient
-from Core.Util.logger_helper import setup_logging
+from Core.utilities.logger_helper import setup_logging
 from Project_PowerBI.config.config import Configuration
 
 

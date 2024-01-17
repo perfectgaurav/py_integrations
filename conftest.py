@@ -1,31 +1,18 @@
 import datetime
 import allure
 import pytest
-from Core.Util.file_reader import get_absolute_framework
-from Reporter.customize_reporter.create_report import CreateReport
+from Core.utilities.file_reader import get_absolute_framework
+from Reporter.driven_reporter.create_report import CreateReport
 from Reporter.email_reporter.email_reporter import EMailReporter
-from Reporter.jira_bug_reporter.jira_reporter import JiraReport
 from Reporter.rally_reporter.rally_reporter import RallyReport
 from Reporter.slack_reporter.slack_reporter import SlackReport
-from Reporter.teams_reporter.teams_reporter import TeamsReport
 from allure_commons.types import AttachmentType
-from Reporter_Config.config import ReporterConfiguration
-
-# Initialize the reporter configuration
-reporter_config = ReporterConfiguration()
+from Reporter.teams_reporter.teams_reporter import TeamsReport
+from Reporter.jira_reporter.jira_reporter import JiraReport
 
 # Initialize various reporter objects
 customized_report = CreateReport()
-teams_report = TeamsReport(
-    enable_teams_reporter=False)
-slack_report = SlackReport(
-    enable_slack_reporter=False)
-email_reporter = EMailReporter(
-    enable_email_reporter=False)
-rally_report = RallyReport(
-    enable_rally_reporter=False)
-jira_report = JiraReport(
-    enable_jira_reporter=False)
+
 
 # Hook to capture and store test results during test execution
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
@@ -38,6 +25,7 @@ def pytest_runtest_makereport(item, call):
     elif rep.when == 'call':
         item.session.results[item] = rep
 
+
 # Fixture to summarize and report test results
 @pytest.fixture(scope='function', autouse=True)
 def summary_report(request):
@@ -45,10 +33,12 @@ def summary_report(request):
     if request.node.rep_setup.passed and request.node.rep_call.failed:
         summarize_result(request)
 
+
 # Function to initialize the test session
 def pytest_sessionstart(session):
     session.start_date = datetime.datetime.now()
     session.results = dict()
+
 
 # Function to finalize the test session and generate reports
 def pytest_sessionfinish(session):
@@ -56,48 +46,22 @@ def pytest_sessionfinish(session):
     start_date = session.start_date
     end_date = datetime.datetime.now()
 
-    # Extract test result information
-    failed_test_name = [result.head_line for result in session.results.values() if result.failed]
-    passed_test_name = [result.head_line for result in session.results.values() if result.passed]
-    skipped_test_case_name = [result.head_line for result in session.results.values() if result.skipped]
-
-    total_amount = len(skipped_test_case_name) + len(failed_test_name) + len(passed_test_name)
-
     # Create and send reports to Teams, Slack, and Email
-    teams_config = reporter_config.json_config("teams_config")
-    teams_report.create_teams_message_and_send(web_hook_url=teams_config["teams_report_url"],
-                                               start_date=start_date,
-                                               end_date=end_date,
-                                               total_count=total_amount,
-                                               failed=failed_test_name,
-                                               passed=passed_test_name,
-                                               skipped=skipped_test_case_name)
+    teams_report = TeamsReport()
+    teams_report.create_teams_message_and_send(session, start_date, end_date)
 
-    slack_config = reporter_config.json_config("slack_config")
-    slack_report.create_slack_message_and_send(slack_token=slack_config["slack_token"],
-                                               slack_channel=slack_config["slack_channel"],
-                                               start_date=start_date, end_date=end_date,
-                                               failed=failed_test_name, passed=passed_test_name,
-                                               skipped=skipped_test_case_name)
+    slack_report = SlackReport()
+    slack_report.create_slack_message_and_send(session, start_date, end_date)
 
-    email_config = reporter_config.json_config("email_config")
-    email_reporter.send_email(sender_email=email_config["sender_email"],
-                              sender_password=email_config["sender_password"],
-                              recipient_email=email_config["recipient_email"],
-                              smtp_server=email_config["smtp_server"],
-                              smtp_port=email_config["smtp_port"],
-                              start_date=start_date,
-                              end_date=end_date,
-                              total_cases=total_amount,
-                              passed=len(passed_test_name),
-                              failed=len(failed_test_name),
-                              skipped=len(skipped_test_case_name))
+    email_report = EMailReporter()
+    email_report.send_email(session, start_date, end_date)
+
 
 # Function to summarize the test results and attach them to Allure report
 def summarize_result(results):
     # Create a path to the result_model.html file
     test_case = results.fspath.purebasename
-    path = get_absolute_framework('Reporter\\html_attachment\\result_model.html')
+    path = get_absolute_framework('Core\\utilities\\html_attachment\\result_model.html')
     html = open(path, "r")
     file_text = ""
     for line in html.readlines():
@@ -159,24 +123,8 @@ def summarize_result(results):
 
     allure.attach(summary_report, name="Summary", attachment_type=AttachmentType.HTML)
 
-    jira_config = reporter_config.json_config("jira_config")
-    jira_report.create_jira_issue(results=results,
-                                  jira_report_url=jira_config['jira_report_url'],
-                                  username=jira_config['username'],
-                                  password=jira_config['password'],
-                                  project_key=jira_config['project_key'],
-                                  severity=jira_config['severity'],
-                                  detected_phase=jira_config['detected_phase'],
-                                  injected_phase=jira_config['injected_phase']
-                                  )
+    jira_report = JiraReport()
+    jira_report.create_jira_issue(results)
 
-    rally_config = reporter_config.json_config("rally_config")
-    rally_report.create_rally_issue(results=results,
-                                    server=rally_config['server'],
-                                    user=rally_config['user'],
-                                    password=rally_config['password'],
-                                    api_key=rally_config['api_key'],
-                                    workspace=rally_config['workspace'],
-                                    project=rally_config['project'],
-                                    priority=rally_config['priority'],
-                                    severity=rally_config['severity'])
+    rally_report = RallyReport()
+    rally_report.create_rally_issue(results)

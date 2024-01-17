@@ -1,7 +1,7 @@
 import jsonpath_ng
 import pytest
 from Client.client_relational_database.validators.validators_etl_test.scd_validator import ScdValidator
-from Core.Util.file_reader import read_file
+from Core.utilities.file_reader import read_file
 from Project_Relational_Database.Test.base_class import BaseClass
 
 

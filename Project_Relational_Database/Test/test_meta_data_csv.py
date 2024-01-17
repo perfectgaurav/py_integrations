@@ -1,8 +1,8 @@
 import pytest
 import pandas as pd
 from Client.client_relational_database.validators.validators_db_test.meta_data_validator import MetaDataValidator
-from Core.Util.file_reader import get_absolute
-from Project.Relational_Database.Test.base_class import BaseClass
+from Core.utilities.file_reader import get_absolute
+from Project_Relational_Database.Test.base_class import BaseClass
 
 
 @pytest.fixture(scope="class")
