@@ -1,0 +1,2 @@
+Result,Query,Test Status
+[],select * from azure_datalake except select * from azure_datalake;,Fail

@@ -1,0 +1,6 @@
+{
+  "dbType": "MySQL",
+  "queries": [
+    "select * from azure_datalake except select * from azure_datalake;"
+  ]
+}
