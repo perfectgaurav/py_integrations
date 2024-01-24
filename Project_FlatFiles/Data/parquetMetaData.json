@@ -1,0 +1,5 @@
+{
+  "target_db": "MSSQL",
+  "query": "select * from Person_target order by BusinessEntityID;",
+  "file_path": "Project_FlatFiles\\Data\\parquet_data.parquet"
+}

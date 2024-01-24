@@ -1,9 +1,12 @@
+import inspect
+
 import pytest
 import jsonpath_ng
-from Client.client_flatfile.validators_flat_file.data_validator import FlatFileValidator
-from Core.utilities.file_reader import read_file
+from Client.client_flatfile.validators.data_validator import FlatFileValidator
+from Core.utilities.file_reader import read_file, get_absolute
 from Project_FlatFiles.Test.base_class import BaseClass
-from Client.client_flatfile.validators_flat_file.excel_meta_data_validator import ExcelMetaDataValidator
+from Client.client_flatfile.validators.excel_meta_data_validator import ExcelMetaDataValidator
+from Core.utilities.validate import BaseValidator
 
 
 class TestMetaData(BaseClass):
@@ -11,22 +14,28 @@ class TestMetaData(BaseClass):
     def setup(self, request):
         self.excel_meta_data_validator = ExcelMetaDataValidator(request)
         self.flat_file_validator = FlatFileValidator(request)
+        self.base_validator = BaseValidator(request)
 
     excel_meta_data = read_file("Project_FlatFiles\\Data\\excelMetaData.json")
-    database_type=excel_meta_data['target_db']
+    database_type = excel_meta_data['target_db']
     excel_file_path = excel_meta_data['file_path']
     excel_query = excel_meta_data['query']
     flat_file_data = read_file('Project_FlatFiles\\Data\\flatfile.json')
 
+    caller_frame = inspect.stack()[1]
+    # Extract the file path from the frame
+    caller_file_path = caller_frame[1]
+    project_path = caller_file_path
+
     # Test to validate file extension
     def test_get_file_extension(self):
-        self.excel_meta_data_validator.validate_extension(self.excel_meta_data['file_path'], "excel")
+        self.base_validator.validate_file_extension(self.excel_meta_data['file_path'], "excel")
 
     # Test to get names and numbers of sheets
     def test_get_sheets(self):
         data_list = jsonpath_ng.parse("$.format[*].get_sheets[*]").find(self.excel_meta_data)
         for table in data_list:
-            self.excel_meta_data_validator.get_sheets(self.excel_meta_data['file_path'],
+            self.excel_meta_data_validator.get_sheets(file_path=get_absolute(self.excel_meta_data['file_path'], project_path=self.project_path),
                                                       number_of_worksheets=table.value['number_of_sheets'],
                                                       name_of_worksheets=table.value['name_of_sheets'])
 
@@ -34,8 +43,8 @@ class TestMetaData(BaseClass):
     def test_file_header(self):
         data_list = jsonpath_ng.parse("$.format[*].file_headers[*]").find(self.excel_meta_data)
         for table in data_list:
-            self.excel_meta_data_validator.file_header(self.excel_meta_data['file_path'],
-                                                       headers=table.value['headers'])
+            self.excel_meta_data_validator.file_header(file_path=self.excel_meta_data['file_path'],
+                                                       target_headers=table.value['headers'])
 
     @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
     def test_excel_validation(self, database_connection):

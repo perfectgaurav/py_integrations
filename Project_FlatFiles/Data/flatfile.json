@@ -13,7 +13,7 @@
     {
       "excel": [
         {
-          "file_path": "Project_FlatFiles\\Data\\Excel Person_Target.xlsx",
+          "file_path": "Project_FlatFiles\\Data\\Person_Target.xlsx",
           "sheet_name": "Sheet1",
           "target_table": "person_target",
           "target_schema": "dbo"
