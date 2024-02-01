@@ -35,3 +35,13 @@ class TestDemo(BaseClass):
                                                     file_path=get_absolute(self.input['sequence_check']['file_path'],
                                                                            self.project_path),
                                                     sheet_name=self.input['sequence_check']['sheet_name'])
+
+    @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
+    def test_datatype_validation(self, database_connection):
+        self.sequence_validator.datatype_check(database_obj=database_connection,
+                                               table_schema=self.input['datatype_check']['table_schema'],
+                                               table_name=self.input['datatype_check']['table_name'],
+                                               excel_column_name=self.input['datatype_check']['excel_column_name'],
+                                               file_path=get_absolute(self.input['datatype_check']['file_path'],
+                                                                      self.project_path),
+                                               sheet_name=self.input['datatype_check']['sheet_name'])

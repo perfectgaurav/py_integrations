@@ -8,5 +8,12 @@
     "sheet_name": "Sheet2",
     "table_schema": "dbo",
     "table_name": "Person_target"
-  }
+  },
+  "datatype_check": {
+  "file_path": "Project_Data_Comparison\\Data\\datatype_check.xlsx",
+  "sheet_name": "Sheet2",
+  "excel_column_name": "PHYSICAL ENTITY COLUMN",
+  "table_name": "Person_target",
+  "table_schema": "dbo"
+}
 }
