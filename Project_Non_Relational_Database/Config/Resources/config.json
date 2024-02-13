@@ -1,13 +1,19 @@
 {
+  "Couch": {
+    "username": "admin",
+    "password": "admin",
+    "host_name": "localhost",
+    "port_number": "5984"
+  },
   "connection": {
     "username": "",
     "password": "",
     "host_name": "localhost",
     "port_number": "27017"
   },
-   "MSSQL": {
+  "MSSQL": {
     "driver": "SQL Server",
-    "server": "IN-6VC3GK3",
+    "server": "IN-6PHN2J3",
     "database": "AdventureWorks2019",
     "password": "",
     "username": ""
