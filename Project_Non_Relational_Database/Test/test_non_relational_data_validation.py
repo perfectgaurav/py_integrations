@@ -28,7 +28,7 @@ class TestNonRelationalDataValidation(BaseClass):
                                                          non_relational_database_name=data.value['database'],
                                                          non_relational_database_collection=data.value['collection'],
                                                          source_data_columns=data.value['source_columns'],
-                                                         migrated_data_columns=data.value['migrated_columns'])
+                                                         target_data_columns=data.value['target_columns'])
 
     @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
     def test_source_target_validation_using_csv(self, database_connection):
@@ -42,4 +42,4 @@ class TestNonRelationalDataValidation(BaseClass):
                                                          non_relational_database_name=data['database'],
                                                          non_relational_database_collection=data['collection'],
                                                          source_data_columns=source_columns,
-                                                         migrated_data_columns=target_columns)
+                                                         target_data_columns=target_columns)

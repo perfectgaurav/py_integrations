@@ -70,14 +70,10 @@ def summarize_result(results):
     if "format" in test_case.lower():
         summary = "".join(f"<tr><td>{result.expected}</td>"
                           f"<td>{result.actual}</td>"
-                          f"<td>{result.column}</td>"
-                          f"<td>{result.table}</td>"
                           f"<td>{result.reason}</td>"
                           f"</tr>" for result in results.node.result)
         column_name = """<th>Expected Pattern</th>
                          <th>Actual</th>
-                         <th>Column Name</th>
-                         <th>Table Name</th>
                          <th>Reason</th>"""
     else:
         summary = "".join(

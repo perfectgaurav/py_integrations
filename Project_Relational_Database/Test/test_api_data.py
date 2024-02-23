@@ -1,6 +1,6 @@
 import jsonpath_ng
 import pytest
-from Client.cilent_api.validators_api_data.data_validator import APIDataValidation
+from Client.cilent_api.validators.data_validator import APIDataValidation
 from Core.utilities.file_reader import read_file
 from Project_Relational_Database.Test.base_class import BaseClass
 
