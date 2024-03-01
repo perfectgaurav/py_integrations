@@ -7,7 +7,7 @@ from Project_Relational_Database.Test.base_class import BaseClass
 
 @pytest.fixture(scope="class")
 def setup(request):
-    request.cls.scd_data_validator = MetaDataValidator()
+    request.cls.meta_data_validator = MetaDataValidator(request)
 
 
 @pytest.mark.usefixtures("setup")

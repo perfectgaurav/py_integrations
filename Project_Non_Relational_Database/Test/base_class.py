@@ -9,7 +9,7 @@ from Project_Non_Relational_Database.Config.config import Configuration
 
 class BaseClass:
     config = Configuration()
-
+    
     @pytest.fixture(scope='function')
     def database_connection(self, request):
         mongo_connection = MongoDBConnection()
@@ -28,8 +28,7 @@ class BaseClass:
         connections = {
             'PostGres': lambda: PostgresConnection(),
             'MySQL': lambda: MySQLConnection(),
-            'MSSQL': lambda: PyODBCConnection(),
-
+            'MSSQL': lambda: PyODBCConnection()
         }
         conn = connections[db_type]()
         conn.connect(**self.config.json_config(db_type))
