@@ -1,6 +1,6 @@
 import jsonpath_ng
 import pytest
-from Client.client_non_relational_database.validators.data_validator import NonRelationalDataValidation
+from Client.client_non_relational_database.validators.mongodb_data_validator import NonRelationalDataValidation
 from Core.utilities.file_reader import read_file
 from Project_Non_Relational_Database.Test.base_class import BaseClass
 

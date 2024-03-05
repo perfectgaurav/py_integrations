@@ -13,7 +13,7 @@
   },
   "MSSQL": {
     "driver": "SQL Server",
-    "server": "IN-6PHN2J3",
+    "server": "IN-6VC3GK3",
     "database": "AdventureWorks2019",
     "password": "",
     "username": ""
