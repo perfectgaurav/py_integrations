@@ -13,14 +13,14 @@ class TestMetaData(BaseClass):
     database_type = meta_data['dbType']
 
     # Test for primary key validation
-    # @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
-    # def test_primary_validation(self, database_connection_source):
-    #     for table in self.meta_data['tables']:
-    #         self.meta_data_validator.primary_validation(database_type=self.database_type,
-    #                                                     database_obj=database_connection_source,
-    #                                                     table_name=table['table_name'],
-    #                                                     schema_name=table['table_schema'],
-    #                                                     expected_primary_keys=table['primary_key'])
+    @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
+    def test_primary_validation(self, database_connection_source):
+        for table in self.meta_data['tables']:
+            self.meta_data_validator.primary_validation(database_type=self.database_type,
+                                                        database_obj=database_connection_source,
+                                                        table_name=table['table_name'],
+                                                        schema_name=table['table_schema'],
+                                                        expected_primary_keys=table['primary_key'])
 
     # Test for meta_data data_type validation
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
