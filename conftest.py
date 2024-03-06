@@ -1,12 +1,11 @@
 import datetime
-import allure
 import pytest
 from Core.utilities.file_reader import get_absolute_framework
 from Reporter.driven_reporter.create_report import CreateReport
+from Reporter.driven_reporter.create_graph import CreateGraph
 from Reporter.email_reporter.email_reporter import EMailReporter
 from Reporter.rally_reporter.rally_reporter import RallyReport
 from Reporter.slack_reporter.slack_reporter import SlackReport
-from allure_commons.types import AttachmentType
 from Reporter.teams_reporter.teams_reporter import TeamsReport
 from Reporter.jira_reporter.jira_reporter import JiraReport
 
@@ -46,7 +45,10 @@ def pytest_sessionfinish(session):
     start_date = session.start_date
     end_date = datetime.datetime.now()
 
-    # Create and send reports to Teams, Slack, and Email
+    # Create and send reports to Driven Report, Teams, Slack, and Email
+    driven_report = CreateGraph()
+    driven_report.generate_graph(session)
+
     teams_report = TeamsReport()
     teams_report.create_teams_message_and_send(session, start_date, end_date)
 
@@ -120,8 +122,6 @@ def summarize_result(results):
     # Attach summary report to Allure , Customized Report and create Jira and Rally issues
     test_case_name = results.keywords.node.location[2]
     customized_report.attach(summary_report, name=test_case_name, type_attachment="HTML")
-
-    allure.attach(summary_report, name="Summary", attachment_type=AttachmentType.HTML)
 
     jira_report = JiraReport()
     jira_report.create_jira_issue(results)
