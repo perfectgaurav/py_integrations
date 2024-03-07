@@ -1,1 +1,1 @@
-pytest -v --color=no Project_Relational_Database/Test/test_meta_data.py Project_Relational_Database/Test/test_data_format.py
+pytest -v --color=no Project_Relational_Database/Test/test_meta_data.py Project_Relational_Database/Test/test_data_format.py Project_Relational_Database/Test/test_data_validation.py Project_Relational_Database/Test/test_api_data.py

@@ -10,17 +10,8 @@ from Reporter.teams_reporter.teams_reporter import TeamsReport
 from Reporter.jira_reporter.jira_reporter import JiraReport
 from collections import defaultdict
 
-
 # Dictionary to store test case durations grouped by test class
 test_durations_by_class = defaultdict(list)
-# @pytest.hookimpl(tryfirst=True, hookwrapper=True)
-# def pytest_runtest_makereport(item, call):
-#     outcome = yield
-#     rep = outcome.get_result()
-#     if rep.when == "call":
-#         print("REP-- ", (rep.nodeid).split(":")[2])
-#         class_name = (rep.nodeid).split(":")[2]  # Get the name of the test class
-#         test_durations_by_class[class_name].append(round(rep.duration, 2))
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -35,9 +26,8 @@ def create_test_duration_lists(request):
 @pytest.fixture(scope="session", autouse=True)
 def print_test_durations(request):
     yield
-    print("\nTest Durations by Class:")
-    for class_name, durations in test_durations_by_class.items():
-        print(f"{class_name} = {durations}")
+
+
 # Initialize various reporter objects
 customized_report = CreateReport()
 
@@ -52,7 +42,6 @@ def pytest_runtest_makereport(item, call):
         item.session.results[item] = rep
     elif rep.when == 'call':
         item.session.results[item] = rep
-        print("REP-- ", (rep.nodeid).split(":")[2])
         class_name = (rep.nodeid).split(":")[2]  # Get the name of the test class
         test_durations_by_class[class_name].append(round(rep.duration, 2))
 
@@ -73,9 +62,10 @@ def pytest_sessionstart(session):
 
 # Function to finalize the test session and generate reports
 def pytest_sessionfinish(session):
-    customized_report.create_report_output(session,test_durations_by_class)
     start_date = session.start_date
     end_date = datetime.datetime.now()
+    execution_time = end_date - start_date
+    customized_report.create_report_output(session, execution_time, test_durations_by_class)
 
     # Create and send reports to Driven Report, Teams, Slack, and Email
     driven_report = CreateGraph()

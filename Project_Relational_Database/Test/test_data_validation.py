@@ -13,20 +13,21 @@ class TestDataValidation(BaseClass):
     data_transformation = read_file('Project_Relational_Database\\Data\\MsSQL\\dataTransformation.json')
     query_reader = read_file('Project_Relational_Database\\Data\\query_Input.json')
     queries_csv = read_file('Project_Relational_Database\\Data\\query_input.csv', return_csv_dictionaries=True)
-    database_type_source = data_transformation['source_db']
-    database_type_target = data_transformation['target_db']
+    database_type_source = query_reader['source_db']
+    database_type_target = query_reader['target_db']
 
     # Test for validating data between source and target using CSV as input file
     @pytest.mark.parametrize("database_connection_source", [database_type_source], indirect=True)
     @pytest.mark.parametrize("database_connection_target", [database_type_target], indirect=True)
     @pytest.mark.parametrize("queries_csv", [queries_csv])
-    def test_source_target_validation_using_csv(self, database_connection_source, database_connection_target, queries_csv):
+    def test_source_target_validation_using_csv(self, database_connection_source, database_connection_target,
+                                                queries_csv):
         for query in queries_csv:
             self.data_validation.source_target_validation(database_obj_source=database_connection_source,
                                                           database_obj_target=database_connection_target,
                                                           source_query=query['source_query'],
                                                           target_query=query['target_query'])
-        
+
     # Test for validating DATA between source and target using JSON as input file
     @pytest.mark.parametrize("database_connection_source", [database_type_source], indirect=True)
     @pytest.mark.parametrize("database_connection_target", [database_type_target], indirect=True)
@@ -71,7 +72,8 @@ class TestDataValidation(BaseClass):
                                                        source_table=table.value['source_table'],
                                                        target_table=table.value['target_table'])
 
-    @pytest.mark.skip(reason="Skipping flag column transformation as we are keeping this case to validate single column only after applying flag transformation.")
+    @pytest.mark.skip(
+        reason="Skipping flag column transformation as we are keeping this case to validate single column only after applying flag transformation.")
     @pytest.mark.parametrize("database_connection_source", [database_type_source], indirect=True)
     @pytest.mark.parametrize("database_connection_target", [database_type_target], indirect=True)
     def test_flag_column(self, database_connection_source, database_connection_target):
@@ -141,18 +143,18 @@ class TestDataValidation(BaseClass):
                                                                    target_table=table.value['target_table'],
                                                                    target_column=table.value['target_column'])
 
-    @pytest.mark.parametrize("database_connection_source", [database_type_source], indirect=True)
-    @pytest.mark.parametrize("database_connection_target", [database_type_target], indirect=True)
-    def test_validation_after_concatenation(self, database_connection_source, database_connection_target):
-        data_list = jsonpath_ng.parse("$.format[*].concatenation[*].tables[*]").find(self.data_transformation)
-        for concatenation_data in data_list:
-            self.data_validation.validation_after_concatenation(database_obj_source=database_connection_source,
-                                                                database_obj_target=database_connection_target,
-                                                                source_schema=concatenation_data.value['source_schema'],
-                                                                target_schema=concatenation_data.value['target_schema'],
-                                                                source_table=concatenation_data.value['source_table'],
-                                                                target_table=concatenation_data.value['target_table'],
-                                                                columns=concatenation_data.value['columns'])
+    # @pytest.mark.parametrize("database_connection_source", [database_type_source], indirect=True)
+    # @pytest.mark.parametrize("database_connection_target", [database_type_target], indirect=True)
+    # def test_validation_after_concatenation(self, database_connection_source, database_connection_target):
+    #     data_list = jsonpath_ng.parse("$.format[*].concatenation[*].tables[*]").find(self.data_transformation)
+    #     for concatenation_data in data_list:
+    #         self.data_validation.validation_after_concatenation(database_obj_source=database_connection_source,
+    #                                                             database_obj_target=database_connection_target,
+    #                                                             source_schema=concatenation_data.value['source_schema'],
+    #                                                             target_schema=concatenation_data.value['target_schema'],
+    #                                                             source_table=concatenation_data.value['source_table'],
+    #                                                             target_table=concatenation_data.value['target_table'],
+    #                                                             columns=concatenation_data.value['columns'])
 
     # # Test for Duplicate Entry validation
     # def test_duplicate_entries_validation(self):

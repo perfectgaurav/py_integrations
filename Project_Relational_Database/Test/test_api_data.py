@@ -1,6 +1,6 @@
 import jsonpath_ng
 import pytest
-from Client.cilent_api.validators_api_data.data_validator import APIDataValidation
+from Client.cilent_api.validators.data_validator import APIDataValidation
 from Core.utilities.file_reader import read_file
 from Project_Relational_Database.Test.base_class import BaseClass
 
@@ -8,13 +8,14 @@ from Project_Relational_Database.Test.base_class import BaseClass
 @pytest.mark.usefixtures("setup")
 class TestAPIData(BaseClass):
     @pytest.fixture(autouse=True)
-    def setup(self,request):
+    def setup(self, request):
         self.api_data_validator = APIDataValidation(request)
 
     input_data = read_file('Project_Relational_Database\\Data\\api_input.json')
     database_type = input_data['dbType']
     base_url = input_data['base_url']
-    # Test for Api data validation  
+
+    # Test for Api data validation
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
     def test_API_Data_validation(self, database_connection_source):
         # Parse the 'input_data' using JSONPath to get a list of data validation objects
