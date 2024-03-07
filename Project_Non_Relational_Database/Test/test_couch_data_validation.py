@@ -12,10 +12,8 @@ class TestCouchDataValidation(BaseClass):
         self.data_validation = CouchDBDataValidation(request)
 
     couch_data_validation = read_file('Project_Non_Relational_Database\\Data\\CouchDB\\couchdataValidation.json')
-    data_validation = read_file('Project_Non_Relational_Database\\Data\\MongoDB\\dataValidation.json')
-    database_type = data_validation['database_type']
-    data_list_csv = read_file("Project_Non_Relational_Database\\Data\\MongoDB\\datavalidation.csv",
-                              return_csv_dictionaries=True)
+    database_type = couch_data_validation['database_type']
+
 
     @pytest.mark.parametrize("couch_connection", [database_type], indirect=True)
     @pytest.mark.parametrize("data_validation", [couch_data_validation])
