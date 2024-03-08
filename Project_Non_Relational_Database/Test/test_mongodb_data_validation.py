@@ -9,7 +9,7 @@ class TestMongoDBDataValidation(BaseClass):
 
     @pytest.fixture(autouse=True)
     def setup(self, request):
-        self.data_validation = NMongoDBDataValidation(request)
+        self.data_validation = MongoDBDataValidation(request)
 
     data_validation = read_file('Project_Non_Relational_Database\\Data\\MongoDB\\dataValidation.json')
     database_type = data_validation['database_type']
