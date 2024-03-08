@@ -5,7 +5,7 @@ from Core.utilities.file_reader import read_file
 from Project_Non_Relational_Database.Test.base_class import BaseClass
 
 
-class TestCouchDataValidation(BaseClass):
+class TestCouchDBDataValidation(BaseClass):
 
     @pytest.fixture(autouse=True)
     def setup(self, request):
@@ -13,7 +13,6 @@ class TestCouchDataValidation(BaseClass):
 
     couch_data_validation = read_file('Project_Non_Relational_Database\\Data\\CouchDB\\couchdataValidation.json')
     database_type = couch_data_validation['database_type']
-
 
     @pytest.mark.parametrize("couch_connection", [database_type], indirect=True)
     @pytest.mark.parametrize("data_validation", [couch_data_validation])

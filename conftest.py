@@ -23,11 +23,6 @@ def create_test_duration_lists(request):
         globals()[class_name] = durations
 
 
-@pytest.fixture(scope="session", autouse=True)
-def print_test_durations(request):
-    yield
-
-
 # Initialize various reporter objects
 customized_report = CreateReport()
 
