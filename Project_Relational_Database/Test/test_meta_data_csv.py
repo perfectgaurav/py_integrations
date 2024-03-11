@@ -5,14 +5,14 @@ from Core.utilities.file_reader import get_absolute
 from Project_Relational_Database.Test.base_class import BaseClass
 
 
-@pytest.fixture(scope="class")
-def setup(request):
-    request.cls.scd_data_validator = MetaDataValidator()
-
-
 @pytest.mark.usefixtures("setup")
 class TestMetaData(BaseClass):
-    path = get_absolute('Project\\Project_Relational_Database\\Data\\MsSQL\\metaData.csv')
+
+    @pytest.fixture(scope="class")
+    def setup(self, request):
+        self.meta_data_validator = MetaDataValidator(request)
+
+    path = get_absolute('Project_Relational_Database\\Data\\CsvMetaData\\MsSQL\\metaData.csv')
     meta_data = pd.read_csv(path)
     metadata_filtered = meta_data[~meta_data.duplicated(subset='table_name', keep='first')]
     columns = []
@@ -33,28 +33,28 @@ class TestMetaData(BaseClass):
     @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
     def test_datatype_validation(self, database_connection):
         for i in range(len(self.metadata_filtered)):
-            self.meta_data_validator.datatype_validation(database_connection, self.metadata_filtered.iloc[i, 0],
+            self.meta_data_validator.validate_metadata(database_connection, self.metadata_filtered.iloc[i, 0],
                                                          self.columns[i])
 
     # Test for length validation
     @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
     def test_data_length_validation(self, database_connection):
         for i in range(len(self.metadata_filtered)):
-            self.meta_data_validator.data_length_validation(database_connection, self.metadata_filtered.iloc[i, 0],
+            self.meta_data_validator.validate_metadata(database_connection, self.metadata_filtered.iloc[i, 0],
                                                             self.columns[i])
 
     # Test for default key validation
     @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
     def test_default_validation(self, database_connection):
         for i in range(len(self.metadata_filtered)):
-            self.meta_data_validator.default_validation(database_connection, self.metadata_filtered.iloc[i, 0],
+            self.meta_data_validator.validate_metadata(database_connection, self.metadata_filtered.iloc[i, 0],
                                                         self.columns[i])
 
     # Test for not-null validation
     @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
     def test_notnull_validation(self, database_connection):
         for i in range(len(self.metadata_filtered)):
-            self.meta_data_validator.is_nullable_validation(database_connection, self.metadata_filtered.iloc[i, 0],
+            self.meta_data_validator.validate_metadata(database_connection, self.metadata_filtered.iloc[i, 0],
                                                             self.columns[i])
 
     # Test for check constraint validation
@@ -62,6 +62,6 @@ class TestMetaData(BaseClass):
     @pytest.mark.skip("to check for query")
     def test_check_validation(self, database_connection):
         for i in range(len(self.metadata_filtered)):
-            self.meta_data_validator.check_validation(self.database_type, database_connection,
+            self.meta_data_validator.validate_metadata(self.database_type, database_connection,
                                                       self.metadata_filtered.iloc[i, 0], self.columns[i])
 

@@ -1,0 +1,1 @@
+pytest -v --color=no Project_FlatFiles/Test/test_excel_meta_data.py Project_FlatFiles/Test/test_json_meta_data.py Project_FlatFiles/Test/test_xml_meta_data.py

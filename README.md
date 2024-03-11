@@ -30,45 +30,12 @@ business scenarios.
 The purpose of this document is to provide detailed steps required for setting up the GLOBAL AUTOMATION FRAMEWORK
 development environment.
 
-### 2.2 Pre-requisites
+#### 2.2.3 Project and Libraries Setup
 
-Following are the tools and their versions should be installed before setting up this automation framework:
+1. Copy the absolute path of the package created from Python side. The extension of the package will '.tar.gz'.
+2. Open the terminal from console window located at either left or at the bottom of coding window in PyCharm.
+3. Type in the command "pip install "copied path". For e.g. pip install "C:\Folder\library.tar.gz".
 
-| Tools   | Version/Release                       |
-|---------|---------------------------------------|
-| OS      | WINDOWS 64-bit                        | 
-| Python  | Version/Release 3.10 or later. 64 bit | 
-| PyCharm | Community Edition, Win-64-bit         |
-| Allure  | 2.21.0 or later                       |
-
-#### 2.2.1 Python Setup
-
-1. Download Python version 3.10 from the mentioned link: https://www.python.org/downloads/release/python-3100/ <br>
-2. Install the downloaded executable file.<br>
-3. Select the 'Add python.exe to PATH' checkbox, this will enable the user to launch Python from the command line.<br>
-4. Click on Optional Features which includes common tools and resources for Python and select 'Documentation', 'pip', '
-5. Python test suite' and 'py launcher' checkboxes.<br>
-6. Click Next and then Install.<br>
-7. To check if Python has been installed correctly, open command prompt and type “python –-version”.<br>
-
-#### 2.2.2 PyCharm Setup
-
-1. Download the PyCharm Community/Professional version as per your requirement from the mentioned
-   link: https://www.jetbrains.com/pycharm/download/?section=windows#section=windows <br>
-2. Install the downloaded executable file.<br>
-3. The setup will request to reboot the system for successful installation. Post reboot, PyCharm will be installed.
-
-#### 2.2.3 Allure Setup
-
-1. Download allure zip file from the mentioned link : https://github.com/allure-framework/allure2/releases <br>
-2. Extract the downloaded package inside directory of your choice e.g. C:\allure-report.<br>
-3. Add its path to system environment variables.<br>
-   i. Consider your extracted folder path is C:\allure-report.<br>
-   ii. Go to Start Menu and Type Edit the system environment variables.<br>
-   iii. Click on Environment Variables.<br>
-   iv. Under system variables select Path variable and click on Add.<br>
-   v. Add the bin folder path from extracted folder for e.g. C:\allure-report\bin.<br>
-   vi. Click OK.<br>
 
 ## 3. Licensing
 
