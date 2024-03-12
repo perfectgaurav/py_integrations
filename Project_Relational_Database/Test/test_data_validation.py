@@ -143,20 +143,20 @@ class TestDataValidation(BaseClass):
                                                                    target_table=table.value['target_table'],
                                                                    target_column=table.value['target_column'])
 
-    # @pytest.mark.parametrize("database_connection_source", [database_type_source], indirect=True)
-    # @pytest.mark.parametrize("database_connection_target", [database_type_target], indirect=True)
-    # def test_validation_after_concatenation(self, database_connection_source, database_connection_target):
-    #     data_list = jsonpath_ng.parse("$.format[*].concatenation[*].tables[*]").find(self.data_transformation)
-    #     for concatenation_data in data_list:
-    #         self.data_validation.validation_after_concatenation(database_obj_source=database_connection_source,
-    #                                                             database_obj_target=database_connection_target,
-    #                                                             source_schema=concatenation_data.value['source_schema'],
-    #                                                             target_schema=concatenation_data.value['target_schema'],
-    #                                                             source_table=concatenation_data.value['source_table'],
-    #                                                             target_table=concatenation_data.value['target_table'],
-    #                                                             columns=concatenation_data.value['columns'])
+    @pytest.mark.parametrize("database_connection_source", [database_type_source], indirect=True)
+    @pytest.mark.parametrize("database_connection_target", [database_type_target], indirect=True)
+    def test_validation_after_concatenation(self, database_connection_source, database_connection_target):
+        data_list = jsonpath_ng.parse("$.format[*].concatenation[*].tables[*]").find(self.data_transformation)
+        for concatenation_data in data_list:
+            self.data_validation.validation_after_concatenation(database_obj_source=database_connection_source,
+                                                                database_obj_target=database_connection_target,
+                                                                source_schema=concatenation_data.value['source_schema'],
+                                                                target_schema=concatenation_data.value['target_schema'],
+                                                                source_table=concatenation_data.value['source_table'],
+                                                                target_table=concatenation_data.value['target_table'],
+                                                                columns=concatenation_data.value['columns'])
 
-    # # Test for Duplicate Entry validation
+    # Test for Duplicate Entry validation
     # def test_duplicate_entries_validation(self):
     #     # Iterate over the tables and perform validation
     #     for table in self.meta_data['tables']:
