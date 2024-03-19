@@ -2,7 +2,7 @@ import pytest
 from Client.client_relational_database.connection.client_mysql.mySQL import MySQLConnection
 from Client.client_relational_database.connection.client_mssql.pyODBC import PyODBCConnection
 from Client.client_relational_database.connection.client_postgres.postGres import PostgresConnection
-from Project_Relational_Database.Config.config import Configuration
+from Project_FlatFiles.Config.config import Configuration
 
 
 class BaseClass:

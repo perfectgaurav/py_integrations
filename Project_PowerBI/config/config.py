@@ -4,8 +4,8 @@ from Core.utilities.file_reader import read_file
 class Configuration:
     def __init__(self):
         # Load JSON meta_data from the config file
-        self.json_data = read_file("Project_PowerBI\\config\\Resouces\\config.json")
-        self.properties_data = read_file("Project_Relational_Database\\Config\\Resouces\\config.properties")
+        self.json_data = read_file("Project_PowerBI\\config\\Resources\\config.json")
+        self.properties_data = read_file("Project_Relational_Database\\Config\\Resources\\config.properties")
 
     # Defining a method to read values from the .properties Config file
     def properties_config(self, key):
