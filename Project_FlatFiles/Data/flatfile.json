@@ -1,0 +1,42 @@
+{
+  "dbType": "MSSQL",
+  "flat_file": [
+    {
+      "csv": [
+        {
+          "csv_path": "Project_FlatFiles\\Data\\Person_Target.csv",
+          "target_table": "person_target",
+          "target_schema": "dbo"
+        }
+      ]
+    },
+    {
+      "excel": [
+        {
+          "file_path": "Project_FlatFiles\\Data\\Person_Target.xlsx",
+          "sheet_name": "Sheet1",
+          "target_table": "person_target",
+          "target_schema": "dbo"
+        }
+      ]
+    },
+    {
+      "json": [
+        {
+          "file_path": "Project_FlatFiles\\Data\\person_target_json.json",
+          "target_table": "person_target",
+          "target_schema": "dbo"
+        }
+      ]
+    },
+    {
+      "xml": [
+        {
+          "file_path": "Project_FlatFiles\\Data\\Person_Target_XML.xml",
+          "target_table": "person_target",
+          "target_schema": "dbo"
+        }
+      ]
+    }
+  ]
+}

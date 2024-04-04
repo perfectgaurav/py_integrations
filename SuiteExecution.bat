@@ -1,0 +1,1 @@
+pytest -v Project_FlatFiles/Test/test_data_validation.py Project_Relational_Database/Test/test_data_format.py Project_Relational_Database/Test/test_data_validation.py Project_Relational_Database/Test/test_meta_data.py Project_Non_Relational_Database/Test/test_mongodb_data_validation.py
