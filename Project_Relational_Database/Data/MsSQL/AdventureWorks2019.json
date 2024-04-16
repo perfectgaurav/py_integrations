@@ -1,0 +1,5624 @@
+{
+  "dbType": "MSSQL",
+  "tables": [
+    {
+      "table_name": "SalesTaxRate",
+      "table_schema": "Sales",
+      "primary_key": [
+        "SalesTaxRateID"
+      ],
+      "columns": [
+        {
+          "column_name": "SalesTaxRateID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "StateProvinceID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "TaxType",
+          "datatype": "tinyint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "TaxRate",
+          "datatype": "smallmoney",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "((0.00))",
+          "data_length": null
+        },
+        {
+          "column_name": "Name",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "PersonCreditCard",
+      "table_schema": "Sales",
+      "primary_key": [
+        "BusinessEntityID",
+        "CreditCardID"
+      ],
+      "columns": [
+        {
+          "column_name": "BusinessEntityID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "CreditCardID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "PersonPhone",
+      "table_schema": "Person",
+      "primary_key": [
+        "BusinessEntityID",
+        "PhoneNumber",
+        "PhoneNumberTypeID"
+      ],
+      "columns": [
+        {
+          "column_name": "BusinessEntityID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "PhoneNumber",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 25
+        },
+        {
+          "column_name": "PhoneNumberTypeID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "SalesTerritory",
+      "table_schema": "Sales",
+      "primary_key": [
+        "TerritoryID"
+      ],
+      "columns": [
+        {
+          "column_name": "TerritoryID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Name",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "CountryRegionCode",
+          "datatype": "nvarchar",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 3
+        },
+        {
+          "column_name": "Group",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "SalesYTD",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((0.00))",
+          "data_length": null
+        },
+        {
+          "column_name": "SalesLastYear",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((0.00))",
+          "data_length": null
+        },
+        {
+          "column_name": "CostYTD",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((0.00))",
+          "data_length": null
+        },
+        {
+          "column_name": "CostLastYear",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((0.00))",
+          "data_length": null
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "PhoneNumberType",
+      "table_schema": "Person",
+      "primary_key": [
+        "PhoneNumberTypeID"
+      ],
+      "columns": [
+        {
+          "column_name": "PhoneNumberTypeID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Name",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "Product",
+      "table_schema": "Production",
+      "primary_key": [
+        "ProductID"
+      ],
+      "columns": [
+        {
+          "column_name": "ProductID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Name",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "ProductNumber",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 25
+        },
+        {
+          "column_name": "MakeFlag",
+          "datatype": "bit",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "((1))",
+          "data_length": null
+        },
+        {
+          "column_name": "FinishedGoodsFlag",
+          "datatype": "bit",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "((1))",
+          "data_length": null
+        },
+        {
+          "column_name": "Color",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 15
+        },
+        {
+          "column_name": "SafetyStockLevel",
+          "datatype": "smallint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ReorderPoint",
+          "datatype": "smallint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "StandardCost",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ListPrice",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Size",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 5
+        },
+        {
+          "column_name": "SizeUnitMeasureCode",
+          "datatype": "nchar",
+          "foreign_key": true,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 3
+        },
+        {
+          "column_name": "WeightUnitMeasureCode",
+          "datatype": "nchar",
+          "foreign_key": true,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 3
+        },
+        {
+          "column_name": "Weight",
+          "datatype": "decimal",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "DaysToManufacture",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ProductLine",
+          "datatype": "nchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": true,
+          "default": null,
+          "data_length": 2
+        },
+        {
+          "column_name": "Class",
+          "datatype": "nchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": true,
+          "default": null,
+          "data_length": 2
+        },
+        {
+          "column_name": "Style",
+          "datatype": "nchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": true,
+          "default": null,
+          "data_length": 2
+        },
+        {
+          "column_name": "ProductSubcategoryID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ProductModelID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "SellStartDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "SellEndDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "DiscontinuedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "SalesTerritoryHistory",
+      "table_schema": "Sales",
+      "primary_key": [
+        "BusinessEntityID",
+        "StartDate",
+        "TerritoryID"
+      ],
+      "columns": [
+        {
+          "column_name": "BusinessEntityID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "TerritoryID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "StartDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "EndDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "ScrapReason",
+      "table_schema": "Production",
+      "primary_key": [
+        "ScrapReasonID"
+      ],
+      "columns": [
+        {
+          "column_name": "ScrapReasonID",
+          "datatype": "smallint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Name",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "Shift",
+      "table_schema": "HumanResources",
+      "primary_key": [
+        "ShiftID"
+      ],
+      "columns": [
+        {
+          "column_name": "ShiftID",
+          "datatype": "tinyint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Name",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "StartTime",
+          "datatype": "time",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "EndTime",
+          "datatype": "time",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "ProductCategory",
+      "table_schema": "Production",
+      "primary_key": [
+        "ProductCategoryID"
+      ],
+      "columns": [
+        {
+          "column_name": "ProductCategoryID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Name",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "ShipMethod",
+      "table_schema": "Purchasing",
+      "primary_key": [
+        "ShipMethodID"
+      ],
+      "columns": [
+        {
+          "column_name": "ShipMethodID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Name",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "ShipBase",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((0.00))",
+          "data_length": null
+        },
+        {
+          "column_name": "ShipRate",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((0.00))",
+          "data_length": null
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "ProductCostHistory",
+      "table_schema": "Production",
+      "primary_key": [
+        "ProductID",
+        "StartDate"
+      ],
+      "columns": [
+        {
+          "column_name": "ProductID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "StartDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "EndDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "StandardCost",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "ProductDescription",
+      "table_schema": "Production",
+      "primary_key": [
+        "ProductDescriptionID"
+      ],
+      "columns": [
+        {
+          "column_name": "ProductDescriptionID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Description",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 400
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "ShoppingCartItem",
+      "table_schema": "Sales",
+      "primary_key": [
+        "ShoppingCartItemID"
+      ],
+      "columns": [
+        {
+          "column_name": "ShoppingCartItemID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ShoppingCartID",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "Quantity",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((1))",
+          "data_length": null
+        },
+        {
+          "column_name": "ProductID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "DateCreated",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "ProductDocument",
+      "table_schema": "Production",
+      "primary_key": [
+        "DocumentNode",
+        "ProductID"
+      ],
+      "columns": [
+        {
+          "column_name": "ProductID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "DocumentNode",
+          "datatype": "hierarchyid",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 892
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "DatabaseLog",
+      "table_schema": "dbo",
+      "primary_key": [
+        "DatabaseLogID"
+      ],
+      "columns": [
+        {
+          "column_name": "DatabaseLogID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "PostTime",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "DatabaseUser",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 128
+        },
+        {
+          "column_name": "Event",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 128
+        },
+        {
+          "column_name": "Schema",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 128
+        },
+        {
+          "column_name": "Object",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 128
+        },
+        {
+          "column_name": "TSQL",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": -1
+        },
+        {
+          "column_name": "XmlEvent",
+          "datatype": "xml",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": -1
+        }
+      ]
+    },
+    {
+      "table_name": "ProductInventory",
+      "table_schema": "Production",
+      "primary_key": [
+        "LocationID",
+        "ProductID"
+      ],
+      "columns": [
+        {
+          "column_name": "ProductID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "LocationID",
+          "datatype": "smallint",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Shelf",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": 10
+        },
+        {
+          "column_name": "Bin",
+          "datatype": "tinyint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Quantity",
+          "datatype": "smallint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "((0))",
+          "data_length": null
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "SpecialOffer",
+      "table_schema": "Sales",
+      "primary_key": [
+        "SpecialOfferID"
+      ],
+      "columns": [
+        {
+          "column_name": "SpecialOfferID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Description",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 255
+        },
+        {
+          "column_name": "DiscountPct",
+          "datatype": "smallmoney",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((0.00))",
+          "data_length": null
+        },
+        {
+          "column_name": "Type",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "Category",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "StartDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "EndDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "MinQty",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((0))",
+          "data_length": null
+        },
+        {
+          "column_name": "MaxQty",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "ErrorLog",
+      "table_schema": "dbo",
+      "primary_key": [
+        "ErrorLogID"
+      ],
+      "columns": [
+        {
+          "column_name": "ErrorLogID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ErrorTime",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        },
+        {
+          "column_name": "UserName",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 128
+        },
+        {
+          "column_name": "ErrorNumber",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ErrorSeverity",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ErrorState",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ErrorProcedure",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 126
+        },
+        {
+          "column_name": "ErrorLine",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ErrorMessage",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 4000
+        }
+      ]
+    },
+    {
+      "table_name": "ProductListPriceHistory",
+      "table_schema": "Production",
+      "primary_key": [
+        "ProductID",
+        "StartDate"
+      ],
+      "columns": [
+        {
+          "column_name": "ProductID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "StartDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "EndDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ListPrice",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "Address",
+      "table_schema": "Person",
+      "primary_key": [
+        "AddressID"
+      ],
+      "columns": [
+        {
+          "column_name": "AddressID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "AddressLine1",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 60
+        },
+        {
+          "column_name": "AddressLine2",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 60
+        },
+        {
+          "column_name": "City",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 30
+        },
+        {
+          "column_name": "StateProvinceID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "PostalCode",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 15
+        },
+        {
+          "column_name": "SpatialLocation",
+          "datatype": "geography",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": -1
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "SpecialOfferProduct",
+      "table_schema": "Sales",
+      "primary_key": [
+        "ProductID",
+        "SpecialOfferID"
+      ],
+      "columns": [
+        {
+          "column_name": "SpecialOfferID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ProductID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "ProductModel",
+      "table_schema": "Production",
+      "primary_key": [
+        "ProductModelID"
+      ],
+      "columns": [
+        {
+          "column_name": "ProductModelID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Name",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "CatalogDescription",
+          "datatype": "xml",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": -1
+        },
+        {
+          "column_name": "Instructions",
+          "datatype": "xml",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": -1
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "AddressType",
+      "table_schema": "Person",
+      "primary_key": [
+        "AddressTypeID"
+      ],
+      "columns": [
+        {
+          "column_name": "AddressTypeID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Name",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "StateProvince",
+      "table_schema": "Person",
+      "primary_key": [
+        "StateProvinceID"
+      ],
+      "columns": [
+        {
+          "column_name": "StateProvinceID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "StateProvinceCode",
+          "datatype": "nchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 3
+        },
+        {
+          "column_name": "CountryRegionCode",
+          "datatype": "nvarchar",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 3
+        },
+        {
+          "column_name": "IsOnlyStateProvinceFlag",
+          "datatype": "bit",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "((1))",
+          "data_length": null
+        },
+        {
+          "column_name": "Name",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "TerritoryID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "ProductModelIllustration",
+      "table_schema": "Production",
+      "primary_key": [
+        "IllustrationID",
+        "ProductModelID"
+      ],
+      "columns": [
+        {
+          "column_name": "ProductModelID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "IllustrationID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "AWBuildVersion",
+      "table_schema": "dbo",
+      "primary_key": [
+        "SystemInformationID"
+      ],
+      "columns": [
+        {
+          "column_name": "SystemInformationID",
+          "datatype": "tinyint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Database Version",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 25
+        },
+        {
+          "column_name": "VersionDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "ProductModelProductDescriptionCulture",
+      "table_schema": "Production",
+      "primary_key": [
+        "CultureID",
+        "ProductDescriptionID",
+        "ProductModelID"
+      ],
+      "columns": [
+        {
+          "column_name": "ProductModelID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ProductDescriptionID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "CultureID",
+          "datatype": "nchar",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 6
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "BillOfMaterials",
+      "table_schema": "Production",
+      "primary_key": [
+        "BillOfMaterialsID"
+      ],
+      "columns": [
+        {
+          "column_name": "BillOfMaterialsID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ProductAssemblyID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": true,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ComponentID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "StartDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "(getdate())",
+          "data_length": null
+        },
+        {
+          "column_name": "EndDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "UnitMeasureCode",
+          "datatype": "nchar",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 3
+        },
+        {
+          "column_name": "BOMLevel",
+          "datatype": "smallint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "PerAssemblyQty",
+          "datatype": "decimal",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((1.00))",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "Store",
+      "table_schema": "Sales",
+      "primary_key": [
+        "BusinessEntityID"
+      ],
+      "columns": [
+        {
+          "column_name": "BusinessEntityID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Name",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "SalesPersonID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Demographics",
+          "datatype": "xml",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": -1
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "ProductPhoto",
+      "table_schema": "Production",
+      "primary_key": [
+        "ProductPhotoID"
+      ],
+      "columns": [
+        {
+          "column_name": "ProductPhotoID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ThumbNailPhoto",
+          "datatype": "varbinary",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": -1
+        },
+        {
+          "column_name": "ThumbnailPhotoFileName",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "LargePhoto",
+          "datatype": "varbinary",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": -1
+        },
+        {
+          "column_name": "LargePhotoFileName",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "ProductProductPhoto",
+      "table_schema": "Production",
+      "primary_key": [
+        "ProductID",
+        "ProductPhotoID"
+      ],
+      "columns": [
+        {
+          "column_name": "ProductID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ProductPhotoID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Primary",
+          "datatype": "bit",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "((0))",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "TransactionHistory",
+      "table_schema": "Production",
+      "primary_key": [
+        "TransactionID"
+      ],
+      "columns": [
+        {
+          "column_name": "TransactionID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ProductID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ReferenceOrderID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ReferenceOrderLineID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "((0))",
+          "data_length": null
+        },
+        {
+          "column_name": "TransactionDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        },
+        {
+          "column_name": "TransactionType",
+          "datatype": "nchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": 1
+        },
+        {
+          "column_name": "Quantity",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ActualCost",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "ProductReview",
+      "table_schema": "Production",
+      "primary_key": [
+        "ProductReviewID"
+      ],
+      "columns": [
+        {
+          "column_name": "ProductReviewID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ProductID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ReviewerName",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "ReviewDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        },
+        {
+          "column_name": "EmailAddress",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "Rating",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Comments",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 3850
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "sysdiagrams",
+      "table_schema": "dbo",
+      "primary_key": [
+        "diagram_id"
+      ],
+      "columns": [
+        {
+          "column_name": "name",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 128
+        },
+        {
+          "column_name": "principal_id",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "diagram_id",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "version",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "definition",
+          "datatype": "varbinary",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": -1
+        }
+      ]
+    },
+    {
+      "table_name": "BusinessEntity",
+      "table_schema": "Person",
+      "primary_key": [
+        "BusinessEntityID"
+      ],
+      "columns": [
+        {
+          "column_name": "BusinessEntityID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "TransactionHistoryArchive",
+      "table_schema": "Production",
+      "primary_key": [
+        "TransactionID"
+      ],
+      "columns": [
+        {
+          "column_name": "TransactionID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ProductID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ReferenceOrderID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ReferenceOrderLineID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "((0))",
+          "data_length": null
+        },
+        {
+          "column_name": "TransactionDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        },
+        {
+          "column_name": "TransactionType",
+          "datatype": "nchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": 1
+        },
+        {
+          "column_name": "Quantity",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ActualCost",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "ProductSubcategory",
+      "table_schema": "Production",
+      "primary_key": [
+        "ProductSubcategoryID"
+      ],
+      "columns": [
+        {
+          "column_name": "ProductSubcategoryID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ProductCategoryID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Name",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "BusinessEntityAddress",
+      "table_schema": "Person",
+      "primary_key": [
+        "AddressID",
+        "AddressTypeID",
+        "BusinessEntityID"
+      ],
+      "columns": [
+        {
+          "column_name": "BusinessEntityID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "AddressID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "AddressTypeID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "ProductVendor",
+      "table_schema": "Purchasing",
+      "primary_key": [
+        "BusinessEntityID",
+        "ProductID"
+      ],
+      "columns": [
+        {
+          "column_name": "ProductID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "BusinessEntityID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "AverageLeadTime",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "StandardPrice",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "LastReceiptCost",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "LastReceiptDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "MinOrderQty",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "MaxOrderQty",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "OnOrderQty",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "UnitMeasureCode",
+          "datatype": "nchar",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 3
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "BusinessEntityContact",
+      "table_schema": "Person",
+      "primary_key": [
+        "BusinessEntityID",
+        "ContactTypeID",
+        "PersonID"
+      ],
+      "columns": [
+        {
+          "column_name": "BusinessEntityID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "PersonID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ContactTypeID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "UnitMeasure",
+      "table_schema": "Production",
+      "primary_key": [
+        "UnitMeasureCode"
+      ],
+      "columns": [
+        {
+          "column_name": "UnitMeasureCode",
+          "datatype": "nchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 3
+        },
+        {
+          "column_name": "Name",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "Vendor",
+      "table_schema": "Purchasing",
+      "primary_key": [
+        "BusinessEntityID"
+      ],
+      "columns": [
+        {
+          "column_name": "BusinessEntityID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "AccountNumber",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 15
+        },
+        {
+          "column_name": "Name",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "CreditRating",
+          "datatype": "tinyint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "PreferredVendorStatus",
+          "datatype": "bit",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "((1))",
+          "data_length": null
+        },
+        {
+          "column_name": "ActiveFlag",
+          "datatype": "bit",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "((1))",
+          "data_length": null
+        },
+        {
+          "column_name": "PurchasingWebServiceURL",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 1024
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "ContactType",
+      "table_schema": "Person",
+      "primary_key": [
+        "ContactTypeID"
+      ],
+      "columns": [
+        {
+          "column_name": "ContactTypeID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Name",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "CountryRegionCurrency",
+      "table_schema": "Sales",
+      "primary_key": [
+        "CountryRegionCode",
+        "CurrencyCode"
+      ],
+      "columns": [
+        {
+          "column_name": "CountryRegionCode",
+          "datatype": "nvarchar",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 3
+        },
+        {
+          "column_name": "CurrencyCode",
+          "datatype": "nchar",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 3
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "CountryRegion",
+      "table_schema": "Person",
+      "primary_key": [
+        "CountryRegionCode"
+      ],
+      "columns": [
+        {
+          "column_name": "CountryRegionCode",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 3
+        },
+        {
+          "column_name": "Name",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "WorkOrder",
+      "table_schema": "Production",
+      "primary_key": [
+        "WorkOrderID"
+      ],
+      "columns": [
+        {
+          "column_name": "WorkOrderID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ProductID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "OrderQty",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "StockedQty",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ScrappedQty",
+          "datatype": "smallint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "StartDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "EndDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "DueDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ScrapReasonID",
+          "datatype": "smallint",
+          "foreign_key": true,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "PurchaseOrderDetail",
+      "table_schema": "Purchasing",
+      "primary_key": [
+        "PurchaseOrderDetailID",
+        "PurchaseOrderID"
+      ],
+      "columns": [
+        {
+          "column_name": "PurchaseOrderID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "PurchaseOrderDetailID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "DueDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "OrderQty",
+          "datatype": "smallint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ProductID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "UnitPrice",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "LineTotal",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ReceivedQty",
+          "datatype": "decimal",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "RejectedQty",
+          "datatype": "decimal",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "StockedQty",
+          "datatype": "decimal",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "CreditCard",
+      "table_schema": "Sales",
+      "primary_key": [
+        "CreditCardID"
+      ],
+      "columns": [
+        {
+          "column_name": "CreditCardID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "CardType",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "CardNumber",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 25
+        },
+        {
+          "column_name": "ExpMonth",
+          "datatype": "tinyint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ExpYear",
+          "datatype": "smallint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "Culture",
+      "table_schema": "Production",
+      "primary_key": [
+        "CultureID"
+      ],
+      "columns": [
+        {
+          "column_name": "CultureID",
+          "datatype": "nchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 6
+        },
+        {
+          "column_name": "Name",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "WorkOrderRouting",
+      "table_schema": "Production",
+      "primary_key": [
+        "OperationSequence",
+        "ProductID",
+        "WorkOrderID"
+      ],
+      "columns": [
+        {
+          "column_name": "WorkOrderID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ProductID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "OperationSequence",
+          "datatype": "smallint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "LocationID",
+          "datatype": "smallint",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ScheduledStartDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ScheduledEndDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ActualStartDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ActualEndDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ActualResourceHrs",
+          "datatype": "decimal",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "PlannedCost",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ActualCost",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "Currency",
+      "table_schema": "Sales",
+      "primary_key": [
+        "CurrencyCode"
+      ],
+      "columns": [
+        {
+          "column_name": "CurrencyCode",
+          "datatype": "nchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 3
+        },
+        {
+          "column_name": "Name",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "PurchaseOrderHeader",
+      "table_schema": "Purchasing",
+      "primary_key": [
+        "PurchaseOrderID"
+      ],
+      "columns": [
+        {
+          "column_name": "PurchaseOrderID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "RevisionNumber",
+          "datatype": "tinyint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "((0))",
+          "data_length": null
+        },
+        {
+          "column_name": "Status",
+          "datatype": "tinyint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((1))",
+          "data_length": null
+        },
+        {
+          "column_name": "EmployeeID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "VendorID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ShipMethodID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "OrderDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "(getdate())",
+          "data_length": null
+        },
+        {
+          "column_name": "ShipDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "SubTotal",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((0.00))",
+          "data_length": null
+        },
+        {
+          "column_name": "TaxAmt",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((0.00))",
+          "data_length": null
+        },
+        {
+          "column_name": "Freight",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((0.00))",
+          "data_length": null
+        },
+        {
+          "column_name": "TotalDue",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "Person_target",
+      "table_schema": "dbo",
+      "primary_key": [
+        "BusinessEntityID"
+      ],
+      "columns": [
+        {
+          "column_name": "BusinessEntityID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "FULL_NAME",
+          "datatype": "varchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 100
+        },
+        {
+          "column_name": "EmailAddress",
+          "datatype": "varchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "Address",
+          "datatype": "varchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 100
+        },
+        {
+          "column_name": "phone_number",
+          "datatype": "varchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "AddressTypeName",
+          "datatype": "varchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        }
+      ]
+    },
+    {
+      "table_name": "CurrencyRate",
+      "table_schema": "Sales",
+      "primary_key": [
+        "CurrencyRateID"
+      ],
+      "columns": [
+        {
+          "column_name": "CurrencyRateID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "CurrencyRateDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "FromCurrencyCode",
+          "datatype": "nchar",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 3
+        },
+        {
+          "column_name": "ToCurrencyCode",
+          "datatype": "nchar",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 3
+        },
+        {
+          "column_name": "AverageRate",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "EndOfDayRate",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "productdescription_target",
+      "table_schema": "dbo",
+      "primary_key": [
+        "ProductDescriptionID"
+      ],
+      "columns": [
+        {
+          "column_name": "ProductDescriptionID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "Customer",
+      "table_schema": "Sales",
+      "primary_key": [
+        "CustomerID"
+      ],
+      "columns": [
+        {
+          "column_name": "CustomerID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "PersonID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "StoreID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "TerritoryID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "AccountNumber",
+          "datatype": "varchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 10
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "Department",
+      "table_schema": "HumanResources",
+      "primary_key": [
+        "DepartmentID"
+      ],
+      "columns": [
+        {
+          "column_name": "DepartmentID",
+          "datatype": "smallint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Name",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "GroupName",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "ProductListPriceHistory_target",
+      "table_schema": "dbo",
+      "primary_key": [],
+      "columns": [
+        {
+          "column_name": "ProductID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "StartDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "EndDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ListPrice",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "Sales_Target",
+      "table_schema": "dbo",
+      "primary_key": [
+        "BusinessEntityID"
+      ],
+      "columns": [
+        {
+          "column_name": "BusinessEntityID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Card_Type",
+          "datatype": "varchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "TerritoryID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "TerritoryName",
+          "datatype": "varchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "Country_Group",
+          "datatype": "varchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "CreditCardNumber",
+          "datatype": "varchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "card_exp_date",
+          "datatype": "varchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "New_salesYTD",
+          "datatype": "float",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Sales_indicator",
+          "datatype": "varchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "CradDetails_Indicator",
+          "datatype": "varchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "FULL_NAME",
+          "datatype": "varchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 100
+        },
+        {
+          "column_name": "EmailAddress",
+          "datatype": "varchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "Address",
+          "datatype": "varchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 100
+        },
+        {
+          "column_name": "phone_number",
+          "datatype": "varchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "AddressTypeName",
+          "datatype": "varchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        }
+      ]
+    },
+    {
+      "table_name": "Document",
+      "table_schema": "Production",
+      "primary_key": [
+        "DocumentNode"
+      ],
+      "columns": [
+        {
+          "column_name": "DocumentNode",
+          "datatype": "hierarchyid",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 892
+        },
+        {
+          "column_name": "DocumentLevel",
+          "datatype": "smallint",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Title",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "Owner",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "FolderFlag",
+          "datatype": "bit",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "((0))",
+          "data_length": null
+        },
+        {
+          "column_name": "FileName",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 400
+        },
+        {
+          "column_name": "FileExtension",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 8
+        },
+        {
+          "column_name": "Revision",
+          "datatype": "nchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 5
+        },
+        {
+          "column_name": "ChangeNumber",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "((0))",
+          "data_length": null
+        },
+        {
+          "column_name": "Status",
+          "datatype": "tinyint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "DocumentSummary",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": -1
+        },
+        {
+          "column_name": "Document",
+          "datatype": "varbinary",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": -1
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "SalesOrderDetail",
+      "table_schema": "Sales",
+      "primary_key": [
+        "SalesOrderDetailID",
+        "SalesOrderID"
+      ],
+      "columns": [
+        {
+          "column_name": "SalesOrderID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "SalesOrderDetailID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "CarrierTrackingNumber",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 25
+        },
+        {
+          "column_name": "OrderQty",
+          "datatype": "smallint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ProductID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "SpecialOfferID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "UnitPrice",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "UnitPriceDiscount",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((0.0))",
+          "data_length": null
+        },
+        {
+          "column_name": "LineTotal",
+          "datatype": "numeric",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "EmailAddress",
+      "table_schema": "Person",
+      "primary_key": [
+        "BusinessEntityID",
+        "EmailAddressID"
+      ],
+      "columns": [
+        {
+          "column_name": "BusinessEntityID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "EmailAddressID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "EmailAddress",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "Employee",
+      "table_schema": "HumanResources",
+      "primary_key": [
+        "BusinessEntityID"
+      ],
+      "columns": [
+        {
+          "column_name": "BusinessEntityID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "NationalIDNumber",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 15
+        },
+        {
+          "column_name": "LoginID",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 256
+        },
+        {
+          "column_name": "OrganizationNode",
+          "datatype": "hierarchyid",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 892
+        },
+        {
+          "column_name": "OrganizationLevel",
+          "datatype": "smallint",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "JobTitle",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "BirthDate",
+          "datatype": "date",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "MaritalStatus",
+          "datatype": "nchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": 1
+        },
+        {
+          "column_name": "Gender",
+          "datatype": "nchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": 1
+        },
+        {
+          "column_name": "HireDate",
+          "datatype": "date",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "SalariedFlag",
+          "datatype": "bit",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "((1))",
+          "data_length": null
+        },
+        {
+          "column_name": "VacationHours",
+          "datatype": "smallint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((0))",
+          "data_length": null
+        },
+        {
+          "column_name": "SickLeaveHours",
+          "datatype": "smallint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((0))",
+          "data_length": null
+        },
+        {
+          "column_name": "CurrentFlag",
+          "datatype": "bit",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "((1))",
+          "data_length": null
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "SalesOrderHeader",
+      "table_schema": "Sales",
+      "primary_key": [
+        "SalesOrderID"
+      ],
+      "columns": [
+        {
+          "column_name": "SalesOrderID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "RevisionNumber",
+          "datatype": "tinyint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "((0))",
+          "data_length": null
+        },
+        {
+          "column_name": "OrderDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "(getdate())",
+          "data_length": null
+        },
+        {
+          "column_name": "DueDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ShipDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Status",
+          "datatype": "tinyint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((1))",
+          "data_length": null
+        },
+        {
+          "column_name": "OnlineOrderFlag",
+          "datatype": "bit",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "((1))",
+          "data_length": null
+        },
+        {
+          "column_name": "SalesOrderNumber",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 25
+        },
+        {
+          "column_name": "PurchaseOrderNumber",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 25
+        },
+        {
+          "column_name": "AccountNumber",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 15
+        },
+        {
+          "column_name": "CustomerID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "SalesPersonID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "TerritoryID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "BillToAddressID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ShipToAddressID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ShipMethodID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "CreditCardID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "CreditCardApprovalCode",
+          "datatype": "varchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 15
+        },
+        {
+          "column_name": "CurrencyRateID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "SubTotal",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((0.00))",
+          "data_length": null
+        },
+        {
+          "column_name": "TaxAmt",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((0.00))",
+          "data_length": null
+        },
+        {
+          "column_name": "Freight",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((0.00))",
+          "data_length": null
+        },
+        {
+          "column_name": "TotalDue",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Comment",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 128
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "ProductListPriceHistory_new",
+      "table_schema": "dbo",
+      "primary_key": [],
+      "columns": [
+        {
+          "column_name": "ProductID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "StartDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "EndDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ListPrice",
+          "datatype": "decimal",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "target_SCD_1",
+      "table_schema": "dbo",
+      "primary_key": [],
+      "columns": [
+        {
+          "column_name": "ProductID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "StartDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "EndDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ListPrice",
+          "datatype": "decimal",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "target_SCD_3",
+      "table_schema": "dbo",
+      "primary_key": [],
+      "columns": [
+        {
+          "column_name": "ProductID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "StartDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "EndDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ListPrice",
+          "datatype": "decimal",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "PreviousListPrice",
+          "datatype": "decimal",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "CustomerData",
+      "table_schema": "dbo",
+      "primary_key": [
+        "CustomerID"
+      ],
+      "columns": [
+        {
+          "column_name": "CustomerID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "TotalOrderValue",
+          "datatype": "decimal",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "HighValueCustomer",
+          "datatype": "bit",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "target_SCD_2",
+      "table_schema": "dbo",
+      "primary_key": [],
+      "columns": [
+        {
+          "column_name": "ProductID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "StartDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "EndDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ListPrice",
+          "datatype": "decimal",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "isCurrent",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "EmployeeDepartmentHistory",
+      "table_schema": "HumanResources",
+      "primary_key": [
+        "BusinessEntityID",
+        "DepartmentID",
+        "ShiftID",
+        "StartDate"
+      ],
+      "columns": [
+        {
+          "column_name": "BusinessEntityID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "DepartmentID",
+          "datatype": "smallint",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ShiftID",
+          "datatype": "tinyint",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "StartDate",
+          "datatype": "date",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "EndDate",
+          "datatype": "date",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "EmployeePayHistory",
+      "table_schema": "HumanResources",
+      "primary_key": [
+        "BusinessEntityID",
+        "RateChangeDate"
+      ],
+      "columns": [
+        {
+          "column_name": "BusinessEntityID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "RateChangeDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Rate",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "PayFrequency",
+          "datatype": "tinyint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "SalesOrderHeaderSalesReason",
+      "table_schema": "Sales",
+      "primary_key": [
+        "SalesOrderID",
+        "SalesReasonID"
+      ],
+      "columns": [
+        {
+          "column_name": "SalesOrderID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "SalesReasonID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "SalesPerson",
+      "table_schema": "Sales",
+      "primary_key": [
+        "BusinessEntityID"
+      ],
+      "columns": [
+        {
+          "column_name": "BusinessEntityID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "TerritoryID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "SalesQuota",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Bonus",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((0.00))",
+          "data_length": null
+        },
+        {
+          "column_name": "CommissionPct",
+          "datatype": "smallmoney",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((0.00))",
+          "data_length": null
+        },
+        {
+          "column_name": "SalesYTD",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((0.00))",
+          "data_length": null
+        },
+        {
+          "column_name": "SalesLastYear",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((0.00))",
+          "data_length": null
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "Illustration",
+      "table_schema": "Production",
+      "primary_key": [
+        "IllustrationID"
+      ],
+      "columns": [
+        {
+          "column_name": "IllustrationID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Diagram",
+          "datatype": "xml",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": -1
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "JobCandidate",
+      "table_schema": "HumanResources",
+      "primary_key": [
+        "JobCandidateID"
+      ],
+      "columns": [
+        {
+          "column_name": "JobCandidateID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "BusinessEntityID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Resume",
+          "datatype": "xml",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": -1
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "Location",
+      "table_schema": "Production",
+      "primary_key": [
+        "LocationID"
+      ],
+      "columns": [
+        {
+          "column_name": "LocationID",
+          "datatype": "smallint",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Name",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "CostRate",
+          "datatype": "smallmoney",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((0.00))",
+          "data_length": null
+        },
+        {
+          "column_name": "Availability",
+          "datatype": "decimal",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((0.00))",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "Password",
+      "table_schema": "Person",
+      "primary_key": [
+        "BusinessEntityID"
+      ],
+      "columns": [
+        {
+          "column_name": "BusinessEntityID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "PasswordHash",
+          "datatype": "varchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 128
+        },
+        {
+          "column_name": "PasswordSalt",
+          "datatype": "varchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 10
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "SalesPersonQuotaHistory",
+      "table_schema": "Sales",
+      "primary_key": [
+        "BusinessEntityID",
+        "QuotaDate"
+      ],
+      "columns": [
+        {
+          "column_name": "BusinessEntityID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "QuotaDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "SalesQuota",
+          "datatype": "money",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "Person",
+      "table_schema": "Person",
+      "primary_key": [
+        "BusinessEntityID"
+      ],
+      "columns": [
+        {
+          "column_name": "BusinessEntityID",
+          "datatype": "int",
+          "foreign_key": true,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "PersonType",
+          "datatype": "nchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": null,
+          "data_length": 2
+        },
+        {
+          "column_name": "NameStyle",
+          "datatype": "bit",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "((0))",
+          "data_length": null
+        },
+        {
+          "column_name": "Title",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 8
+        },
+        {
+          "column_name": "FirstName",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "MiddleName",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "LastName",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "Suffix",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": 10
+        },
+        {
+          "column_name": "EmailPromotion",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": true,
+          "default": "((0))",
+          "data_length": null
+        },
+        {
+          "column_name": "AdditionalContactInfo",
+          "datatype": "xml",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": -1
+        },
+        {
+          "column_name": "Demographics",
+          "datatype": "xml",
+          "foreign_key": false,
+          "is_nullable": true,
+          "check": false,
+          "default": null,
+          "data_length": -1
+        },
+        {
+          "column_name": "rowguid",
+          "datatype": "uniqueidentifier",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(newid())",
+          "data_length": null
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "SalesReason",
+      "table_schema": "Sales",
+      "primary_key": [
+        "SalesReasonID"
+      ],
+      "columns": [
+        {
+          "column_name": "SalesReasonID",
+          "datatype": "int",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "Name",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "ReasonType",
+          "datatype": "nvarchar",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": null,
+          "data_length": 50
+        },
+        {
+          "column_name": "ModifiedDate",
+          "datatype": "datetime",
+          "foreign_key": false,
+          "is_nullable": false,
+          "check": false,
+          "default": "(getdate())",
+          "data_length": null
+        }
+      ]
+    }
+  ]
+}

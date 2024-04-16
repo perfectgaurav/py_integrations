@@ -1,0 +1,798 @@
+{
+    "dbType": "MySQL",
+    "tables": [
+        {
+            "table_name": "users",
+            "primary_key": ["id"],
+            "columns": [
+                {
+                    "column_name": "id",
+                    "datatype": "int",
+                    "foreign_key": false,
+                    "Not_Null": true,
+                    "Data_length": null,
+                    "Default": null
+
+                },
+                {
+                    "column_name": "CategoryName",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": true,
+                    "Data_length": 15,
+                    "Default": null
+                },
+                {
+                    "column_name": "Description",
+                    "datatype": "ntext",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": null,
+                    "Default": 0
+                },
+                {
+                    "column_name": "Picture",
+                    "datatype": "image",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": null,
+                    "Default": null
+                }
+            ]
+        },
+        {
+            "table_name": "CustomerCustomerDemo",
+            "primary_key": "CustomerTypeID",
+            "columns": [
+                {
+                    "column_name": "CustomerID",
+                    "datatype": "nchar",
+                    "foreign_key": true,
+                    "Not_Null": true,
+                    "Data_length": 5,
+                    "Default": null
+                },
+                {
+                    "column_name": "CustomerTypeID",
+                    "datatype": "nchar",
+                    "foreign_key": true,
+                    "Not_Null": true,
+                    "Data_length": 5,
+                    "Default": null
+                }
+            ]
+        },
+        {
+            "table_name": "CustomerDemographics",
+            "primary_key": "CustomerTypeID",
+            "columns": [
+                {
+                    "column_name": "CustomerTypeID",
+                    "datatype": "nchar",
+                    "foreign_key": false,
+                    "Not_Null": true,
+                    "Data_length": 5,
+                    "Default": null
+                },
+                {
+                    "column_name": "CustomerDesc",
+                    "datatype": "ntext",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": null,
+                    "Default": null
+                }
+            ]
+        },
+        {
+            "table_name": "Customers",
+            "primary_key": "CustomerID",
+            "columns": [
+                {
+                    "column_name": "CustomerID",
+                    "datatype": "nchar",
+                    "foreign_key": false,
+                    "Not_Null": true,
+                    "Data_length": 5,
+                    "Default": null
+                },
+                {
+                    "column_name": "CompanyName",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": true,
+                    "Data_length": 40,
+                    "Default": null
+                },
+                {
+                    "column_name": "ContactName",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 30,
+                    "Default": null
+                },
+                {
+                    "column_name": "ContactTitle",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 30,
+                    "Default": null
+                },
+                {
+                    "column_name": "Address",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 60,
+                    "Default": null
+                },
+                {
+                    "column_name": "City",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 15,
+                    "Default": null
+                },
+                {
+                    "column_name": "Region",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 15,
+                    "Default": null
+                },
+                {
+                    "column_name": "PostalCode",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 10,
+                    "Default": null
+                },
+                {
+                    "column_name": "Country",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 15,
+                    "Default": null
+                },
+                {
+                    "column_name": "Phone",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 24,
+                    "Default": null
+                },
+                {
+                    "column_name": "Fax",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 24,
+                    "Default": null
+                }
+            ]
+        },
+        {
+            "table_name": "Employees",
+            "primary_key": "EmployeeID",
+            "columns": [
+                {
+                    "column_name": "EmployeeID",
+                    "datatype": "int",
+                    "foreign_key": false,
+                    "Not_Null": true,
+                    "Data_length": null,
+                    "Default": null
+                },
+                {
+                    "column_name": "LastName",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": true,
+                    "Data_length": 20,
+                    "Default": null
+                },
+                {
+                    "column_name": "FirstName",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": true,
+                    "Data_length": 10,
+                    "Default": null
+                },
+                {
+                    "column_name": "Title",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 30,
+                    "Default": null
+                },
+                {
+                    "column_name": "TitleOfCourtesy",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 25,
+                    "Default": null
+                },
+                {
+                    "column_name": "BirthDate",
+                    "datatype": "datetime",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Check": true,
+                    "Data_length": null,
+                    "Default": null
+                },
+                {
+                    "column_name": "HireDate",
+                    "datatype": "datetime",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": null,
+                    "Default": null
+                },
+                {
+                    "column_name": "Address",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 60,
+                    "Default": null
+                },
+                {
+                    "column_name": "City",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 15,
+                    "Default": null
+                },
+                {
+                    "column_name": "Region",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 15,
+                    "Default": null
+                },
+                {
+                    "column_name": "PostalCode",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 10,
+                    "Default": null
+                },
+                {
+                    "column_name": "Country",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 15,
+                    "Default": null
+                },
+                {
+                    "column_name": "HomePhone",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 24,
+                    "Default": null
+                },
+                {
+                    "column_name": "Extension",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 4,
+                    "Default": null
+                },
+                {
+                    "column_name": "Photo",
+                    "datatype": "image",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": null,
+                    "Default": null
+                },
+                {
+                    "column_name": "Notes",
+                    "datatype": "ntext",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": null,
+                    "Default": null
+                },
+                {
+                    "column_name": "ReportsTo",
+                    "datatype": "int",
+                    "foreign_key": true,
+                    "Not_Null": false,
+                    "Data_length": null,
+                    "Default": null
+                },
+                {
+                    "column_name": "PhotoPath",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 255,
+                    "Default": null
+                }
+            ]
+        },
+        {
+            "table_name": "EmployeeTerritories",
+            "primary_key": "TerritoryID",
+            "columns": [
+                {
+                    "column_name": "EmployeeID",
+                    "datatype": "int",
+                    "foreign_key": true,
+                    "Not_Null": true,
+                    "Data_length": null,
+                    "Default": null
+                },
+                {
+                    "column_name": "TerritoryID",
+                    "datatype": "nvarchar",
+                    "foreign_key": true,
+                    "Not_Null": true,
+                    "Data_length": 20,
+                    "Default": null
+                }
+            ]
+        },
+        {
+            "table_name": "Order Details",
+            "primary_key": "ProductID",
+            "columns": [
+                {
+                    "column_name": "OrderID",
+                    "datatype": "int",
+                    "foreign_key": true,
+                    "Not_Null": true,
+                    "Data_length": null,
+                    "Default": null
+                },
+                {
+                    "column_name": "ProductID",
+                    "datatype": "int",
+                    "foreign_key": true,
+                    "Not_Null": true,
+                    "Data_length": null,
+                    "Default": null
+                },
+
+                {
+                    "column_name": "UnitPrice",
+                    "datatype": "money",
+                    "foreign_key": false,
+                    "Not_Null": true,
+                    "Check": true,
+                    "Data_length": null,
+                    "Default": 0
+                },
+                {
+                    "column_name": "Quantity",
+                    "datatype": "smallint",
+                    "foreign_key": false,
+                    "Not_Null": true,
+                    "Check": true,
+                    "Data_length": null,
+                    "Default": 1
+                },
+                {
+                    "column_name": "Discount",
+                    "datatype": "real",
+                    "foreign_key": false,
+                    "Not_Null": true,
+                    "Check": true,
+                    "Data_length": null,
+                    "Default": 0
+                }
+            ]
+        },
+        {
+            "table_name": "Orders",
+            "primary_key": "OrderID",
+            "columns": [
+                {
+                    "column_name": "OrderID",
+                    "datatype": "int",
+                    "foreign_key": false,
+                    "Not_Null": true,
+                    "Data_length": null,
+                    "Default": null
+                },
+                {
+                    "column_name": "CustomerID",
+                    "datatype": "nchar",
+                    "foreign_key": true,
+                    "Not_Null": false,
+                    "Data_length": 5,
+                    "Default": null
+                },
+                {
+                    "column_name": "EmployeeID",
+                    "datatype": "int",
+                    "foreign_key": true,
+                    "Not_Null": false,
+                    "Data_length": null,
+                    "Default": null
+                },
+                {
+                    "column_name": "OrderDate",
+                    "datatype": "datetime",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": null,
+                    "Default": null
+                },
+                {
+                    "column_name": "RequiredDate",
+                    "datatype": "datetime",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": null,
+                    "Default": null
+                },
+                {
+                    "column_name": "ShippedDate",
+                    "datatype": "datetime",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": null,
+                    "Default": null
+                },
+                {
+                    "column_name": "ShipVia",
+                    "datatype": "int",
+                    "foreign_key": true,
+                    "Not_Null": false,
+                    "Data_length": null,
+                    "Default": null
+                },
+                {
+                    "column_name": "Freight",
+                    "datatype": "money",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": null,
+                    "Default": 0
+                },
+                {
+                    "column_name": "ShipName",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 40,
+                    "Default": null
+                },
+                {
+                    "column_name": "ShipAddress",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 60,
+                    "Default": null
+                },
+                {
+                    "column_name": "ShipCity",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 15,
+                    "Default": null
+                },
+                {
+                    "column_name": "ShipRegion",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 15,
+                    "Default": null
+                },
+                {
+                    "column_name": "ShipPostalCode",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 10,
+                    "Default": null
+                },
+                {
+                    "column_name": "ShipCountry",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 15,
+                    "Default": null
+                }
+            ]
+        },
+        {
+            "table_name": "Products",
+            "primary_key": "ProductID",
+            "columns": [
+                {
+                    "column_name": "ProductID",
+                    "datatype": "int",
+                    "foreign_key": false,
+                    "Not_Null": true,
+                    "Data_length": null,
+                    "Default": null
+                },
+                {
+                    "column_name": "ProductName",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": true,
+                    "Data_length": 40,
+                    "Default": null
+                },
+                {
+                    "column_name": "SupplierID",
+                    "datatype": "int",
+                    "foreign_key": true,
+                    "Not_Null": false,
+                    "Data_length": null,
+                    "Default": null
+                },
+                {
+                    "column_name": "CategoryID",
+                    "datatype": "int",
+                    "foreign_key": true,
+                    "Not_Null": false,
+                    "Data_length": null,
+                    "Default": null
+                },
+
+                {
+                    "column_name": "QuantityPerUnit",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 20,
+                    "Default": null
+                },
+                {
+                    "column_name": "UnitPrice",
+                    "datatype": "money",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Check": true,
+                    "Data_length": null,
+                    "Default": 0
+                },
+                {
+                    "column_name": "UnitsInStock",
+                    "datatype": "smallint",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Check": true,
+                    "Data_length": null,
+                    "Default": 0
+                },
+                {
+                    "column_name": "UnitsOnOrder",
+                    "datatype": "smallint",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Check": true,
+                    "Data_length": null,
+                    "Default": 0
+                },
+                {
+                    "column_name": "ReorderLevel",
+                    "datatype": "smallint",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Check": true,
+                    "Data_length": null,
+                    "Default": 0
+                },
+                {
+                    "column_name": "Discontinued",
+                    "datatype": "bit",
+                    "foreign_key": false,
+                    "Not_Null": true,
+                    "Data_length": null,
+                    "Default": 0
+                }
+            ]
+        },
+        {
+            "table_name": "Region",
+            "primary_key": "RegionID",
+            "columns": [
+                {
+                    "column_name": "RegionID",
+                    "datatype": "int",
+                    "foreign_key": false,
+                    "Not_Null": true,
+                    "Data_length": null,
+                    "Default": null
+                },
+                {
+                    "column_name": "RegionDescription",
+                    "datatype": "nchar",
+                    "foreign_key": false,
+                    "Not_Null": true,
+                    "Data_length": 60,
+                    "Default": null
+                }
+            ]
+        },
+        {
+            "table_name": "Shippers",
+            "primary_key": "ShipperID",
+            "columns": [
+                {
+                    "column_name": "ShipperID",
+                    "datatype": "int",
+                    "foreign_key": false,
+                    "Not_Null": true,
+                    "Data_length": null,
+                    "Default": null
+                },
+                {
+                    "column_name": "CompanyName",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": true,
+                    "Data_length": 40,
+                    "Default": null
+                },
+                {
+                    "column_name": "Phone",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 24,
+                    "Default": null
+                }
+            ]
+        },
+        {
+            "table_name": "Suppliers",
+            "primary_key": "SupplierID",
+            "columns": [
+                {
+                    "column_name": "SupplierID",
+                    "datatype": "int",
+                    "foreign_key": false,
+                    "Not_Null": true,
+                    "Data_length": null,
+                    "Default": null
+                },
+                {
+                    "column_name": "CompanyName",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": true,
+                    "Data_length": 40,
+                    "Default": null
+                },
+                {
+                    "column_name": "ContactName",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 30,
+                    "Default": null
+                },
+                {
+                    "column_name": "ContactTitle",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 30,
+                    "Default": null
+                },
+                {
+                    "column_name": "Address",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 60,
+                    "Default": null
+                },
+                {
+                    "column_name": "City",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 15,
+                    "Default": null
+                },
+                {
+                    "column_name": "Region",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 15,
+                    "Default": null
+                },
+                {
+                    "column_name": "PostalCode",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 10,
+                    "Default": null
+                },
+                {
+                    "column_name": "Country",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 15,
+                    "Default": null
+                },
+                {
+                    "column_name": "Phone",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 24,
+                    "Default": null
+                },
+                {
+                    "column_name": "Fax",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": 24,
+                    "Default": null
+                },
+                {
+                    "column_name": "HomePage",
+                    "datatype": "ntext",
+                    "foreign_key": false,
+                    "Not_Null": false,
+                    "Data_length": null,
+                    "Default": null
+                }
+            ]
+        },
+        {
+            "table_name": "Territories",
+            "primary_key": "TerritoryID",
+            "columns": [
+                {
+                    "column_name": "TerritoryID",
+                    "datatype": "nvarchar",
+                    "foreign_key": false,
+                    "Not_Null": true,
+                    "Data_length": 20,
+                    "Default": null
+                },
+                {
+                    "column_name": "TerritoryDescription",
+                    "datatype": "nchar",
+                    "foreign_key": false,
+                    "Not_Null": true,
+                    "Data_length": 50,
+                    "Default": null
+                },
+                {
+                    "column_name": "RegionID",
+                    "datatype": "int",
+                    "foreign_key": true,
+                    "Not_Null": true,
+                    "Data_length": null,
+                    "Default": null
+                }
+            ]
+        }
+    ]
+}

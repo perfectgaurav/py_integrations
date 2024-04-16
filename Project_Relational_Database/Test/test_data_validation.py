@@ -85,6 +85,8 @@ class TestDataValidation(BaseClass):
                                                       database_obj_target=database_connection_target,
                                                       source_table=table.value['source_name'],
                                                       target_table=table.value['target_name'],
+                                                      source_schema=table.value['source_schema'],
+                                                      target_schema=table.value['target_schema'],
                                                       flag_column=table.value['flag_column'],
                                                       source_column=table.value['source_column'],
                                                       database_type_source=self.database_type_source,
@@ -105,7 +107,7 @@ class TestDataValidation(BaseClass):
                                                         source_schema=table.value['source_schema'],
                                                         target_schema=table.value['target_schema'],
                                                         target_table=table.value['target_name'],
-                                                        filter_logic=table.value['filter_logic'])
+                                                            filter_logic=table.value['filter_logic'])
 
     # Test for validating sorting transformation
     @pytest.mark.parametrize("database_connection_source", [database_type_source], indirect=True)
@@ -157,9 +159,11 @@ class TestDataValidation(BaseClass):
                                                                 columns=concatenation_data.value['columns'])
 
     # Test for Duplicate Entry validation
-    # def test_duplicate_entries_validation(self):
-    #     # Iterate over the tables and perform validation
-    #     for table in self.meta_data['tables']:
-    #         column_names = [column["column_name"] for column in table["columns"]]
-    #         self.xml_meta_data_validator.duplicate_entry_validators(self.database_instance_source(),
-    #                                                             table['table_name'], column_names)
+    @pytest.mark.parametrize("database_connection_target", [database_type_target], indirect=True)
+    def test_duplicate_entries_validation(self, database_connection_target):
+        data_list = jsonpath_ng.parse("$.format[*].duplicate_entry[*].tables[*]").find(self.data_transformation)
+        # Iterate over the tables and perform validation
+        for data in data_list:
+            self.data_validation.duplicate_entry_validators(database_obj=database_connection_target,
+                                                            table_name=data.value['table_name'],
+                                                            table_schema=data.value['table_schema'])

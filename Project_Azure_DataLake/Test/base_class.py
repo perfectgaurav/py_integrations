@@ -1,8 +1,8 @@
 import pytest
-from Client.client_azure.connections.azure_data_lake import azure_datalake_connection
-from Client.client_relational_database.db_connectors.client_mysql.mySQL import MySQLConnection
-from Client.client_relational_database.db_connectors.client_postgres.postGres import PostgresConnection
-from Client.client_relational_database.db_connectors.client_mssql.pyODBC import PyODBCConnection
+from Client.client_azure.connection.azure_data_lake import azure_datalake_connection
+from Client.client_relational_database.connection.client_mysql.mySQL import MySQLConnection
+from Client.client_relational_database.connection.client_postgres.postGres import PostgresConnection
+from Client.client_relational_database.connection.client_mssql.pyODBC import PyODBCConnection
 from Project_Azure_DataLake.Config.config import Configuration
 
 
