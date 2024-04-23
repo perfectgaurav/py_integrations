@@ -4,7 +4,7 @@
     "host": "localhost",
     "user": "postgres",
     "password": "root",
-    "database": "adventureworks"
+    "database": "AdventureWorks2019"
   },
   "MSSQL": {
     "driver": "SQL Server",

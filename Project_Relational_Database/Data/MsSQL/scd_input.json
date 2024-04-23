@@ -1,6 +1,6 @@
 {
-  "source_db": "MySQL",
-  "target_db": "MySQL",
+  "source_db": "MSSQL",
+  "target_db": "MSSQL",
   "scd": [
     {
       "scd_type_1":

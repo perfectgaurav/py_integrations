@@ -1,5 +1,5 @@
 {
-  "dbType": "MySQL",
+  "dbType": "MSSQL",
   "format": [
     {
       "e_Mail":

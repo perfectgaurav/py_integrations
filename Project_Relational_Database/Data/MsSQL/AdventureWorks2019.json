@@ -19,7 +19,7 @@
         },
         {
           "column_name": "StateProvinceID",
-          "datatype": "int",
+          "datatype": "char",
           "foreign_key": true,
           "is_nullable": false,
           "check": false,
@@ -139,7 +139,7 @@
         },
         {
           "column_name": "PhoneNumberTypeID",
-          "datatype": "int",
+          "datatype": "bit",
           "foreign_key": true,
           "is_nullable": false,
           "check": false,
@@ -229,7 +229,7 @@
         },
         {
           "column_name": "CostLastYear",
-          "datatype": "money",
+          "datatype": "int",
           "foreign_key": false,
           "is_nullable": false,
           "check": true,
