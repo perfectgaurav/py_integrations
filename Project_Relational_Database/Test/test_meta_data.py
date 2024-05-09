@@ -9,7 +9,7 @@ class TestMetaData(BaseClass):
     def setup(self, request):
         self.meta_data_validator = MetaDataValidator(request)
 
-    meta_data = read_file('Project_Relational_Database\\Data\\PostGres\\MetaDataPostGres.json')
+    meta_data = read_file('Project_Relational_Database\\Data\\MsSQL\\MetaDataMSSQL.json')
     database_type = meta_data['dbType']
 
     # Test for primary key validation
