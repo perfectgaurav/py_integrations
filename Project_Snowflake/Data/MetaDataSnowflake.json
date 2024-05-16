@@ -1,0 +1,417 @@
+{
+  "dbType": "Snowflake",
+  "tables": [
+    {
+      "table_name": "PERSON_TARGET",
+      "table_schema": "DBO",
+      "columns": [
+        {
+          "column_name": "ADDRESSTYPENAME",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "EMAILADDRESS",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "BUSINESSENTITYID",
+          "datatype": "NUMBER",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ADDRESS",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "PHONE_NUMBER",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "FULL_NAME",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        }
+      ]
+    },
+    {
+      "table_name": "PERSON_TARGET_NEW",
+      "table_schema": "DBO",
+      "columns": [
+        {
+          "column_name": "ADDRESSTYPENAME",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "BUSINESSENTITYID",
+          "datatype": "NUMBER",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "PHONE_NUMBER",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "FULL_NAME",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "ADDRESS",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "EMAILADDRESS",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        }
+      ]
+    },
+    {
+      "table_name": "ADDRESSTYPE",
+      "table_schema": "PERSON",
+      "columns": [
+        {
+          "column_name": "ADDRESSTYPEID",
+          "datatype": "NUMBER",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ROWGUID",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "NAME",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "MODIFIEDDATE",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        }
+      ]
+    },
+    {
+      "table_name": "BUSINESSENTITYADDRESS",
+      "table_schema": "PERSON",
+      "columns": [
+        {
+          "column_name": "ADDRESSTYPEID",
+          "datatype": "NUMBER",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "BUSINESSENTITYID",
+          "datatype": "NUMBER",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ADDRESSID",
+          "datatype": "NUMBER",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ROWGUID",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "MODIFIEDDATE",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        }
+      ]
+    },
+    {
+      "table_name": "EMAILADDRESS",
+      "table_schema": "PERSON",
+      "columns": [
+        {
+          "column_name": "BUSINESSENTITYID",
+          "datatype": "NUMBER",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "MODIFIEDDATE",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "EMAILADDRESS",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "ROWGUID",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "EMAILADDRESSID",
+          "datatype": "NUMBER",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": null
+        }
+      ]
+    },
+    {
+      "table_name": "PERSON",
+      "table_schema": "PERSON",
+      "columns": [
+        {
+          "column_name": "EMAILPROMOTION",
+          "datatype": "NUMBER",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "NAMESTYLE",
+          "datatype": "NUMBER",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "ROWGUID",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "LASTNAME",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "ADDITIONALCONTACTINFO",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "PERSONTYPE",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "FIRSTNAME",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "BUSINESSENTITYID",
+          "datatype": "NUMBER",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "DEMOGRAPHICS",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "MODIFIEDDATE",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "SUFFIX",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "TITLE",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "MIDDLENAME",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        }
+      ]
+    },
+    {
+      "table_name": "PERSONADDRESS",
+      "table_schema": "PERSON",
+      "columns": [
+        {
+          "column_name": "POSTALCODE",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "ADDRESSID",
+          "datatype": "NUMBER",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "STATEPROVINCEID",
+          "datatype": "NUMBER",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "CITY",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "ROWGUID",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "MODIFIEDDATE",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "ADDRESSLINE2",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "SPATIALLOCATION",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "ADDRESSLINE1",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        }
+      ]
+    },
+    {
+      "table_name": "PERSONPHONE",
+      "table_schema": "PERSON",
+      "columns": [
+        {
+          "column_name": "BUSINESSENTITYID",
+          "datatype": "NUMBER",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "PHONENUMBER",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        },
+        {
+          "column_name": "PHONENUMBERTYPEID",
+          "datatype": "NUMBER",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": null
+        },
+        {
+          "column_name": "MODIFIEDDATE",
+          "datatype": "TEXT",
+          "is_nullable": "YES",
+          "default": null,
+          "data_length": 16777216
+        }
+      ]
+    }
+  ]
+}

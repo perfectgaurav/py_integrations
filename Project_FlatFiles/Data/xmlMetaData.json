@@ -1,0 +1,21 @@
+{
+  "target_db": "MSSQL",
+  "query": "select * from Person_target order by BusinessEntityID;",
+  "file_path": "Project_FlatFiles\\Data\\Person_Target_XML.xml",
+  "target_table": "person_target",
+  "target_schema": "dbo",
+  "format": [
+    {
+      "file_headers": {
+        "headers": [
+          "BusinessEntityID",
+          "FULL_NAME",
+          "EmailAddress",
+          "Address",
+          "phone_number",
+          "AddressTypeName"
+        ]
+      }
+    }
+  ]
+}

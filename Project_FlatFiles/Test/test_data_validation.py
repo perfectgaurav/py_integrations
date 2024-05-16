@@ -16,7 +16,7 @@ class TestDataValidation(BaseClass):
     caller_file_path = caller_frame[1]
     project_path = caller_file_path
 
-    database_type = "MSSQL"
+    database_type = "MySQL"
     # Reading Excel file path from json file
     excel_meta_data = read_file("Project_FlatFiles\\Data\\excelMetaData.json")
     excel_file_path = excel_meta_data['file_path']

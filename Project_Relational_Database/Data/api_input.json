@@ -1,0 +1,10 @@
+{
+  "dbType": "MSSQL",
+  "base_url": "https://reqres.in/api/",
+   "table_data": [
+        {
+          "query": "select * from dbo.api_testing",
+          "url_endpoint": "users"
+        }
+      ]
+    }

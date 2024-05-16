@@ -1,7 +1,7 @@
 {
   "target_db": "MSSQL",
   "file_path": "Project_FlatFiles\\Data\\Person_Target.xlsx",
-  "query": "select * from Person_target order by BusinessEntityID;",
+  "query": "select * from dbo.person_target order by BusinessEntityID;",
   "format": [
     {
       "get_sheets": {

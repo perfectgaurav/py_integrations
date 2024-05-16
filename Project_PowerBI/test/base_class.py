@@ -17,7 +17,6 @@ class BaseClass:
 
     # Get locator information from the specified XML file using GetLocator class
     locator_xml = browser_config["locator"]
-    print('LOCATOR-- ', locator_xml)
     # Create a Selenium client with a base URL and browser type
     client = SeleniumClient(
         base_url=browser_config["base_url"],

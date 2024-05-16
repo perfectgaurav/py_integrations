@@ -80,17 +80,17 @@ class TestDataFormat(BaseClass):
                                                                 column.value['precision'])
 
     # Test for sequence generator logic validation
-    # @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
-    # def test_sequence_generator_validation(self, database_connection_source):
-    #     # Find sequence columns in the data_format using JSONPath
-    #     data_list = jsonpath_ng.parse("$.format[*].sequence_generator[*]").find(self.data_format)
-    #
-    #     # Iterate over the sequence columns and perform validation
-    #     for column in data_list:
-    #         self.data_format_validator.sequence_generator_validation(database_connection_source,
-    #                                                                  column.value['table_name'],
-    #                                                                  column.value['schema'],
-    #                                                                  column.value['columns'],
-    #                                                                  column.value['range_start'],
-    #                                                                  column.value['range_upto'], column.value['prefix'],
-    #                                                                  column.value['padlength'])
+    @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
+    def test_sequence_generator_validation(self, database_connection_source):
+        # Find sequence columns in the data_format using JSONPath
+        data_list = jsonpath_ng.parse("$.format[*].sequence_generator[*]").find(self.data_format)
+
+        # Iterate over the sequence columns and perform validation
+        for column in data_list:
+            self.data_format_validator.sequence_generator_validation(database_connection_source,
+                                                                     column.value['table_name'],
+                                                                     column.value['schema'],
+                                                                     column.value['columns'],
+                                                                     column.value['range_start'],
+                                                                     column.value['range_upto'], column.value['prefix'],
+                                                                     column.value['padlength'])

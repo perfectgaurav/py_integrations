@@ -1,0 +1,19 @@
+{
+  "target_db": "MSSQL",
+  "file_path": "C:\\AQT Project\\Flat FIle\\pdf\\DataTables.pdf",
+  "query": "SELECT * FROM TARGET_PDF_DATA;",
+  "format": [
+    {
+       "file_properties": {
+         "title": "",
+         "author": "",
+         "subject": "",
+         "creator": "",
+         "producer": "pdfmake",
+         "created_on": "05-07-2023 15:11:58",
+         "modified_data": ""
+
+       }
+    }
+  ]
+}
