@@ -102,36 +102,40 @@ def summarize_result(results):
         summary = "".join(
             f"<tr>{'' if all(result.expected is None for result in results.node.result) else '<td>' + str(result.expected) + '</td>'}"
             f"<td>{result.actual}</td>"
-            f"{'' if all(result.column is None for result in results.node.result) else '<td>' + str(result.column) + '</td>'}"
-            f"{'' if all(result.table is None for result in results.node.result) else '<td>' + str(result.table) + '</td>'}"
+            f"{'' if all(result.source_file is None for result in results.node.result) else '<td>' + str(result.source_file) + '</td>'}"
+            f"{'' if all(result.source_column is None for result in results.node.result) else '<td>' + str(result.source_column) + '</td>'}"
+            f"{'' if all(result.target_file is None for result in results.node.result) else '<td>' + str(result.target_file) + '</td>'}"
+            f"{'' if all(result.target_column is None for result in results.node.result) else '<td>' + str(result.target_column) + '</td>'}"
             f"<td>{result.reason}</td>"
             f"</tr>" for result in results.node.result)
-        if all(result.column is None for result in results.node.result) and all(
-                result.table is None for result in results.node.result):
-            column_name = """<th>Expected</th>
-                             <th>Actual</th>
-                             <th>Reason</th>"""
-        elif all(result.column is None for result in results.node.result):
-            column_name = """<th>Expected</th>
-                             <th>Actual</th>
-                             <th>Table Name</th>
-                             <th>Reason</th>"""
-        elif all(result.table is None for result in results.node.result):
-            column_name = """<th>Expected</th>
-                             <th>Actual</th>
-                             <th>Column Name</th>
-                             <th>Reason</th>"""
-        elif all(result.expected is None for result in results.node.result):
-            column_name = """<th>Actual</th>
-                             <th>Column Name</th>
-                             <th>Table Name</th>
-                             <th>Reason</th>"""
-        else:
-            column_name = """<th>Expected</th>
-                             <th>Actual</th>
-                             <th>Column Name</th>
-                             <th>Table Name</th>
-                             <th>Reason</th>"""
+        # if all(result.column is None for result in results.node.result) and all(
+        #         result.table is None for result in results.node.result):
+        #     column_name = """<th>Expected</th>
+        #                      <th>Actual</th>
+        #                      <th>Reason</th>"""
+        # elif all(result.column is None for result in results.node.result):
+        #     column_name = """<th>Expected</th>
+        #                      <th>Actual</th>
+        #                      <th>Table Name</th>
+        #                      <th>Reason</th>"""
+        # elif all(result.table is None for result in results.node.result):
+        #     column_name = """<th>Expected</th>
+        #                      <th>Actual</th>
+        #                      <th>Column Name</th>
+        #                      <th>Reason</th>"""
+        # elif all(result.expected is None for result in results.node.result):
+        #     column_name = """<th>Actual</th>
+        #                      <th>Column Name</th>
+        #                      <th>Table Name</th>
+        #                      <th>Reason</th>"""
+        # else:
+        column_name = """<th>Expected</th>
+                         <th>Actual</th>
+                         <th>Source File</th>
+                         <th>Source Column</th>
+                         <th>Target File</th>
+                         <th>Target Column</th>
+                         <th>Reason</th>"""
 
     # Replace placeholders in the HTML template with actual data
     summary_report = file_text.replace("{TABLE_ROWS}", summary).replace("{ROWS_NAME}", column_name)

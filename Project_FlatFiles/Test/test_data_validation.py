@@ -16,79 +16,12 @@ class TestDataValidation(BaseClass):
     caller_file_path = caller_frame[1]
     project_path = caller_file_path
 
-    database_type = "MySQL"
-    # Reading Excel file path from json file
-    excel_meta_data = read_file("Project_FlatFiles\\Data\\excelMetaData.json")
-    excel_file_path = excel_meta_data['file_path']
-    excel_query = excel_meta_data['query']
+    file_paths = read_file('Project_FlatFiles\\Data\\file_path.json')
+    source_data = file_paths['source_file_path']
+    target_data = file_paths['target_file_path']
 
-    # Reading JSON file path from json file
-    json_meta_data = read_file("Project_FlatFiles\\Data\\jsonMetaData.json")
-    json_file_path = json_meta_data['file_path']
-    json_query = json_meta_data['query']
-
-    # Reading Xml file path from json file
-    xml_meta_data = read_file("Project_FlatFiles\\Data\\xmlMetaData.json")
-    xml_file_path = xml_meta_data['file_path']
-    xml_query = xml_meta_data['query']
-
-    # Reading Parquet file path from json file
-    parquet_meta_data = read_file("Project_FlatFiles\\Data\\parquetMetaData.json")
-    parquet_file_path = parquet_meta_data['file_path']
-    parquet_query = parquet_meta_data['query']
-
-    # Test to validate data between Excel file and target db
-    @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
-    def test_excel_data_validation(self, database_connection):
-        self.data_validation.flat_file_data_validation_using_dataframe(file_path=get_absolute(self.excel_file_path, self.project_path),
-                                                                       database_obj=database_connection,
-                                                                       query=self.excel_query)
-
-    # Test to validate data count between Excel file and target db
-    @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
-    def test_excel_count_validation(self, database_connection):
-        self.data_validation.count_validation_flat_file(file_path=get_absolute(self.excel_file_path, self.project_path),
-                                                        database_obj=database_connection,
-                                                        query=self.excel_query)
-
-    # Test to validate data between JSON file and target db
-    @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
-    def test_json_data_validation(self, database_connection):
-        self.data_validation.flat_file_data_validation_using_dataframe(file_path=get_absolute(self.json_file_path, self.project_path),
-                                                                       database_obj=database_connection,
-                                                                       query=self.json_query)
-
-    # Test to validate data count between JSON file and target db
-    @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
-    def test_json_count_validation(self, database_connection):
-        self.data_validation.count_validation_flat_file(file_path=get_absolute(self.json_file_path, self.project_path),
-                                                        database_obj=database_connection,
-                                                        query=self.json_query)
-
-    # Test to validate data between XML file and target db
-    @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
-    def test_xml_data_validation(self, database_connection):
-        self.data_validation.flat_file_data_validation_using_dataframe(file_path=get_absolute(self.xml_file_path, self.project_path),
-                                                                       database_obj=database_connection,
-                                                                       query=self.xml_query)
-
-    # Test to validate data count between XML file and target db
-    @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
-    def test_xml_count_validation(self, database_connection):
-        self.data_validation.count_validation_flat_file(file_path=get_absolute(self.xml_file_path, self.project_path),
-                                                        database_obj=database_connection,
-                                                        query=self.xml_query)
-
-    @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
-    def test_parquet_data_validation(self, database_connection):
+    # Test to validate data between two CSV files
+    def test_csv_data_validation(self):
         self.data_validation.flat_file_data_validation_using_dataframe(
-            file_path=get_absolute(self.parquet_file_path, self.project_path),
-            database_obj=database_connection,
-            query=self.parquet_query)
-
-    @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
-    def test_parquet_count_validation(self, database_connection):
-        self.data_validation.count_validation_flat_file(
-            file_path=get_absolute(self.parquet_file_path, self.project_path),
-            database_obj=database_connection,
-            query=self.parquet_query)
+            source_file_path=get_absolute(self.source_data, self.project_path),
+            target_file_path=get_absolute(self.target_data, self.project_path))
