@@ -1,4 +1,20 @@
 {
-  "source_file_path": "Project_FlatFiles\\Data\\BALANCE_MANAGEMENT-Source File.csv",
-  "target_file_path": "Project_FlatFiles\\Data\\T_BALANCE_MANAGEMENT_202405161907-Target file.csv"
+  "account_data": {
+    "source_file_path": "Project_FlatFiles\\Data\\old data\\BALANCE_MANAGEMENT-Source File.csv",
+    "source_column": "ACCOUNT_NO",
+    "target_file_path": "Project_FlatFiles\\Data\\old data\\T_BALANCE_MANAGEMENT_202405161907-Target file.csv",
+    "target_column": "ACCOUNT_NO"
+  },
+  "policy_data": {
+    "source_file_path": "Project_FlatFiles\\Data\\JAH19301-21may-source.csv",
+    "source_column": "POL_NO",
+    "target_file_path": "Project_FlatFiles\\Data\\T_PDSG_INDIVIDUAL_202405161140 (4).csv",
+    "target_column": "POL_NO"
+  },
+  "demo_data": {
+    "source_file_path": "Project_FlatFiles\\Data\\source.csv",
+    "source_column": "POL_NO",
+    "target_file_path": "Project_FlatFiles\\Data\\target.csv",
+    "target_column": "POL_NO"
+  }
 }

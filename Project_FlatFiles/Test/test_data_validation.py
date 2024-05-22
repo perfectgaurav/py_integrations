@@ -1,11 +1,11 @@
 import inspect
 import pytest
+import jsonpath_ng
 from Client.client_flatfile.validators.data_validator_using_df import FlatFileDataValidationUsingDF
 from Core.utilities.file_reader import read_file, get_absolute
-from Project_FlatFiles.Test.base_class import BaseClass
 
 
-class TestDataValidation(BaseClass):
+class TestDataValidation:
     @pytest.fixture(autouse=True)
     def setup(self, request):
         self.data_validation = FlatFileDataValidationUsingDF(request)
@@ -17,11 +17,28 @@ class TestDataValidation(BaseClass):
     project_path = caller_file_path
 
     file_paths = read_file('Project_FlatFiles\\Data\\file_path.json')
-    source_data = file_paths['source_file_path']
-    target_data = file_paths['target_file_path']
 
     # Test to validate data between two CSV files
-    def test_csv_data_validation(self):
-        self.data_validation.flat_file_data_validation_using_dataframe(
-            source_file_path=get_absolute(self.source_data, self.project_path),
-            target_file_path=get_absolute(self.target_data, self.project_path))
+    # def test_account_data_validation(self):
+    #     account_data = jsonpath_ng.parse('$.account_data[*]').find(self.file_paths)
+    #     for data in account_data:
+    #         self.data_validation.flat_file_data_validation_using_dataframe(
+    #             source_file_path=get_absolute(data.value["source_file_path"], self.project_path),
+    #             target_file_path=get_absolute(data.value["target_file_path"], self.project_path),
+    #             source_col=data.value['source_column'], target_col=data.value['target_column'])
+
+    # def test_policy_data_validation(self):
+    #     policy_data = jsonpath_ng.parse('$.policy_data[*]').find(self.file_paths)
+    #     for data in policy_data:
+    #         self.data_validation.flat_file_data_validation_using_dataframe(
+    #             source_file_path=get_absolute(data.value["source_file_path"], self.project_path),
+    #             target_file_path=get_absolute(data.value["target_file_path"], self.project_path),
+    #             source_col=data.value['source_column'], target_col=data.value['target_column'])
+    #
+    def test_demo_data_validation(self):
+        policy_data = jsonpath_ng.parse('$.demo_data[*]').find(self.file_paths)
+        for data in policy_data:
+            self.data_validation.flat_file_data_validation_using_dataframe(
+                source_file_path=get_absolute(data.value["source_file_path"], self.project_path),
+                target_file_path=get_absolute(data.value["target_file_path"], self.project_path),
+                source_col=data.value['source_column'], target_col=data.value['target_column'])

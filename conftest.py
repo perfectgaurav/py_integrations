@@ -3,11 +3,6 @@ import pytest
 from Core.utilities.file_reader import get_absolute_framework
 from Reporter.driven_reporter.create_report import CreateReport
 from Reporter.driven_reporter.create_graph import CreateGraph
-from Reporter.email_reporter.email_reporter import EMailReporter
-from Reporter.rally_reporter.rally_reporter import RallyReport
-from Reporter.slack_reporter.slack_reporter import SlackReport
-from Reporter.teams_reporter.teams_reporter import TeamsReport
-from Reporter.jira_reporter.jira_reporter import JiraReport
 from collections import defaultdict
 
 # Dictionary to store test case durations grouped by test class
@@ -66,15 +61,6 @@ def pytest_sessionfinish(session):
     driven_report = CreateGraph()
     driven_report.generate_graph(session)
 
-    teams_report = TeamsReport()
-    teams_report.create_teams_message_and_send(session, start_date, end_date)
-
-    slack_report = SlackReport()
-    slack_report.create_slack_message_and_send(session, start_date, end_date)
-
-    email_report = EMailReporter()
-    email_report.send_email(session, start_date, end_date)
-
 
 # Function to summarize the test results and attach them to Allure report
 def summarize_result(results):
@@ -99,36 +85,20 @@ def summarize_result(results):
                          <th>Table Name</th>
                          <th>Reason</th>"""
     else:
+        # Generate the summary
         summary = "".join(
-            f"<tr>{'' if all(result.expected is None for result in results.node.result) else '<td>' + str(result.expected) + '</td>'}"
-            f"<td>{result.actual}</td>"
-            f"{'' if all(result.source_file is None for result in results.node.result) else '<td>' + str(result.source_file) + '</td>'}"
-            f"{'' if all(result.source_column is None for result in results.node.result) else '<td>' + str(result.source_column) + '</td>'}"
-            f"{'' if all(result.target_file is None for result in results.node.result) else '<td>' + str(result.target_file) + '</td>'}"
-            f"{'' if all(result.target_column is None for result in results.node.result) else '<td>' + str(result.target_column) + '</td>'}"
-            f"<td>{result.reason}</td>"
-            f"</tr>" for result in results.node.result)
-        # if all(result.column is None for result in results.node.result) and all(
-        #         result.table is None for result in results.node.result):
-        #     column_name = """<th>Expected</th>
-        #                      <th>Actual</th>
-        #                      <th>Reason</th>"""
-        # elif all(result.column is None for result in results.node.result):
-        #     column_name = """<th>Expected</th>
-        #                      <th>Actual</th>
-        #                      <th>Table Name</th>
-        #                      <th>Reason</th>"""
-        # elif all(result.table is None for result in results.node.result):
-        #     column_name = """<th>Expected</th>
-        #                      <th>Actual</th>
-        #                      <th>Column Name</th>
-        #                      <th>Reason</th>"""
-        # elif all(result.expected is None for result in results.node.result):
-        #     column_name = """<th>Actual</th>
-        #                      <th>Column Name</th>
-        #                      <th>Table Name</th>
-        #                      <th>Reason</th>"""
-        # else:
+            f"<tr>"
+            f"{'' if result.expected is None else f'<td>{result.expected}</td>'}"
+            f"{'' if result.actual is None else f'<td>{result.actual}</td>'}"
+            f"{'' if result.source_file is None else f'<td>{result.source_file}</td>'}"
+            f"{'' if result.source_column is None else f'<td>{result.source_column}</td>'}"
+            f"{'' if result.target_file is None else f'<td>{result.target_file}</td>'}"
+            f"{'' if result.target_column is None else f'<td>{result.target_column}</td>'}"
+            f"{'' if result.reason is None else f'<td>{result.reason}</td>'}"
+            f"</tr>" for result in results.node.result
+        )
+
+        # Define the column headers
         column_name = """<th>Expected</th>
                          <th>Actual</th>
                          <th>Source File</th>
@@ -138,14 +108,16 @@ def summarize_result(results):
                          <th>Reason</th>"""
 
     # Replace placeholders in the HTML template with actual data
-    summary_report = file_text.replace("{TABLE_ROWS}", summary).replace("{ROWS_NAME}", column_name)
+    mismatch_rows = ("<th>Column and file name</th>"
+                     "<th>Row Details</th>")
+    mismatch_data = "".join(
+        f"<tr>"
+        f"{'' if result.col_file is None else f'<td>{result.col_file}</td>'}"
+        f"{'' if result.row is None else f'<td>{result.row}</td>'}"
+        f"</tr>" for result in results.node.result
+    )
+    summary_report = file_text.replace("{MISMATCH_ROWS}", mismatch_rows).replace("{MISMATCH_DATA}", mismatch_data).replace("{TABLE_ROWS}", summary).replace("{ROWS_NAME}", column_name)
 
     # Attach summary report to Allure , Customized Report and create Jira and Rally issues
     test_case_name = results.keywords.node.location[2]
     customized_report.attach(summary_report, name=test_case_name, type_attachment="HTML")
-
-    jira_report = JiraReport()
-    jira_report.create_jira_issue(results)
-
-    rally_report = RallyReport()
-    rally_report.create_rally_issue(results)
