@@ -1,4 +1,5 @@
 from Client.client_selenium.get_locator import GetLocator
+from Client.client_selenium.selenium import SeleniumClient
 from Core.utilities.validate import assert_equals, BaseValidator
 from Project_PowerBI.test.base_class import BaseClass
 
@@ -10,7 +11,7 @@ def convert_string_numbers_to_int(numbers_string):
     return int(numbers_without_commas)
 
 
-class SocialMediaPage(BaseValidator):
+class SocialMediaPage(SeleniumClient, BaseValidator):
     client = BaseClass().client
     locator = GetLocator(BaseClass().locator_xml)
 
@@ -139,3 +140,16 @@ class SocialMediaPage(BaseValidator):
                         expected=impressions_view_expected[0],
                         actual=impressions_view_actual,
                         error_log="Facebook Videos Views Impressions Validation unsuccessful")
+
+    def google_search(self, text=None):
+        locator_type_search, locator_search = self.locator.get_locator_info("googleSearchBar")
+        # self.client.open()
+        self.client.find_element(by=locator_type_search, value=locator_search)
+        self.client.input_text(by=locator_type_search, value=locator_search, text=text)
+
+        locator_type_click, locator_click = self.locator.get_locator_info("googleSearchClick")
+        search_button = self.client.find_element(by=locator_type_click, value=locator_click)
+        search_button.click()
+
+        locator_type_logo, locator_logo = self.locator.get_locator_info("googleLogo")
+        self.client.wait_for_element(by=locator_type_logo, value=locator_logo)

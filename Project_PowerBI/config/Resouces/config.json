@@ -1,28 +1,7 @@
 {
-  "PostGres": {
-    "port": "5432",
-    "host": "localhost",
-    "user": "postgres",
-    "password": "root",
-    "database": "northwind"
-  },
-  "MSSQL": {
-    "driver": "SQL Server",
-    "server": "IN-6VC3GK3",
-    "database": "AdventureWorks2019",
-    "password": "",
-    "username": ""
-  },
-  "MySQL": {
-    "host": "localhost",
-    "database": "demo",
-    "password": "root",
-    "username": "root",
-    "port": "3306"
-  },
   "Browser": {
     "browser": "chrome",
-    "base_url": "https://app.powerbi.com/view?r=eyJrIjoiODlkMDFlMDUtY2I3Yi00ODc4LTg4YzEtMGUyN2Y4MTA0NGY1IiwidCI6Ijc0MzBjOGJlLWQ1ZTMtNDgxYi1hNTcwLTZjOGI0MzRkZGY4OCIsImMiOjZ9",
-    "locator": "Project_PowerBI\\object_repository\\SocialMedia.xml"
+    "base_url": "http://10.127.129.52/espocrm/",
+    "locator": "Project_PowerBI\\object_repository\\loginPage.xml"
   }
 }
