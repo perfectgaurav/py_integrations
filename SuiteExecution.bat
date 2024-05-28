@@ -1,1 +1,1 @@
-pytest -v Project_Relational_Database/Test/test_meta_data.py Project_Relational_Database/Test/test_data_validation.py
+pytest -v Project_PowerBI/test/test_logintest.py

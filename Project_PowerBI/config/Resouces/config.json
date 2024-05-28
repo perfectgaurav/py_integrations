@@ -2,6 +2,6 @@
   "Browser": {
     "browser": "chrome",
     "base_url": "http://10.127.129.52/espocrm/",
-    "locator": "Project_PowerBI\\object_repository\\loginPage.xml"
+    "locator": "Project_PowerBI\\object_repository\\objectRepository.xml"
   }
 }
