@@ -1,20 +1,16 @@
 {
-  "account_data": {
-    "source_file_path": "Project_FlatFiles\\Data\\old data\\BALANCE_MANAGEMENT-Source File.csv",
-    "source_column": "ACCOUNT_NO",
-    "target_file_path": "Project_FlatFiles\\Data\\old data\\T_BALANCE_MANAGEMENT_202405161907-Target file.csv",
-    "target_column": "ACCOUNT_NO"
-  },
-  "policy_data": {
-    "source_file_path": "Project_FlatFiles\\Data\\JAH19301-21may-source.csv",
-    "source_column": "POL_NO",
-    "target_file_path": "Project_FlatFiles\\Data\\T_PDSG_INDIVIDUAL_202405161140 (4).csv",
-    "target_column": "POL_NO"
-  },
   "demo_data": {
-    "source_file_path": "Project_FlatFiles\\Data\\source.csv",
-    "source_column": "POL_NO",
-    "target_file_path": "Project_FlatFiles\\Data\\target.csv",
-    "target_column": "POL_NO"
+    "source_file_path": "Project_FlatFiles\\Data\\JAH19301-21may-source.csv",
+    "source_primary_key": "POL_NO",
+    "source_leading_zero_columns_transformation": ["GROUP_CD", "OFFICE_CD", "L_PROD_CD", "MEMBER_NO", "FIXED_DEPOSIT_ACCOUNT_NO"],
+    "source_date_columns": [],
+    "source_time_columns_transformation": [],
+    "target_file_path": "Project_FlatFiles\\Data\\T_PDSG_INDIVIDUAL_202405161140 (4).csv",
+    "target_primary_key": "POL_NO",
+    "target_leading_zero_columns_transformation": [],
+    "target_date_columns": ["SETTLED_DATE", "ISSUE_DATE"],
+    "target_time_columns_transformation": ["CREATE_DATE", "LAST_UPDATE"],
+    "date_format_conversion_transformation": "%Y%m%d",
+    "result_path": "Results"
   }
 }
