@@ -1,7 +1,7 @@
 from Client.client_selenium.get_locator import GetLocator
 from Client.client_selenium.selenium import SeleniumClient
 from Core.utilities.validate import assert_equals, BaseValidator
-from Project_PowerBI.test.base_class import BaseClass
+from Project_Selenium.test.base_class import BaseClass
 
 REPORT_VALIDATION_FAILED = "Reports Validation Failed"
 

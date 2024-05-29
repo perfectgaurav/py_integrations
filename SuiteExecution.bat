@@ -1,1 +1,0 @@
-pytest -v Project_PowerBI/test/test_logintest.py

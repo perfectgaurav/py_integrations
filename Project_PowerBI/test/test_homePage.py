@@ -1,6 +1,6 @@
 import pytest
-from Project_PowerBI.page_objects.homePage import HomePage
-from Project_PowerBI.test.base_class import BaseClass
+from Project_Selenium.page_objects.homePage import HomePage
+from Project_Selenium.test.base_class import BaseClass
 
 
 class TestSelenium(BaseClass):
