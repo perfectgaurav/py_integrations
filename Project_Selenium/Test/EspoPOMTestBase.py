@@ -82,8 +82,6 @@ def configure(binder):
 
 
 inject.configure(configure)
-
 test_base = EspoPOMTestBase()
-
 # Recorder work to be done later
 # atexit.register(test_base.stop_recorder)

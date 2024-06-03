@@ -3,7 +3,7 @@ from injector import inject
 from Core.utilities.validate import assert_equals
 from Project_Selenium.Data.TestDataProvider import DataConfigHolder
 from Project_Selenium.Page_objects.LoginPage import LoginPage
-from Project_Selenium.Test.baseclass import EspoPOMTestBase
+from Project_Selenium.Test.EspoPOMTestBase import EspoPOMTestBase
 
 
 class LoginTest(EspoPOMTestBase, DataConfigHolder):
@@ -11,7 +11,7 @@ class LoginTest(EspoPOMTestBase, DataConfigHolder):
     @inject
     def __init__(self, ):
         super().__init__()
-        # self.login = None
+        self.login = None
 
     @pytest.mark.parametrize("username, password, pagetitle")
     def test_verify_login(self, username, password, pagetitle):
