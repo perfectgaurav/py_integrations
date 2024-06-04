@@ -5,11 +5,9 @@ from Core.driver.api.DriverOptions import DriverOptions
 from Core.reporting.api.TestReportLogger import TestReportLogger
 from selenium.webdriver.common.desired_capabilities import DesiredCapabilities
 import inject
-import atexit
 import threading
 from Project_Selenium.Config.EspoConfigHolder import EspoConfigHolder
-
-
+from Runner.TestCaseBase import TestCaseBase
 class ThreadLocalScope:
     def __init__(self):
         self.local = threading.local()
@@ -21,13 +19,12 @@ class ThreadLocalScope:
         print("Exiting thread local scope")
 
 
-class EspoPOMTestBase:
+class EspoPOMTestBase(TestCaseBase):
     def __init__(self):
         self.thread_local_scope = inject.instance(ThreadLocalScope)
         self.selenium_abstract_driver_provider = inject.instance(SeleniumDriverProvider)
         self.test_report_logger = inject.instance(TestReportLogger)
         self.config = EspoConfigHolder.get_instance()
-        # self.INITIALIZE_GRID = self.config.initialize_selenium_grid()
         self.APP_URL = "http://10.127.129.52/espocrm/"
 
     def before_method(self):
@@ -62,15 +59,13 @@ class EspoPomTestBaseModule:
         options.driver_name = "selenium_webdriver"
         capabilities = DesiredCapabilities.CHROME
         options.capabilities = capabilities
-        # if self.config.initialize_selenium_grid():
-        #     options.grid_url = self.GRID_URL
         return options
 
 
 def configure(binder):
-    binder.bind(ThreadLocalScope, ThreadLocalScope)
-    binder.bind(TestReportLogger, TestReportLogger)
-    binder.bind(SeleniumDriverProvider, SeleniumDriverProvider)
+    binder.bind(ThreadLocalScope, to=ThreadLocalScope)
+    binder.bind(TestReportLogger, to=TestReportLogger)
+    binder.bind(SeleniumDriverProvider, to_provider=SeleniumDriverProvider)
 
 
 inject.configure(configure)

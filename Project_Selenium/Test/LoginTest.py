@@ -4,19 +4,21 @@ from Core.utilities.validate import assert_equals
 from Project_Selenium.Data.TestDataProvider import DataConfigHolder
 from Project_Selenium.Page_objects.LoginPage import LoginPage
 from Project_Selenium.Test.EspoPOMTestBase import EspoPOMTestBase
+from Client.client_selenium.SeleniumDriverFactory import SeleniumDriverFactory
 
-
-class LoginTest(EspoPOMTestBase, DataConfigHolder):
+class LoginTest(EspoPOMTestBase, DataConfigHolder,SeleniumDriverFactory):
 
     @inject
     def __init__(self, ):
         super().__init__()
         self.login = None
 
-    # @pytest.mark.parametrize("username, password, pagetitle")
+
+
+    @pytest.mark.parametrize("username, password, pagetitle")
     def test_verify_login(self, username, password, pagetitle):
         self.login.login_to_espo("admin", "nagarro@123")
-        # assert_equals(self.login.get_page_title(), pagetitle)
+        assert_equals(self.login.get_page_title(), pagetitle)
 
     @pytest.mark.parametrize("username, password, pagetitle")
     def test_invalid_credentials(self, username, password, pagetitle):
