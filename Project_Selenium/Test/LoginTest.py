@@ -13,7 +13,7 @@ class LoginTest(EspoPOMTestBase, DataConfigHolder):
         super().__init__()
         self.login = None
 
-    @pytest.mark.parametrize("username, password, pagetitle")
+    # @pytest.mark.parametrize("username, password, pagetitle")
     def test_verify_login(self, username, password, pagetitle):
         self.login.login_to_espo("admin", "nagarro@123")
         # assert_equals(self.login.get_page_title(), pagetitle)

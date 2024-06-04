@@ -27,38 +27,30 @@ class EspoPOMTestBase:
         self.selenium_abstract_driver_provider = inject.instance(SeleniumDriverProvider)
         self.test_report_logger = inject.instance(TestReportLogger)
         self.config = EspoConfigHolder.get_instance()
-        self.INITIALIZE_GRID = self.config.initialize_selenium_grid
-        self.APP_URL = self.config.application_url
-
-    # Method has to be created later
-    # def start_recorder(self):
-    #     VideoRecordingUtil.start_recorder(self.INITIALIZE_GRID)
+        # self.INITIALIZE_GRID = self.config.initialize_selenium_grid()
+        self.APP_URL = "http://10.127.129.52/espocrm/"
 
     def before_method(self):
         self.thread_local_scope.enter()
-        self.selenium_abstract_driver_provider.get().go(self.APP_URL)
+        self.selenium_abstract_driver_provider().go(self.APP_URL)
 
     def after_method(self):
         try:
-            self.selenium_abstract_driver_provider.get().clean_up()
+            self.selenium_abstract_driver_provider().clean_up()
         finally:
             self.thread_local_scope.exit()
-
-    # Method has to be created later
-    # def stop_recorder(self):
-    #     VideoRecordingUtil.stop_recorder(self.INITIALIZE_GRID)
 
 
 class EspoPomTestBaseModule:
     def __init__(self):
         self.config = EspoConfigHolder.get_instance()
-        self.BROWSER = self.config.initiate_browser
-        self.APP_NAME = self.config.application_name
-        self.GRID_URL = self.config.grid_url
+        self.BROWSER = "CHROME"
+        self.APP_NAME = "ESPOCRM"
+        self.GRID_URL = "http://localhost:4444/wd/hub"
 
     def configure(self, binder):
-        binder.bind(SeleniumAbstractDriverFactory, to=SeleniumDriverProvider).in_singleton_scope()
-        binder.bind(SeleniumAbstractDriver, to_provider=SeleniumDriverProvider).in_thread_local_scope()
+        binder.bind(SeleniumAbstractDriverFactory, SeleniumDriverProvider)
+        binder.bind(SeleniumAbstractDriver, provider=SeleniumDriverProvider)
 
     def driver_options_provider(self):
         return self.initialize_driver_options()
@@ -70,15 +62,15 @@ class EspoPomTestBaseModule:
         options.driver_name = "selenium_webdriver"
         capabilities = DesiredCapabilities.CHROME
         options.capabilities = capabilities
-        if self.config.initialize_selenium_grid:
-            options.grid_url = self.GRID_URL
+        # if self.config.initialize_selenium_grid():
+        #     options.grid_url = self.GRID_URL
         return options
 
 
 def configure(binder):
-    binder.bind(ThreadLocalScope, to=ThreadLocalScope)
-    binder.bind(TestReportLogger, to=TestReportLogger)
-    binder.bind(SeleniumDriverProvider, to_provider=SeleniumDriverProvider)
+    binder.bind(ThreadLocalScope, ThreadLocalScope)
+    binder.bind(TestReportLogger, TestReportLogger)
+    binder.bind(SeleniumDriverProvider, SeleniumDriverProvider)
 
 
 inject.configure(configure)

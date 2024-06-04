@@ -175,10 +175,6 @@ U
 %Project_PowerBI/data/query_input.json,c\8\c85acdb8857fe7abffcfc0291c627e023cf34950
 w
 G.idea/sonarlint/issuestore/0/f/0fe21abd9bb5c70d3a77690289ae70ae2dd9876e,8\3\83cbe1d78cd8db52683b8172cbd969bd6a135256
-a
-1Project_PowerBI/config/Resouces/config.properties,3\7\37d69adf40d791f7f72c3dfd94077ce959963fa5
-[
-+Project_PowerBI/config/Resouces/config.json,4\8\489a5d6dcb519044a69b29a0bce0ea72f206d0fa
 Å
 Q.idea/sonarlint/securityhotspotstore/2/c/2c1b67cf2b2518f15e694ec1679600b4171ed2c5,4\b\4be93d218537781c7a26203987a2224877aa4211
 ]
@@ -223,8 +219,6 @@ i
 9Project_Relational_Database/Data/MySQL/MetaDataMySQL.json,7\5\75d038f42fa202f66dcabdd9fb1406dc47e3c66d
 o
 ?Project_Relational_Database/Data/PostGres/MetaDataPostGres.json,0\e\0ead541cdcf50a2a812f293f9725d182f8f14d00
-G
-snowflake_connection.py,2\d\2dfafdeab956abf57aa8b5d76139e8acbbdb0a85
 \
 ,Project_Relational_Database/Config/config.py,2\f\2fe7f0093da435fb26aee670ab43239467e55778
 ^
@@ -247,3 +241,11 @@ a
 -Project_Snowflake/Data/MetaDataSnowflake.json,d\e\dec4375dbb6819759e32b403569529d0741cebb1
 d
 4Project_Snowflake/Config/Resources/config.properties,9\1\915b92b4f4c591f69e1448e971cb020a00f65bd9
+R
+"Project_Selenium/Test/LoginTest.py,0\b\0b2b6737e795319740fd986cac354a7546fa84be
+X
+(Project_Selenium/Test/EspoPOMTestBase.py,0\8\08ae4412d95a6d97f8252abf1bcb1ae49762b327
+S
+#Project_Selenium/Config/Config.toml,7\1\712edf7570c039c37b87a6f985d151d8a7dc3a40
+Z
+*Project_Selenium/Page_objects/LoginPage.py,4\5\452169f51a7b62440f39788e1e5707d359565e6e
