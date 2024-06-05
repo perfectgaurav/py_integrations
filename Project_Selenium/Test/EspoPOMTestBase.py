@@ -18,40 +18,20 @@ class EspoPOMTestBase(TestCaseBase):
         # self.thread_local_scope = inject.instance(ThreadLocalScope)
         self.selenium_driver_factory = SeleniumDriverFactory()
         self.selenium_abstract_driver=SeleniumAbstractDriver
-
-
-        # Create an instance of ReportManager
-        # self.report_manager = ReportManager()  # Initialize this as needed for your context
-
-        # Pass the report_manager to TestReportLogger
-        # self.test_report_logger = TestReportLogger(self.report_manager)
-
         self.APP_URL = "http://10.127.129.52/espocrm/"
 
     def before_method(self):
-        # self.thread_local_scope.get(self, ThreadLocalScope)
         # Set up DriverOptions
         options = DriverOptions()
         options.set_browser("CHROME")  # Change this to the desired browser
         options.set_capabilities({"browserName": "chrome"})  # Set appropriate capabilities
-
         # Create WebDriver using SeleniumDriverFactory
         web_driver = self.selenium_driver_factory.create_concrete(options).get_web_driver()
         self.selenium_abstract_driver(web_driver).go("http://amazon.in")
 
 
 
-    # def before_method(self):
-    #     self.thread_local_scope.get(self,ThreadLocalScope)
-    #     self.selenium_abstract_driver(self.web_driver).go("http://10.127.129.52/espocrm/")
-
-    # def after_method(self):
-    #     try:
-    #         self.selenium_abstract_driver_provider().clean_up()
-    #     finally:
-    #         self.thread_local_scope.exit()
-
-# class EspoPomTestBaseModule:
+# class EspoPomTestBaseModule():
 #     def __init__(self):
 #         self.config = EspoConfigHolder.get_instance()
 #         self.BROWSER = "CHROME"
