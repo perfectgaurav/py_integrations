@@ -1,0 +1,8 @@
+{
+  "table_data": {
+    "source_file_path": "Project_FlatFiles\\Data\\InternetSales.Bim",
+    "target_file_path": "Project_FlatFiles\\Data\\InternetSales-Org.Bim",
+    "json_expression_table": "$.model.tables[*]",
+    "json_expression_relationship": "$.model.relationships[*]"
+  }
+}
