@@ -1,6 +1,7 @@
 import time
 from Client.client_selenium.SeleniumAbstractDriver import SeleniumAbstractDriver
 from Client.client_selenium.SeleniumDriverFactory import SeleniumDriverFactory
+from selenium.webdriver.common.by import By
 
 from Project_Selenium.Config.LocatorLoader import LocatorLoader
 
@@ -13,8 +14,11 @@ class LoginPage():
         # self.selenium_client = selenium_client
         self.SeleniumAbstractDriver = SeleniumAbstractDriver
         self.selenium_driver_factory = SeleniumDriverFactory()
-        # self.web_driver=SeleniumAbstractDriver.get_web_driver(self)
+        self.web_driver=SeleniumAbstractDriver.get_web_driver(self)
         self.is_logged_in = False
+
+    # def element_by_name(self, page_name, element_name):
+    #     return self.web_driver.find_element(By.ID,"field-userName")
 
     def set_username(self, username):
         # self._wait_for_element_displayed("UserNameTextBox")
