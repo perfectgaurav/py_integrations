@@ -1,22 +1,26 @@
-from Client.client_requests.api.IApiRequest import IApiRequest
-from Project_Requests.config.EspoConfigHolder import EspoConfigHolder
+from Client.client_requests.ApiClientImpl import ApiClientImpl
+
 from Project_Requests.test.EspoTestBase import EspoTestBase
+from Project_Requests.keywords.AccountKeywords import AccountKeywords
 
 
 class GetAccountsTest(EspoTestBase):
-    EspoTestBase = EspoTestBase()
-    headers = EspoTestBase.get_auth_header()
 
-    try:
-        method = 'GET'
-        request = IApiRequest(
-            method=method,
-            url=EspoConfigHolder.get_instance().acc_url,
-            headers=headers
-        )
-        response = EspoTestBase.execute_request(request)
-        print("Response is generated")
-        print(response.get_payload())
-        assert response.get_status_code() == 200
-    finally:
-        print(response.get_status_code())
+    api_client = ApiClientImpl()
+    AccountKeyword = AccountKeywords(api_client).get_all_accounts()
+    assert AccountKeyword == 200
+    print("Response Code:", AccountKeyword)
+
+    def __init__(self):
+        super().__init__()
+
+    # def test_get_accounts(self):
+    #     account_keywords = AccountKeywords(self.api_client)
+    #     account_list = self.get_all_accounts(account_keywords)
+    #     assert account_list.get_status_code() == 200
+    #     print("Response Code:", account_list.get_status_code())
+    #
+    # def get_all_accounts(self, account_keywords):
+    #     # Call the method to get all accounts
+    #     return account_keywords.get_all_accounts()
+

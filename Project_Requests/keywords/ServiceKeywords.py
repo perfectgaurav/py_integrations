@@ -9,10 +9,8 @@ from Client.client_requests.api.IApiResponse import IApiResponse
 
 class ServiceKeywords(IProvideRequestHeader):
     def __init__(self, api_client: IApiClient):
-
-        self.login = EspoConfigHolder.get_instance().username()
-        self.password = EspoConfigHolder.get_instance().password()
-        self.acc_url = EspoConfigHolder.get_instance().acc_url()
+        self.login = EspoConfigHolder.get_instance().username
+        self.password = EspoConfigHolder.get_instance().password
         self.api_client = api_client
 
     def execute_request(self, request: IApiRequest) -> IApiResponse:

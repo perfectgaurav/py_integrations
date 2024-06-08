@@ -1,4 +1,5 @@
 from Client.client_requests.IApiClient import IApiClient
+from Client.client_requests.api.IApiRequest import IApiRequest
 from Client.client_requests.api.IApiResponse import IApiResponse
 
 from Project_Requests.config.EspoConfig import EspoConfig
@@ -15,7 +16,7 @@ class AccountKeywords(ServiceKeywords):
     def __init__(self, api_client_impl: IApiClient):
         super().__init__(api_client_impl)
         self.EspoConfig = EspoConfig()
-        self.acc_url = EspoConfigHolder.get_instance().acc_url()
+        self.acc_url = EspoConfigHolder.get_instance().acc_url
 
     def create_account(self, account: Account) -> Account:
         request = (
@@ -39,15 +40,15 @@ class AccountKeywords(ServiceKeywords):
         return self.execute_request(request)
 
     def get_all_accounts(self) -> AccountList:
-        request = (
-            ApiRequestBuilder()
-            .with_headers_provided_by(self)
-            .url(self.acc_url)
-            .get()
-            .build()
+        headers = self.provide_request_header()
+        request = IApiRequest(
+            method='GET',
+            url=self.acc_url,
+            headers=headers
         )
         response = self.execute_request(request)
-        return ApiUtil.from_json(response.get_payload(), AccountList)
+        print(ApiUtil.from_json(response.get_payload()))
+        return response.get_status_code()
 
     def edit_account(self, account: Account) -> Account:
         request = (
