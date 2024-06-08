@@ -1,65 +1,41 @@
-import time
 from Client.client_selenium.SeleniumAbstractDriver import SeleniumAbstractDriver
 from Client.client_selenium.SeleniumDriverFactory import SeleniumDriverFactory
-from selenium.webdriver.common.by import By
-
-from Project_Selenium.Config.LocatorLoader import LocatorLoader
+from Core.driver.api.DriverOptions import DriverOptions
 
 
-class LoginPage():
+class LoginPage:
     PAGE_NAME = "LoginPage"
     LOGIN_BUTTON = "LoginButton"
 
-    def __init__(self):
-        # self.selenium_client = selenium_client
-        self.SeleniumAbstractDriver = SeleniumAbstractDriver
+
+    def __init__(self, web_driver):
+        self.page_name = "LoginPage"  # Define page_name here
         self.selenium_driver_factory = SeleniumDriverFactory()
-        self.web_driver=SeleniumAbstractDriver.get_web_driver(self)
+        self.web_driver = web_driver
+        self.selenium_abstract_driver = SeleniumAbstractDriver(self.web_driver)
+
         self.is_logged_in = False
 
-    # def element_by_name(self, page_name, element_name):
-    #     return self.web_driver.find_element(By.ID,"field-userName")
-
     def set_username(self, username):
-        # self._wait_for_element_displayed("UserNameTextBox")
-        self.SeleniumAbstractDriver.element_by_name(self, self.PAGE_NAME, "UserNameTextBox").set_text(username)
+        # self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "UserNameTextBox").send_keys(username)
+        self.selenium_abstract_driver.element_by_name_enterTest(self.page_name, "UserNameTextBox", username)
 
     def set_password(self, password):
-        # self._wait_for_element_displayed("PasswordTextBox")
-        self.SeleniumAbstractDriver.element_by_name(self, self.PAGE_NAME, "PasswordTextBox").set_text(password)
+        self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "PasswordTextBox").send_keys(password)
 
     def click_login(self):
-        # self._wait_for_element_displayed(self.LOGIN_BUTTON)
-        self.SeleniumAbstractDriver.element(self.PAGE_NAME, self.LOGIN_BUTTON).click()
+        self.selenium_abstract_driver.click_element("LoginPage", "LoginButton")
 
     def login_to_espo(self, username, password):
-        # if self.is_login_button_displayed():
         self.set_username(username)
         self.set_password(password)
         self.click_login()
+        self.is_logged_in = True
         print("User has been logged in to the application")
 
     def get_page_title(self):
-        return self.window().get_title()
+        return self.selenium_abstract_driver.window().get_title()
 
     def app_logout(self):
-        self._wait_for_element_displayed("NavigationMenu")
-        self.SeleniumAbstractDriver.element(self.PAGE_NAME, "NavigationMenu").click()
-        self._wait_for_element_displayed("LogoutLink")
-        self.SeleniumAbstractDriver.element(self.PAGE_NAME, "LogoutLink").click()
-
-    def is_login_button_displayed(self):
-        try:
-            self._wait_for_element_displayed(self.LOGIN_BUTTON)
-            return True
-        except Exception as e:
-            return False
-
-    def _wait_for_element_displayed(self, element_name):
-        max_wait_time = 10  # Maximum wait time in seconds
-        start_time = time.time()
-        while time.time() - start_time < max_wait_time:
-            if self.SeleniumAbstractDriver.element(self.PAGE_NAME, element_name).is_displayed():
-                return
-            time.sleep(0.5)
-        raise TimeoutError(f"Element {element_name} not displayed within {max_wait_time} seconds.")
+        # Add your logout implementation here
+        pass
