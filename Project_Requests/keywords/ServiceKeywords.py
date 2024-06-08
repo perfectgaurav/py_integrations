@@ -17,6 +17,5 @@ class ServiceKeywords(IProvideRequestHeader):
         return self.api_client.execute(request)
 
     def provide_request_header(self) -> Dict[str, str]:
-        """These are the basic headers used for all interactions with the API."""
         headers = {"Authorization": ApiRequestBuilder.basic_auth(self.login, self.password)}
         return headers

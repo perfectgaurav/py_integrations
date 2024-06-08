@@ -19,6 +19,13 @@ class AccountKeywords(ServiceKeywords):
         self.acc_url = EspoConfigHolder.get_instance().acc_url
 
     def create_account(self, account: Account) -> Account:
+        account = {
+            "name": account.get_name(),
+            "emailAddress": account.get_email_address(),
+            "phoneNumber": account.get_phone_number(),
+            "website": account.get_website(),
+        }
+        print("Payload being sent:", account)
         request = (
             ApiRequestBuilder()
             .with_headers_provided_by(self)
@@ -27,7 +34,9 @@ class AccountKeywords(ServiceKeywords):
             .build()
         )
         response = self.execute_request(request)
-        return ApiUtil.from_json(response.get_payload(), Account)
+        print("Response Code:", response.get_status_code())
+        print(ApiUtil.from_json(response.get_payload()))
+        return response.get_status_code()
 
     def delete_account(self, account: Account) -> IApiResponse:
         request = (
@@ -40,13 +49,16 @@ class AccountKeywords(ServiceKeywords):
         return self.execute_request(request)
 
     def get_all_accounts(self) -> AccountList:
-        headers = self.provide_request_header()
-        request = IApiRequest(
-            method='GET',
-            url=self.acc_url,
-            headers=headers
+        request = (
+            ApiRequestBuilder()
+            .with_headers_provided_by(self)
+            .url(self.acc_url)
+            .get()
+            .build()
         )
+
         response = self.execute_request(request)
+        print("Response Code:", response.get_status_code())
         print(ApiUtil.from_json(response.get_payload()))
         return response.get_status_code()
 

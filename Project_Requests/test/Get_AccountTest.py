@@ -9,10 +9,9 @@ class GetAccountsTest(EspoTestBase):
     api_client = ApiClientImpl()
     AccountKeyword = AccountKeywords(api_client).get_all_accounts()
     assert AccountKeyword == 200
-    print("Response Code:", AccountKeyword)
 
-    def __init__(self):
-        super().__init__()
+    # def __init__(self):
+    #     super().__init__()
 
     # def test_get_accounts(self):
     #     account_keywords = AccountKeywords(self.api_client)
