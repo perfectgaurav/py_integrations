@@ -17,5 +17,6 @@ class ServiceKeywords(IProvideRequestHeader):
         return self.api_client.execute(request)
 
     def provide_request_header(self) -> Dict[str, str]:
-        headers = {"Authorization": ApiRequestBuilder.basic_auth(self.login, self.password)}
+        headers = {"Authorization": ApiRequestBuilder.basic_auth(self.login, self.password)
+                   }
         return headers
