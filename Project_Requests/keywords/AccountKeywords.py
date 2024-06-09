@@ -1,3 +1,5 @@
+import json
+
 from Client.client_requests.IApiClient import IApiClient
 from Client.client_requests.api.IApiRequest import IApiRequest
 from Client.client_requests.api.IApiResponse import IApiResponse
@@ -18,25 +20,25 @@ class AccountKeywords(ServiceKeywords):
         self.EspoConfig = EspoConfig()
         self.acc_url = EspoConfigHolder.get_instance().acc_url
 
-    def create_account(self, account: Account) -> Account:
-        account = {
+    def create_account(self, account: Account) -> IApiResponse:
+        account_data = {
             "name": account.get_name(),
             "emailAddress": account.get_email_address(),
             "phoneNumber": account.get_phone_number(),
             "website": account.get_website(),
         }
-        print("Payload being sent:", account)
+        print("Payload being sent:", account_data)
         request = (
             ApiRequestBuilder()
             .with_headers_provided_by(self)
             .url(self.acc_url)
-            .post(account)
+            .post(account_data)
             .build()
         )
         response = self.execute_request(request)
         print("Response Code:", response.get_status_code())
         print(ApiUtil.from_json(response.get_payload()))
-        return response.get_status_code()
+        return response
 
     def delete_account(self, account_id: str) -> IApiResponse:
         request = (

@@ -4,9 +4,8 @@ from Project_Requests.test.EspoTestBase import EspoTestBase
 
 
 class DeleteAccountTest(EspoTestBase):
-    account_id = "66655bb3bf89cf5c7"
+    account_id = "6665a2ef48455420d"
     api_client = ApiClientImpl()
     account_keywords = AccountKeywords(api_client)
     response = account_keywords.delete_account(account_id)
     assert response.get_status_code() == 200
-
