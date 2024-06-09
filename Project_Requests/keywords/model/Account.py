@@ -1,4 +1,6 @@
 from typing import List
+
+
 class PhoneNumberData:
     def __init__(self, number: str, type: str):
         self.number = number

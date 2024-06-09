@@ -61,7 +61,6 @@ class AccountKeywords(ServiceKeywords):
 
         response = self.execute_request(request)
         print("Response Code:", response.get_status_code())
-        print(ApiUtil.from_json(response.get_payload()))
         return response.get_status_code()
 
     def edit_account(self, account: Account) -> Account:
