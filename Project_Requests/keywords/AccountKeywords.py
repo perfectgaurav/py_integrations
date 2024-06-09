@@ -11,7 +11,7 @@ from Project_Requests.keywords.model.AccountList import AccountList
 from Client.client_requests.ApiRequestBuilder import ApiRequestBuilder
 
 
-class AccountKeywords(ServiceKeywords):
+class AccountKeywords(ServiceKeywords, ApiRequestBuilder):
 
     def __init__(self, api_client_impl: IApiClient):
         super().__init__(api_client_impl)
@@ -23,7 +23,7 @@ class AccountKeywords(ServiceKeywords):
             "name": account.get_name(),
             "emailAddress": account.get_email_address(),
             "phoneNumber": account.get_phone_number(),
-            "website": account.get_website(),
+            "website": account.get_website()
         }
         print("Payload being sent:", account)
         request = (
@@ -35,7 +35,7 @@ class AccountKeywords(ServiceKeywords):
         )
         response = self.execute_request(request)
         print("Response Code:", response.get_status_code())
-        print(ApiUtil.from_json(response.get_payload()))
+        print('ERROR:', ApiUtil.from_json(response.get_payload()))
         return response.get_status_code()
 
     def delete_account(self, account_id: str) -> IApiResponse:
@@ -61,6 +61,7 @@ class AccountKeywords(ServiceKeywords):
 
         response = self.execute_request(request)
         print("Response Code:", response.get_status_code())
+        print(ApiUtil.from_json(response.get_payload()))
         return response.get_status_code()
 
     def edit_account(self, account: Account) -> Account:

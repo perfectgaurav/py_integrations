@@ -6,7 +6,7 @@ from Project_PowerBI.test.base_class import BaseClass
 
 class TestPowerBi(BaseClass):
 
-    # Define a setup fixture that runs before each test
+    # Define a setup fixture that runs before each Test
     @pytest.fixture(autouse=True)
     def setup(self, request):
         # Instantiate SocialMediaPage with the request object
