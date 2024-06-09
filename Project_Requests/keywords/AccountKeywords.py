@@ -38,15 +38,17 @@ class AccountKeywords(ServiceKeywords):
         print(ApiUtil.from_json(response.get_payload()))
         return response.get_status_code()
 
-    def delete_account(self, account: Account) -> IApiResponse:
+    def delete_account(self, account_id: str) -> IApiResponse:
         request = (
             ApiRequestBuilder()
             .with_headers_provided_by(self)
-            .url(f"{self.acc_url}/{account.id}")
+            .url(f"{self.acc_url}/{account_id}")
             .delete()
             .build()
         )
-        return self.execute_request(request)
+        response = self.execute_request(request)
+        print("Response Code:", response.get_status_code())
+        return response
 
     def get_all_accounts(self) -> AccountList:
         request = (
