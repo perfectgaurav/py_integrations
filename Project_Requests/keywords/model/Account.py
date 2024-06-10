@@ -26,6 +26,9 @@ class Account:
     def get_id(self) -> str:
         return self.id
 
+    def set_id(self, id: str):
+        self.id = id
+
     def get_phone_data(self) -> List[PhoneNumberData]:
         return self.phone_number_data
 

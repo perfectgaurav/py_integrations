@@ -28,7 +28,7 @@ class TestDataFormat(BaseClass):
                                                                 date_format=column.value['date_time_format'])
 
     # Test for Credit Debit Card validation
-    @pytest.mark.skip(reason="Skipping credit card validation test as we dont have actual credit card numbers.")
+    @pytest.mark.skip(reason="Skipping credit card validation Test as we dont have actual credit card numbers.")
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
     def test_creditDebitCard_validation(self, database_connection_source):
         # Find credit/debit card columns in the data_format using JSONPath

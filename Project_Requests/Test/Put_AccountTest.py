@@ -1,0 +1,35 @@
+import pytest
+from Core.utilities.validate import assert_equals
+from Project_Requests.Test.EspoTestBase import EspoTestBase
+from Project_Requests.keywords.AccountKeywords import AccountKeywords
+from Project_Requests.keywords.model.Account import Account
+from Client.client_requests.api.ApiUtil import ApiUtil
+
+
+class EditAccountTest(EspoTestBase):
+
+    def __init__(self):
+        super().__init__()
+        self.account_data = Account("Gaurav", "initial@example.com", "+91 91899989878", "www.example.com")
+        self.account_keywords = AccountKeywords(self.api_client)
+
+    def create_account(self):
+        return self.account_keywords.create_account(self.account_data).get_status_code()
+
+    def edit_account(self):
+        new_name = "Kaushik"
+        self.account_data.set_name(new_name)
+        edit_response = self.account_keywords.edit_account(self.account_data)
+        updated_account = ApiUtil.from_json(edit_response.get_payload())
+        assert_equals(updated_account["name"], new_name, "Failed to update account name.")
+        return edit_response.get_status_code()
+
+
+@pytest.fixture
+def edit_account_test():
+    return EditAccountTest()
+
+
+def test_edit_account(edit_account_test):
+    assert_equals(edit_account_test.create_account(), 200, "Failed to create account.")
+    assert_equals(edit_account_test.edit_account(), 200, "Failed to edit account.")

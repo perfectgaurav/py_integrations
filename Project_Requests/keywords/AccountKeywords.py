@@ -1,11 +1,9 @@
 from Client.client_requests.IApiClient import IApiClient
-from Client.client_requests.api.IApiRequest import IApiRequest
+from Client.client_requests.api.ApiUtil import ApiUtil
 from Client.client_requests.api.IApiResponse import IApiResponse
-
 from Project_Requests.config.EspoConfig import EspoConfig
 from Project_Requests.config.EspoConfigHolder import EspoConfigHolder
 from Project_Requests.keywords.ServiceKeywords import ServiceKeywords
-from Client.client_requests.api.ApiUtil import ApiUtil
 from Project_Requests.keywords.model.Account import Account
 from Project_Requests.keywords.model.AccountList import AccountList
 from Client.client_requests.ApiRequestBuilder import ApiRequestBuilder
@@ -18,39 +16,7 @@ class AccountKeywords(ServiceKeywords):
         self.EspoConfig = EspoConfig()
         self.acc_url = EspoConfigHolder.get_instance().acc_url
 
-    def create_account(self, account: Account) -> Account:
-        account = {
-            "name": account.get_name(),
-            "emailAddress": account.get_email_address(),
-            "phoneNumber": account.get_phone_number(),
-            "website": account.get_website(),
-        }
-        print("Payload being sent:", account)
-        request = (
-            ApiRequestBuilder()
-            .with_headers_provided_by(self)
-            .url(self.acc_url)
-            .post(account)
-            .build()
-        )
-        response = self.execute_request(request)
-        print("Response Code:", response.get_status_code())
-        print(ApiUtil.from_json(response.get_payload()))
-        return response.get_status_code()
-
-    def delete_account(self, account_id: str) -> IApiResponse:
-        request = (
-            ApiRequestBuilder()
-            .with_headers_provided_by(self)
-            .url(f"{self.acc_url}/{account_id}")
-            .delete()
-            .build()
-        )
-        response = self.execute_request(request)
-        print("Response Code:", response.get_status_code())
-        return response
-
-    def get_all_accounts(self) -> AccountList:
+    def get_all_accounts(self) -> IApiResponse:
         request = (
             ApiRequestBuilder()
             .with_headers_provided_by(self)
@@ -58,18 +24,54 @@ class AccountKeywords(ServiceKeywords):
             .get()
             .build()
         )
-
         response = self.execute_request(request)
-        print("Response Code:", response.get_status_code())
-        return response.get_status_code()
+        return response
 
-    def edit_account(self, account: Account) -> Account:
+    def create_account(self, account: Account) -> IApiResponse:
+        account_payload = {
+            "name": account.get_name(),
+            "emailAddress": account.get_email_address(),
+            "phoneNumber": account.get_phone_number(),
+            "website": account.get_website(),
+        }
         request = (
             ApiRequestBuilder()
             .with_headers_provided_by(self)
-            .url(f"{self.acc_url}/{account.id}")
-            .put(account)
+            .url(self.acc_url)
+            .post(account_payload)
             .build()
         )
         response = self.execute_request(request)
-        return ApiUtil.from_json(response.get_payload(), Account)
+        created_account = ApiUtil.from_json(response.get_payload())
+        account_id = created_account.get("id")
+        account.set_id(account_id)
+        return response
+
+    def edit_account(self, account: Account) -> IApiResponse:
+        account_payload = {
+            "name": account.get_name(),
+            "emailAddress": account.get_email_address(),
+            "phoneNumber": account.get_phone_number(),
+            "website": account.get_website(),
+        }
+        request = (
+            ApiRequestBuilder()
+            .with_headers_provided_by(self)
+            .url(f"{self.acc_url}/{account.get_id()}")
+            .put(account_payload)
+            .build()
+        )
+        response = self.execute_request(request)
+        return response
+
+    def delete_account(self, account: Account)->IApiResponse:
+        request = (
+            ApiRequestBuilder()
+            .with_headers_provided_by(self)
+            .url(f"{self.acc_url}/{account.get_id()}")
+            .delete()
+            .build()
+        )
+        response = self.execute_request(request)
+        print("Response Code:", response.get_status_code())
+        return response
