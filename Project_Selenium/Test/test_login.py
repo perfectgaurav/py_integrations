@@ -8,8 +8,8 @@ class LoginTest(EspoPOMTestBase):
     #     super().__init__()
 
     EspoPOMTestBase = EspoPOMTestBase()
-    driver = EspoPOMTestBase.before_method()
-    login = LoginPage(driver)
+    selenium_abstract_driver = EspoPOMTestBase.before_method()
+    login = LoginPage(selenium_abstract_driver)
     login.login_to_espo("nagarro", "nagarro@123")
 
 

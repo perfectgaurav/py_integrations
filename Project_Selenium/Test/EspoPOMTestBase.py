@@ -20,16 +20,17 @@ class EspoPOMTestBase(TestCaseBase):
         options.set_capabilities({"browserName": "chrome"})
 
         # Create web driver using SeleniumDriverFactory
-        self.web_driver = self.selenium_driver_factory.create_concrete(options).get_web_driver()
-        if not self.web_driver:
+        # #Clean Up required on this code
+        web_driver = self.selenium_driver_factory.create_concrete(options).get_web_driver()
+        if not web_driver:
             raise RuntimeError("Failed to create WebDriver instance.")
 
         # Initialize SeleniumAbstractDriver
-        self.selenium_abstract_driver = SeleniumAbstractDriver(self.web_driver)
+        selenium_abstract_driver = SeleniumAbstractDriver(web_driver)
 
         # Navigate to the application URL
-        self.selenium_abstract_driver.go(self.APP_URL)
-
-        return self.selenium_abstract_driver
+        selenium_abstract_driver.go(self.APP_URL)
+        return selenium_abstract_driver
 
         # time.sleep(5)
+
