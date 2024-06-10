@@ -8,7 +8,7 @@ class PhoneNumberData:
 
 
 class Account:
-    def __init__(self, name: str, email_address: str, phone_number: str, website: str):
+    def __init__(self, name, email_address, phone_number, website):
         self.id = None
         self.name = name
         self.deleted = False
