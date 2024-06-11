@@ -1,1 +1,2 @@
-pytest -v Project_Relational_Database/Test/test_meta_data.py Project_Relational_Database/Test/test_data_validation.py
+pytest -v Project_Requests/Test/All_methods.py --alluredir=./Reports/Allure/allure-results
+allure serve ./Reports/Allure/allure-results
