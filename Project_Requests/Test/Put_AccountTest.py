@@ -4,6 +4,7 @@ from Project_Requests.Test.EspoTestBase import EspoTestBase
 from Project_Requests.keywords.AccountKeywords import AccountKeywords
 from Project_Requests.keywords.model.Account import Account
 from Client.client_requests.api.ApiUtil import ApiUtil
+from Reporter.allure_reporter.allure_report import AllureReporter
 
 
 class EditAccountTest(EspoTestBase):
@@ -13,9 +14,11 @@ class EditAccountTest(EspoTestBase):
         self.account_data = Account("Gaurav", "initial@example.com", "+91 91899989878", "www.example.com")
         self.account_keywords = AccountKeywords(self.api_client)
 
+    @AllureReporter.allure_step_logger("Create Account")
     def create_account(self):
         self.account_keywords.create_account(self.account_data)
 
+    @AllureReporter.allure_step_logger("Edit Account")
     def edit_account(self, updated_name):
         self.account_data.set_name(updated_name)
         edit_response = self.account_keywords.edit_account(self.account_data)
@@ -23,6 +26,7 @@ class EditAccountTest(EspoTestBase):
         assert_equals(updated_account["name"], updated_name, "Failed to update account name.")
         return updated_account
 
+    @AllureReporter.allure_step_logger("Delete Account")
     def delete_account_test(self):
         return self.account_keywords.delete_account(self.account_data).get_status_code()
 
@@ -36,5 +40,5 @@ def test_edit_account(edit_account_test):
     edit_account_test.create_account()
     updated_name = "Kaushik"
     response = edit_account_test.edit_account(updated_name)
-    assert_equals(updated_name,response['name'])
+    assert_equals(updated_name, response['name'])
     edit_account_test.delete_account_test()

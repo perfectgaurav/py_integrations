@@ -1,2 +1,2 @@
-pytest -v Project_Requests/Test/All_methods.py --alluredir=./Reports/Allure/allure-results
+pytest -v Project_Requests/Test/AllMethods.py Project_Requests/Test/Delete_AccountTest.py Project_Requests/Test/Get_AccountTest.py Project_Requests/Test/Post_AccountTest.py Project_Requests/Test/Put_AccountTest.py --alluredir=./Reports/Allure/allure-results
 allure serve ./Reports/Allure/allure-results
