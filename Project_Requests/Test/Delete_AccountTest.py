@@ -27,4 +27,4 @@ def delete_account_test():
 
 def test_delete_account(delete_account_test):
     delete_account_test.create_account()
-    assert_equals(delete_account_test.delete_account_test(), 200, "Failed to edit account.")
+    assert_equals(delete_account_test.delete_account_test(), 200, "Failed to delete account.")

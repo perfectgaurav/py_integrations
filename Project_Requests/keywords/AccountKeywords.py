@@ -24,7 +24,7 @@ class AccountKeywords(ServiceKeywords):
             .build()
         )
         response = self.execute_request(request)
-        return response
+        return response.get_payload()
 
     def create_account(self, account: Account) -> IApiResponse:
         account_payload = {
@@ -44,7 +44,7 @@ class AccountKeywords(ServiceKeywords):
         created_account = ApiUtil.from_json(response.get_payload())
         account_id = created_account.get("id")
         account.set_id(account_id)
-        return response
+        return response.get_payload()
 
     def edit_account(self, account: Account) -> IApiResponse:
         account_payload = {
