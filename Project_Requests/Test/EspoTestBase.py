@@ -5,6 +5,3 @@ class EspoTestBase:
     def __init__(self):
         self.api_client = ApiClientImpl()
 
-
-
-

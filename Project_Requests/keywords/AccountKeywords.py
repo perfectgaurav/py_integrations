@@ -2,10 +2,8 @@ from Client.client_requests.IApiClient import IApiClient
 from Client.client_requests.api.ApiUtil import ApiUtil
 from Client.client_requests.api.IApiResponse import IApiResponse
 from Project_Requests.config.EspoConfig import EspoConfig
-from Project_Requests.config.EspoConfigHolder import EspoConfigHolder
 from Project_Requests.keywords.ServiceKeywords import ServiceKeywords
 from Project_Requests.keywords.model.Account import Account
-from Project_Requests.keywords.model.AccountList import AccountList
 from Client.client_requests.ApiRequestBuilder import ApiRequestBuilder
 
 
@@ -13,14 +11,15 @@ class AccountKeywords(ServiceKeywords):
 
     def __init__(self, api_client_impl: IApiClient):
         super().__init__(api_client_impl)
-        self.EspoConfig = EspoConfig()
-        self.acc_url = EspoConfigHolder.get_instance().acc_url
+        self.config = EspoConfig()
+        self.base_url = self.config.base_url
+        self.account_endpoint = self.config.endpoints
 
     def get_all_accounts(self) -> IApiResponse:
         request = (
             ApiRequestBuilder()
             .with_headers_provided_by(self)
-            .url(self.acc_url)
+            .url(f"{self.base_url}{self.account_endpoint}")
             .get()
             .build()
         )
@@ -37,7 +36,7 @@ class AccountKeywords(ServiceKeywords):
         request = (
             ApiRequestBuilder()
             .with_headers_provided_by(self)
-            .url(self.acc_url)
+            .url(f"{self.base_url}{self.account_endpoint}")
             .post(account_payload)
             .build()
         )
@@ -57,7 +56,7 @@ class AccountKeywords(ServiceKeywords):
         request = (
             ApiRequestBuilder()
             .with_headers_provided_by(self)
-            .url(f"{self.acc_url}/{account.get_id()}")
+            .url(f"{self.base_url}{self.account_endpoint}/{account.get_id()}")
             .put(account_payload)
             .build()
         )
@@ -68,7 +67,7 @@ class AccountKeywords(ServiceKeywords):
         request = (
             ApiRequestBuilder()
             .with_headers_provided_by(self)
-            .url(f"{self.acc_url}/{account.get_id()}")
+            .url(f"{self.base_url}{self.account_endpoint}/{account.get_id()}")
             .delete()
             .build()
         )

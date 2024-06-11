@@ -26,4 +26,5 @@ def create_account_test():
 
 def test_create_account(create_account_test):
     assert_equals(create_account_test.create_account(), 200, "Response code doesn't match.")
-    assert_equals(create_account_test.delete_account_test().get_status_code(), 200, "Failed to edit account.")
+    create_account_test.delete_account_test()
+

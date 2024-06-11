@@ -1,5 +1,5 @@
-
 from configparser import ConfigParser
+
 
 class EspoConfig:
     def __init__(self, config_file="EspoConfig.properties"):
@@ -12,7 +12,8 @@ class EspoConfig:
             self.config['DEFAULT'] = {
                 'username': 'admin',
                 'password': '95128846',
-                'acc_url': 'https://ngro.espocloud.com/api/v1/Account'
+                'base_url': 'https://ngro.espocloud.com',
+                'endpoints': '/api/v1/Account'
             }
 
     @property
@@ -24,5 +25,10 @@ class EspoConfig:
         return self.config['DEFAULT'].get('password', '95128846')
 
     @property
-    def acc_url(self):
-        return self.config['DEFAULT'].get('acc_url', 'https://ngro.espocloud.com/api/v1/Account')
+    def base_url(self):
+        return self.config['DEFAULT'].get('acc_url', 'https://ngro.espocloud.com')
+
+    @property
+    def endpoints(self):
+        return self.config['DEFAULT'].get('acc_url', '/api/v1/Account')
+
