@@ -10,14 +10,14 @@ class EditAccountTest(EspoTestBase):
 
     def __init__(self):
         super().__init__()
-        self.account_data = Account("Gaurav", "initial@example.com", "+91 91899989878", "www.example.com")
+        self.account_data = Account("Sanyam", "initial@example.com", "+91 91899989878", "www.example.com")
         self.account_keywords = AccountKeywords(self.api_client)
 
     def create_account(self):
         return self.account_keywords.create_account(self.account_data).get_status_code()
 
     def edit_account(self):
-        new_name = "Kaushik"
+        new_name = "Gupta"
         self.account_data.set_name(new_name)
         edit_response = self.account_keywords.edit_account(self.account_data)
         updated_account = ApiUtil.from_json(edit_response.get_payload())

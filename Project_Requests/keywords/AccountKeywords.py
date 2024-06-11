@@ -64,7 +64,7 @@ class AccountKeywords(ServiceKeywords):
         response = self.execute_request(request)
         return response
 
-    def delete_account(self, account: Account)->IApiResponse:
+    def delete_account(self, account: Account) -> IApiResponse:
         request = (
             ApiRequestBuilder()
             .with_headers_provided_by(self)
@@ -73,5 +73,4 @@ class AccountKeywords(ServiceKeywords):
             .build()
         )
         response = self.execute_request(request)
-        print("Response Code:", response.get_status_code())
         return response
