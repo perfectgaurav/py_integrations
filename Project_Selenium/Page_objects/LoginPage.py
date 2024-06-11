@@ -13,16 +13,15 @@ class LoginPage:
         self.is_logged_in = False
 
     def set_username(self, username):
-        self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "UserNameTextBox").send_keys(username)
-
+        self.selenium_abstract_driver.enter_keys(self.PAGE_NAME, "UserNameTextBox", username)
     def set_password(self, password):
-        self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "PasswordTextBox").send_keys(password)
+        self.selenium_abstract_driver.enter_keys(self.PAGE_NAME, "PasswordTextBox", password)
 
     def click_login(self):
         self.selenium_abstract_driver.click_element("LoginPage", "LoginButton")
 
     def login_to_espo(self, username, password):
-        self.click_login()
+        # self.click_login()
         self.set_username(username)
         self.set_password(password)
         self.click_login()

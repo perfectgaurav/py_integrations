@@ -34,3 +34,10 @@ class EspoPOMTestBase(TestCaseBase):
 
         # time.sleep(5)
 
+    def after_method(self):
+        if self.selenium_abstract_driver:
+            self.selenium_abstract_driver.quit()
+            self.selenium_abstract_driver = None
+        if self.web_driver:
+            self.web_driver.quit()
+            self.web_driver = None
