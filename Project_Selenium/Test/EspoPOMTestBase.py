@@ -32,8 +32,6 @@ class EspoPOMTestBase(TestCaseBase):
         selenium_abstract_driver.go(self.APP_URL)
         return selenium_abstract_driver
 
-        # time.sleep(5)
-
     def after_method(self):
         if self.selenium_abstract_driver:
             self.selenium_abstract_driver.quit()

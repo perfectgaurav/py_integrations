@@ -1,0 +1,40 @@
+import pytest
+from Project_Selenium.Page_objects.LoginPage import LoginPage
+from Core.utilities.validate import *
+from Project_Selenium.Test.EspoPOMTestBase import EspoPOMTestBase
+from Reporter.allure_reporter.allure_report import AllureReporter
+
+
+class Edit_Test(EspoPOMTestBase):
+
+    def __init__(self):
+        super().__init__()
+        self.login_page = LoginPage(self.before_method())
+
+    @AllureReporter.allure_step_logger("Login to Espo")
+    def login_to_espo(self, username, password):
+        return self.login_page.login_to_espo(username, password)
+
+    @AllureReporter.allure_step_logger("Search Account")
+    def search_account(self):
+        self.login_page.search_account_name("Mona Mary")
+
+    @AllureReporter.allure_step_logger("LEdit Account")
+    def edit_account(self):
+        return self.login_page.edit_account("Sec 18,Gurugram", "9021342111", "example.com")
+
+    def teardown(self):
+        self.after_method()
+
+
+@pytest.fixture
+def edit_test():
+    login_test_instance = Edit_Test()
+    yield login_test_instance
+    login_test_instance.teardown()
+
+
+def test_edit_account(edit_test):
+    edit_test.login_to_espo("admin", "95128846")
+    edit_test.search_account()
+    assert_equals(edit_test.edit_account(), 'Mona Mary')
