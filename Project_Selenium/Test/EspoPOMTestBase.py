@@ -1,3 +1,4 @@
+import logging
 import time
 from Client.client_selenium.SeleniumAbstractDriver import SeleniumAbstractDriver
 from Client.client_selenium.SeleniumDriverFactory import SeleniumDriverFactory
@@ -14,23 +15,21 @@ class EspoPOMTestBase(TestCaseBase):
         self.APP_URL = "https://ngro.espocloud.com/"
 
     def before_method(self):
-        # Set up DriverOptions
         options = DriverOptions()
         options.set_browser("CHROME")
         options.set_capabilities({"browserName": "chrome"})
 
         # Create web driver using SeleniumDriverFactory
-        # #Clean Up required on this code
-        web_driver = self.selenium_driver_factory.create_concrete(options).get_web_driver()
-        if not web_driver:
+        self.web_driver = self.selenium_driver_factory.create_concrete(options).get_web_driver()
+        if not self.web_driver:
             raise RuntimeError("Failed to create WebDriver instance.")
 
         # Initialize SeleniumAbstractDriver
-        selenium_abstract_driver = SeleniumAbstractDriver(web_driver)
+        self.selenium_abstract_driver = SeleniumAbstractDriver(self.web_driver)
 
         # Navigate to the application URL
-        selenium_abstract_driver.go(self.APP_URL)
-        return selenium_abstract_driver
+        self.selenium_abstract_driver.go(self.APP_URL)
+        return self.selenium_abstract_driver
 
     def after_method(self):
         if self.selenium_abstract_driver:
