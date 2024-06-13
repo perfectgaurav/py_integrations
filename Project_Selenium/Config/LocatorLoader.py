@@ -1,5 +1,6 @@
 import xml.etree.ElementTree as ET
 
+
 class LocatorLoader:
     def __init__(self, xml_file_path):
         self.xml_file_path = xml_file_path

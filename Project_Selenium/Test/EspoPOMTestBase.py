@@ -1,9 +1,9 @@
-import logging
-import time
 from Client.client_selenium.SeleniumAbstractDriver import SeleniumAbstractDriver
 from Client.client_selenium.SeleniumDriverFactory import SeleniumDriverFactory
 from Core.driver.api.DriverOptions import DriverOptions
 from Runner.TestCaseBase import TestCaseBase
+
+from Project_Selenium.Config.EspoConfigHolder import EspoConfigHolder
 
 
 class EspoPOMTestBase(TestCaseBase):
@@ -12,11 +12,11 @@ class EspoPOMTestBase(TestCaseBase):
         self.web_driver = None
         self.selenium_driver_factory = SeleniumDriverFactory()
         self.selenium_abstract_driver = None
-        self.APP_URL = "https://ngro.espocloud.com/"
+        self.APP_URL = EspoConfigHolder.get_instance().application_url
 
     def before_method(self):
         options = DriverOptions()
-        options.set_browser("CHROME")
+        options.set_browser(EspoConfigHolder.get_instance().initiate_browser)
         options.set_capabilities({"browserName": "chrome"})
 
         # Create web driver using SeleniumDriverFactory

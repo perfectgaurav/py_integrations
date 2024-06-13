@@ -289,4 +289,11 @@
       <Value>//div[@id='dashlet-d325282']/DIV[1]/H4[1]/SPAN[1]</Value>
     </ElementProperty>
   </Element>
+   <Element>
+    <NameOfElement>invalid_credentials</NameOfElement>
+    <ElementProperty>
+      <Type>xpath</Type>
+      <Value>//div[@class="alert alert-danger fade in"]/div</Value>
+    </ElementProperty>
+  </Element>
 </Modules>

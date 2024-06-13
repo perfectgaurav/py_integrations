@@ -1,4 +1,6 @@
 import pytest
+
+from Project_Selenium.Config.EspoConfigHolder import EspoConfigHolder
 from Project_Selenium.Page_objects.LoginPage import LoginPage
 from Core.utilities.validate import *
 from Project_Selenium.Test.EspoPOMTestBase import EspoPOMTestBase
@@ -35,6 +37,6 @@ def edit_test():
 
 
 def test_edit_account(edit_test):
-    edit_test.login_to_espo("admin", "95128846")
+    edit_test.login_to_espo(EspoConfigHolder.get_instance().username, EspoConfigHolder.get_instance().password)
     edit_test.search_account()
-    assert_equals(edit_test.edit_account(), 'Mona Mary')
+    assert_equals(edit_test.edit_account(), EspoConfigHolder.get_instance().edit_test)
