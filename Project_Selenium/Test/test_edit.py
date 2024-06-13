@@ -19,7 +19,7 @@ class Edit_Test(EspoPOMTestBase):
     def search_account(self):
         self.login_page.search_account_name("Mona Mary")
 
-    @AllureReporter.allure_step_logger("LEdit Account")
+    @AllureReporter.allure_step_logger("Edit Account")
     def edit_account(self):
         return self.login_page.edit_account("Sec 18,Gurugram", "9021342111", "example.com")
 

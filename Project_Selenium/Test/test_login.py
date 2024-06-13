@@ -1,5 +1,3 @@
-import subprocess
-
 import pytest
 from Project_Selenium.Page_objects.LoginPage import LoginPage
 from Core.utilities.validate import *

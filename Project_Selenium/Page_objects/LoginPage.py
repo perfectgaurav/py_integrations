@@ -38,8 +38,11 @@ class LoginPage:
         return self.selenium_abstract_driver.get_title()
 
     def check_calender(self, text):
-        element = self.selenium_abstract_driver.element_by_name("LoginPage", text)
-        return element.get_text()
+        try:
+            element = self.selenium_abstract_driver.element_by_name("LoginPage", text)
+            return element.get_text()
+        except Exception:
+            return None
 
     def click_menu(self):
         time.sleep(1)
