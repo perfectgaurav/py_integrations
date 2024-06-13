@@ -38,14 +38,16 @@ class LoginPage:
         return self.selenium_abstract_driver.get_title()
 
     def check_calender(self, text):
-        return self.selenium_abstract_driver.get_text("LoginPage", text)
+        element = self.selenium_abstract_driver.element_by_name("LoginPage", text)
+        return element.get_text()
 
     def click_menu(self):
         time.sleep(1)
         self.selenium_abstract_driver.click_element("LoginPage", "Menu")
 
-    def set_text(self, text):
-        return self.selenium_abstract_driver.get_text("LoginPage", text)
+    def fetched_text(self, text):
+        element = self.selenium_abstract_driver.element_by_name("LoginPage", text)
+        return element.get_text()
 
     def enter_search_data(self, search_text):
         self.selenium_abstract_driver.enter_keys(self.PAGE_NAME, "AccountsSearchField", search_text)
@@ -71,7 +73,7 @@ class LoginPage:
         self.overview_phone_filled(phone)
         self.overview_website_filled(website)
         self.click_save()
-        value = self.set_text("Mona")
+        value = self.fetched_text("Mona")
         return value
 
     def click_on_edit(self):
@@ -79,17 +81,14 @@ class LoginPage:
         time.sleep(1)
 
     def overview_billing_address_filled(self, billing_address):
-        self.selenium_abstract_driver.clear_field(self.PAGE_NAME, "OverviewBillingAddressField")
         self.selenium_abstract_driver.enter_keys(self.PAGE_NAME, "OverviewBillingAddressField", billing_address)
         time.sleep(1)
 
     def overview_phone_filled(self, phone):
-        self.selenium_abstract_driver.clear_field(self.PAGE_NAME, "OverviewPhoneField")
         self.selenium_abstract_driver.enter_keys(self.PAGE_NAME, "OverviewPhoneField", phone)
         time.sleep(1)
 
     def overview_website_filled(self, website):
-        self.selenium_abstract_driver.clear_field(self.PAGE_NAME, "OverviewWebsiteField")
         self.selenium_abstract_driver.enter_keys(self.PAGE_NAME, "OverviewWebsiteField", website)
         time.sleep(1)
 

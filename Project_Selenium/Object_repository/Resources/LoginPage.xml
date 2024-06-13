@@ -258,21 +258,21 @@
     <NameOfElement>Text</NameOfElement>
     <ElementProperty>
       <Type>xpath</Type>
-      <Value>//div[@id='navbar']/DIV[1]/DIV[2]/UL[1]/LI[3]/A[1]/SPAN[2]</Value>
+      <Value>//span[@title="Accounts"]/following-sibling::span[@class="full-label"]</Value>
     </ElementProperty>
   </Element>
   <Element>
     <NameOfElement>Menu</NameOfElement>
     <ElementProperty>
       <Type>xpath</Type>
-      <Value>//div[@id='navbar']/DIV[1]/DIV[1]/A[1]/SPAN[1]</Value>
+      <Value>//button[@class="navbar-toggle"]/span[@class="fas fa-bars"]</Value>
     </ElementProperty>
   </Element>
   <Element>
     <NameOfElement>Mona</NameOfElement>
     <ElementProperty>
       <Type>xpath</Type>
-      <Value>//div[@id='main']/DIV[1]/DIV[1]/DIV[1]/H3[1]/DIV[1]/DIV[3]/SPAN[1]</Value>
+      <Value>//div[@class="breadcrumb-item"]/span[@class="font-size-flexible title"]</Value>
     </ElementProperty>
   </Element>
   <Element>
