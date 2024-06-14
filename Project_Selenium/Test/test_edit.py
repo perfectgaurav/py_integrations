@@ -7,10 +7,10 @@ from Project_Selenium.Test.EspoPOMTestBase import EspoPOMTestBase
 from Reporter.allure_reporter.allure_report import AllureReporter
 
 
-class Edit_Test(EspoPOMTestBase):
+class EditTest(EspoPOMTestBase):
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, request):
+        super().__init__(request)
         self.login_page = LoginPage(self.before_method())
 
     @AllureReporter.allure_step_logger("Login to Espo")
@@ -30,8 +30,8 @@ class Edit_Test(EspoPOMTestBase):
 
 
 @pytest.fixture
-def edit_test():
-    login_test_instance = Edit_Test()
+def edit_test(request):
+    login_test_instance = EditTest(request)
     yield login_test_instance
     login_test_instance.teardown()
 

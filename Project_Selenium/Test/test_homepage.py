@@ -9,8 +9,8 @@ from Reporter.allure_reporter.allure_report import AllureReporter
 
 class HomepageTest(EspoPOMTestBase):
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, request):
+        super().__init__(request)
         self.home_page = HomePage(self.before_method())
         self.login_page = LoginPage(self.before_method())
 
@@ -26,8 +26,8 @@ class HomepageTest(EspoPOMTestBase):
 
 
 @pytest.fixture
-def home_page_test():
-    homepage_test_instance = HomepageTest()
+def home_page_test(request):
+    homepage_test_instance = HomepageTest(request)
     yield homepage_test_instance
     homepage_test_instance.teardown()
 

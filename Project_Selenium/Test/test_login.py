@@ -9,8 +9,8 @@ from Reporter.allure_reporter.allure_report import AllureReporter
 
 class LoginTest(EspoPOMTestBase):
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, request):
+        super().__init__(request)
         self.login_page = LoginPage(self.before_method())
 
     @AllureReporter.allure_step_logger("Login to Espo")
@@ -38,8 +38,8 @@ class LoginTest(EspoPOMTestBase):
 
 
 @pytest.fixture
-def login_test():
-    login_test_instance = LoginTest()
+def login_test(request):
+    login_test_instance = LoginTest(request)
     yield login_test_instance
     login_test_instance.teardown()
 
@@ -51,4 +51,4 @@ def test_login_to_espo(login_test):
 
 def test_invalid_credentials(login_test):
     login_test.login_to_espo(EspoConfigHolder.get_instance().username, EspoConfigHolder.get_instance().password)
-    assert_not_equals(login_test.is_login_button_displayed,False)
+    assert_not_equals(login_test.is_login_button_displayed, False)

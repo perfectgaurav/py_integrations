@@ -20,7 +20,7 @@ class BaseClass:
 
     browser_config = config.json_config("Browser")
     # Set up logger with a log file named 'test_log.log' and logger name 'Validator'
-    logger = setup_logging('test_log.log', "Validator")
+    logger = setup_logging()
 
     # Get locator information from the specified XML file using GetLocator class
     locator_xml = get_absolute(browser_config["locator"], project_path)

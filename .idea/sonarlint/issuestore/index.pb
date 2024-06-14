@@ -48,3 +48,19 @@ Q
 -.idea/sonarlint/securityhotspotstore/index.pb,8\8\88a9255124c95bdc913197c120a8d560edc59c8e
 S
 #.idea/sonarlint/issuestore/index.pb,9\f\9fe84ebb15faf917b7def6236dba604453cc61e0
+R
+"Project_Selenium/Logs/selenium.log,2\b\2b29b92bf756e4e150b5a10673e89e38bf66c5ee
+W
+'Project_Selenium/Test/Logs/test_log.log,7\4\74e59f431e2015dd3e1e28b3eeb7b0aff1c832e0
+S
+#Project_Selenium/Test/Logs/test.log,4\d\4d542067f21f6f6268e35e938e7cad0c187a3b10
+[
++Project_Selenium/Test/log/2024-test_log.log,f\b\fb36dae20c7e1717de98d354856fee4701ec30d8
+O
+Project_Selenium/Test/Logs/Logs,2\7\27c1d055038492b6887d6a65f56f62776258db5e
+S
+#Project_Selenium/Test/Logs/Logs.log,c\1\c1ea6132a15db2c320ca374a623f2426493b272d
+R
+"Project_PowerBI/test/base_class.py,8\2\82b033489d4c4fad1722a06fb2ebef99799c5b89
+;
+conftest.py,1\e\1e4f0373b798e1c815760b0d5b71eed49df13ea5
