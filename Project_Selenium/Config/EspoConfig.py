@@ -4,6 +4,6 @@ class EspoConfig:
         self.username = "admin"
         self.password = "95128846"
         self.application_url = "https://ngro.espocloud.com/"
-        self.initiate_browser = "CHROME"
+        self.initiate_browser = "EDGE"
         self.page_title = "EspoCRM"
         self.edit_test ='Mona Mary'
