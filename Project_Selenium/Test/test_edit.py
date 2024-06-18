@@ -1,42 +1,41 @@
 import pytest
-
+from Core.utilities.validate import *
+from Reporter.allure_reporter.allure_report import AllureReporter
 from Project_Selenium.Config.EspoConfigHolder import EspoConfigHolder
 from Project_Selenium.Page_objects.LoginPage import LoginPage
-from Core.utilities.validate import *
 from Project_Selenium.Test.EspoPOMTestBase import EspoPOMTestBase
-from Reporter.allure_reporter.allure_report import AllureReporter
 
 
-class EditTest(EspoPOMTestBase):
+@pytest.fixture()
+def setup_teardown(request):
+    base = EspoPOMTestBase()
+    base.before_method()
+    yield base
+    base.after_method()
 
-    def __init__(self, request):
-        super().__init__(request)
-        self.login_page = LoginPage(self.before_method())
 
+@pytest.fixture()
+def login_page(setup_teardown):
+    login_page = LoginPage(setup_teardown.selenium_abstract_driver)
+    return login_page
+
+
+class TestEdit:
     @AllureReporter.allure_step_logger("Login to Espo")
-    def login_to_espo(self, username, password):
-        return self.login_page.login_to_espo(username, password)
+    def login_to_espo(self, login_page, username, password):
+        return login_page.login_to_espo(username, password)
 
     @AllureReporter.allure_step_logger("Search Account")
-    def search_account(self):
-        self.login_page.search_account_name("Mona Mary")
+    def search_account(self, login_page):
+        login_page.search_account_name("Mona Mary")
 
     @AllureReporter.allure_step_logger("Edit Account")
-    def edit_account(self):
-        return self.login_page.edit_account("Sec 18,Gurugram", "9021342111", "example.com")
+    def edit_account(self, login_page):
+        return login_page.edit_account("Sec 18, Gurugram", "9021342111", "example.com")
 
-    def teardown(self):
-        self.after_method()
-
-
-@pytest.fixture
-def edit_test(request):
-    login_test_instance = EditTest(request)
-    yield login_test_instance
-    login_test_instance.teardown()
-
-
-def test_edit_account(edit_test):
-    edit_test.login_to_espo(EspoConfigHolder.get_instance().username, EspoConfigHolder.get_instance().password)
-    edit_test.search_account()
-    assert_equals(edit_test.edit_account(), EspoConfigHolder.get_instance().edit_test)
+    def test_edit_account(self,login_page):
+        test_edit = TestEdit()
+        test_edit.login_to_espo(login_page, EspoConfigHolder.get_instance().username,
+                                EspoConfigHolder.get_instance().password)
+        test_edit.search_account(login_page)
+        assert_equals(test_edit.edit_account(login_page), EspoConfigHolder.get_instance().edit_test)

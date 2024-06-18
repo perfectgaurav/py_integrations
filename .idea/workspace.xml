@@ -4,17 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f8ccc773-4537-4d6b-9181-75aff6a47e3a" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/sonarlint/issuestore/index.pb" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sonarlint/issuestore/index.pb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/sonarlint/securityhotspotstore/index.pb" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sonarlint/securityhotspotstore/index.pb" afterDir="false" />
+    <list default="true" id="f8ccc773-4537-4d6b-9181-75aff6a47e3a" name="Changes" comment="Until logging.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Project_PowerBI/test/base_class.py" beforeDir="false" afterPath="$PROJECT_DIR$/Project_PowerBI/test/base_class.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Project_Requests/Test/AllMethods.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Project_Requests/api_runner.bat" beforeDir="false" afterPath="$PROJECT_DIR$/Project_Requests/api_runner.bat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Project_Selenium/Config/EspoConfig.py" beforeDir="false" afterPath="$PROJECT_DIR$/Project_Selenium/Config/EspoConfig.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Project_Selenium/Page_objects/LoginPage.py" beforeDir="false" afterPath="$PROJECT_DIR$/Project_Selenium/Page_objects/LoginPage.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Project_Selenium/Test/EspoPOMTestBase.py" beforeDir="false" afterPath="$PROJECT_DIR$/Project_Selenium/Test/EspoPOMTestBase.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Project_Selenium/Test/test_edit.py" beforeDir="false" afterPath="$PROJECT_DIR$/Project_Selenium/Test/test_edit.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Project_Selenium/Test/test_homepage.py" beforeDir="false" afterPath="$PROJECT_DIR$/Project_Selenium/Test/test_homepage.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Project_Selenium/Test/test_login.py" beforeDir="false" afterPath="$PROJECT_DIR$/Project_Selenium/Test/test_login.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Project_Selenium/selenium_runner.bat" beforeDir="false" afterPath="$PROJECT_DIR$/Project_Selenium/selenium_runner.bat" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -35,54 +33,90 @@
   &quot;associatedIndex&quot;: 3
 }</component>
   <component name="ProjectId" id="2hljXnFEshjlsJaL2JEreLnaVPY" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="1" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Batch.SuiteExecution.executor": "Run",
-    "Batch.api_runner.executor": "Run",
-    "Batch.selenium_runner.executor": "Run",
-    "Python tests.pytest for test_edit.test_edit_account.executor": "Run",
-    "Python tests.pytest for test_login.test_edit_account.executor": "Run",
-    "Python tests.pytest for test_login.test_invalid_credentials.executor": "Run",
-    "Python tests.pytest for test_login.test_login_to_espo.executor": "Run",
-    "Python.logger_helper.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "API__&&__Selenium"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Batch.SuiteExecution.executor&quot;: &quot;Run&quot;,
+    &quot;Batch.api_runner.executor&quot;: &quot;Run&quot;,
+    &quot;Batch.selenium_runner (1).executor&quot;: &quot;Run&quot;,
+    &quot;Batch.selenium_runner.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_edit.TestEdit.test_edit_account.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_edit.test_edit_account.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_login.TestLogin.test_login.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_login.test_edit_account.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_login.test_invalid_credentials.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_login.test_login_to_espo.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_login_test.TestLogin.test_when_i_log_in.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest in test_login.py.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest in test_login_test.py.executor&quot;: &quot;Run&quot;,
+    &quot;Python.enviroment.executor&quot;: &quot;Run&quot;,
+    &quot;Python.get_account.executor&quot;: &quot;Run&quot;,
+    &quot;Python.get_step_def.executor&quot;: &quot;Run&quot;,
+    &quot;Python.login_test.executor&quot;: &quot;Run&quot;,
+    &quot;Python.runner.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;API__&amp;&amp;__Selenium&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/gauravkaushik01/Downloads/API Automation Python/API Automation Python/Integration/A2A.DRIVEN_PythonIntegrations/Project_Selenium/Bdd&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
   }
-}]]></component>
-  <component name="RunManager" selected="Python tests.pytest for test_edit.test_edit_account">
-    <configuration name="selenium_runner" type="BatchConfigurationType" factoryName="Batch" temporary="true">
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\gauravkaushik01\Downloads\API Automation Python\API Automation Python\Integration\A2A.DRIVEN_PythonIntegrations\Project_Selenium\Bdd" />
+      <recent name="C:\Users\gauravkaushik01\Downloads\API Automation Python\API Automation Python\Integration\A2A.DRIVEN_PythonIntegrations\Project_Requests\Bdd" />
+      <recent name="C:\Users\gauravkaushik01\Downloads\API Automation Python\API Automation Python\Integration\A2A.DRIVEN_PythonIntegrations\Project_Selenium" />
+      <recent name="C:\Users\gauravkaushik01\Downloads\API Automation Python\API Automation Python\Integration\A2A.DRIVEN_PythonIntegrations\Project_Requests" />
+      <recent name="C:\Users\gauravkaushik01\Downloads\API Automation Python\API Automation Python\Integration\A2A.DRIVEN_PythonIntegrations\Project_Requests\bdd" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\gauravkaushik01\Downloads\API Automation Python\API Automation Python\Integration\A2A.DRIVEN_PythonIntegrations\Project_Requests\bdd_tests\steps" />
+      <recent name="C:\Users\gauravkaushik01\Downloads\API Automation Python\API Automation Python\Integration\A2A.DRIVEN_PythonIntegrations\Project_Selenium\bdd_tests\steps" />
+      <recent name="C:\Users\gauravkaushik01\Downloads\API Automation Python\API Automation Python\Integration\A2A.DRIVEN_PythonIntegrations\Project_Requests\Bdd\steps\put_step" />
+      <recent name="C:\Users\gauravkaushik01\Downloads\API Automation Python\API Automation Python\Integration\A2A.DRIVEN_PythonIntegrations\Project_Requests\Bdd\steps\post_step" />
+      <recent name="C:\Users\gauravkaushik01\Downloads\API Automation Python\API Automation Python\Integration\A2A.DRIVEN_PythonIntegrations\Project_Requests\Bdd\steps\get_setp" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Batch.api_runner">
+    <configuration name="api_runner" type="BatchConfigurationType" factoryName="Batch" temporary="true">
       <module name="A2A.DRIVEN_PythonIntegrations" />
       <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="WORKING_DIRECTORY" value="./Project_Selenium" />
+      <option name="WORKING_DIRECTORY" value="./Project_Requests" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SCRIPT_NAME" value="api_runner.bat" />
+      <option name="PARAMETERS" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="selenium_runner (1)" type="BatchConfigurationType" factoryName="Batch" temporary="true">
+      <module name="A2A.DRIVEN_PythonIntegrations" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="WORKING_DIRECTORY" value="./Project_Selenium/Bdd" />
       <option name="PARENT_ENVS" value="true" />
       <option name="SCRIPT_NAME" value="selenium_runner.bat" />
       <option name="PARAMETERS" value="" />
       <method v="2" />
     </configuration>
-    <configuration name="logger_helper" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+    <configuration name="pytest for test_edit.TestEdit.test_edit_account" type="tests" factoryName="py.test" temporary="true" nameIsGenerated="true">
       <module name="A2A.DRIVEN_PythonIntegrations" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
       <option name="PARENT_ENVS" value="true" />
-      <envs>
-        <env name="PYTHONUNBUFFERED" value="1" />
-      </envs>
       <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$USER_HOME$/AppData/Local/Programs/Python/Python312/Lib/site-packages/Core/utilities" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/Project_Selenium/Test" />
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="SCRIPT_NAME" value="$USER_HOME$/AppData/Local/Programs/Python/Python312/Lib/site-packages/Core/utilities/logger_helper.py" />
-      <option name="PARAMETERS" value="" />
-      <option name="SHOW_COMMAND_LINE" value="false" />
-      <option name="EMULATE_TERMINAL" value="false" />
-      <option name="MODULE_MODE" value="false" />
-      <option name="REDIRECT_INPUT" value="false" />
-      <option name="INPUT_FILE" value="" />
+      <option name="_new_keywords" value="&quot;&quot;" />
+      <option name="_new_parameters" value="&quot;&quot;" />
+      <option name="_new_additionalArguments" value="&quot;&quot;" />
+      <option name="_new_target" value="&quot;test_edit.TestEdit.test_edit_account&quot;" />
+      <option name="_new_targetType" value="&quot;PYTHON&quot;" />
       <method v="2" />
     </configuration>
     <configuration name="pytest for test_edit.test_edit_account" type="tests" factoryName="py.test" temporary="true" nameIsGenerated="true">
@@ -102,7 +136,7 @@
       <option name="_new_targetType" value="&quot;PYTHON&quot;" />
       <method v="2" />
     </configuration>
-    <configuration name="pytest for test_login.test_invalid_credentials" type="tests" factoryName="py.test" temporary="true" nameIsGenerated="true">
+    <configuration name="pytest for test_login.TestLogin.test_login" type="tests" factoryName="py.test" temporary="true" nameIsGenerated="true">
       <module name="A2A.DRIVEN_PythonIntegrations" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -115,41 +149,24 @@
       <option name="_new_keywords" value="&quot;&quot;" />
       <option name="_new_parameters" value="&quot;&quot;" />
       <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;test_login.test_invalid_credentials&quot;" />
-      <option name="_new_targetType" value="&quot;PYTHON&quot;" />
-      <method v="2" />
-    </configuration>
-    <configuration name="pytest for test_login.test_login_to_espo" type="tests" factoryName="py.test" temporary="true" nameIsGenerated="true">
-      <module name="A2A.DRIVEN_PythonIntegrations" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/Project_Selenium/Test" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="_new_keywords" value="&quot;&quot;" />
-      <option name="_new_parameters" value="&quot;&quot;" />
-      <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;test_login.test_login_to_espo&quot;" />
+      <option name="_new_target" value="&quot;test_login.TestLogin.test_login&quot;" />
       <option name="_new_targetType" value="&quot;PYTHON&quot;" />
       <method v="2" />
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Batch.api_runner" />
+        <item itemvalue="Batch.selenium_runner (1)" />
+        <item itemvalue="Python tests.pytest for test_login.TestLogin.test_login" />
+        <item itemvalue="Python tests.pytest for test_edit.TestEdit.test_edit_account" />
         <item itemvalue="Python tests.pytest for test_edit.test_edit_account" />
-        <item itemvalue="Python tests.pytest for test_login.test_login_to_espo" />
-        <item itemvalue="Python.logger_helper" />
-        <item itemvalue="Python tests.pytest for test_login.test_invalid_credentials" />
-        <item itemvalue="Batch.selenium_runner" />
       </list>
     </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-python-sdk-0509580d9d50-746f403e7f0c-com.jetbrains.pycharm.community.sharedIndexes.bundled-PC-241.14494.241" />
+        <option value="bundled-python-sdk-babbdf50b680-746f403e7f0c-com.jetbrains.pycharm.community.sharedIndexes.bundled-PC-241.15989.155" />
       </set>
     </attachedChunks>
   </component>

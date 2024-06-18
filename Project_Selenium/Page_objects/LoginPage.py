@@ -79,7 +79,8 @@ class LoginPage:
 
     def overview_billing_address_filled(self, billing_address):
         self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "OverviewBillingAddressField").is_displayed()
-        self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "OverviewBillingAddressField").set_text(billing_address)
+        self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "OverviewBillingAddressField").set_text(
+            billing_address)
         time.sleep(1)
 
     def overview_phone_filled(self, phone):
@@ -103,9 +104,8 @@ class LoginPage:
             if self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "SaveButton").is_displayed():
                 is_login_displayed = True
         except Exception as e:
-            print(e)
+            pass
         return is_login_displayed
 
     def page_title(self):
         return self.selenium_abstract_driver.get_title()
-
