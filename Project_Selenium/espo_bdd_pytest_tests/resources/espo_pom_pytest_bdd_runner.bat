@@ -25,7 +25,7 @@ REM Change directory to the project root
 cd ..
 
 REM Run pytest for Get_AccountTest.py
-pytest -v steps/Login_stepdefinition.py steps/Accounts_stepdefinition.py   --alluredir=%REPORTS_DIR%\Allure\allure-results
+pytest -v steps/Login_stepdefinition.py steps/Accounts_stepdefinition.py --alluredir=%REPORTS_DIR%\Allure\allure-results
 
 REM Serve the allure results
 allure serve %REPORTS_DIR%\Allure\allure-results

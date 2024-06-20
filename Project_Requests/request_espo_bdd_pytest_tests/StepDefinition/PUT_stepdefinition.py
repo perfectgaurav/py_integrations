@@ -29,7 +29,9 @@ def step_given_initialized(context):
 @AllureReporter.allure_step_logger('Creating an Account')
 def step_when_create_account(context):
     context.account_data = Account("Gaurav", "Gaurav@example.com", "+91 91899989878", "www.example.com")
-    context.account_keyword.create_account(context.account_data)
+    context.created_account = ApiUtil.from_json(context.account_keyword.create_account(context.account_data))
+    context.account_id = context.created_account.get("id")
+    context.account_data.set_id(context.account_id)
 
 
 @when(parsers.parse('I edit the account with updated name "{account_name}"'))

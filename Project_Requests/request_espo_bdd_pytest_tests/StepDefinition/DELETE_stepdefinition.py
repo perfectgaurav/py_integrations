@@ -1,4 +1,5 @@
 import pytest
+from Client.client_requests.api.ApiUtil import ApiUtil
 from pytest_bdd import scenarios, given, when, then
 from Client.client_requests.ApiClientImpl import ApiClientImpl
 from Core.utilities.validate import assert_equals
@@ -29,12 +30,13 @@ def step_given_initialized(context):
 @AllureReporter.allure_step_logger('Creating an Account')
 def step_when_create_account(context):
     context.account_data = Account("Gaurav", "initial@example.com", "+91 91899989878", "www.example.com")
-    context.creation_result = context.account_keyword.create_account(context.account_data)
+    context.created_account = ApiUtil.from_json(context.account_keyword.create_account(context.account_data))
+    context.account_id = context.created_account.get("id")
+    context.account_data.set_id(context.account_id)
 
 
-@AllureReporter.allure_step_logger('Deleting the Account')
-@AllureReporter.allure_step_logger('Creating an Account')
 @when('I delete the account')
+@AllureReporter.allure_step_logger('Deleting the Account')
 def step_when_delete_account(context):
     context.deletion_status_code = context.account_keyword.delete_account(context.account_data).get_status_code()
 
