@@ -10,10 +10,10 @@ class TestDataFormat(BaseClass):
     def setup(self, request):
         self.data_format_validator = DataFormatValidator(request)
 
-    data_format = read_file('Project_Relational_Database\\Data\\MsSQL\\dataFormat.json')
+    data_format = read_file('Project_Relational_Database\\espo_data\\MsSQL\\dataFormat.json')
     database_type = data_format['dbType']
 
-    # Test for Date-Time validation
+    # espo_pom_tests for Date-Time validation
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
     def test_date_validation(self, database_connection_source):
         # Find date columns in the data_format using JSONPath
@@ -27,8 +27,8 @@ class TestDataFormat(BaseClass):
                                                                 column_name=column.value['column'],
                                                                 date_format=column.value['date_time_format'])
 
-    # Test for Credit Debit Card validation
-    @pytest.mark.skip(reason="Skipping credit card validation Test as we dont have actual credit card numbers.")
+    # espo_pom_tests for Credit Debit Card validation
+    @pytest.mark.skip(reason="Skipping credit card validation espo_pom_tests as we dont have actual credit card numbers.")
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
     def test_creditDebitCard_validation(self, database_connection_source):
         # Find credit/debit card columns in the data_format using JSONPath
@@ -41,7 +41,7 @@ class TestDataFormat(BaseClass):
                                                                     schema_name=column.value['schema'],
                                                                     column_name=column.value['column'])
 
-    # Test for Email validation
+    # espo_pom_tests for Email validation
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
     def test_email_validation(self, database_connection_source):
         # Find email columns in the data_format using JSONPath
@@ -54,7 +54,7 @@ class TestDataFormat(BaseClass):
                                                         column.value['schema'], column.value['column'],
                                                         column.value['email_domain'])
 
-    # Test for Phone Number validation
+    # espo_pom_tests for Phone Number validation
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
     def test_phone_number_validation(self, database_connection_source):
         # Find phone number columns in the data_format using JSONPath
@@ -66,7 +66,7 @@ class TestDataFormat(BaseClass):
                                                                column.value['table_name'],
                                                                column.value['schema'], column.value['column'])
 
-    # Test for number format validation
+    # espo_pom_tests for number format validation
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
     def test_number_format_validation(self, database_connection_source):
         # Find number validation columns in the data_format using JSONPath
@@ -79,7 +79,7 @@ class TestDataFormat(BaseClass):
                                                                 column.value['schema'], column.value['column'],
                                                                 column.value['precision'])
 
-    # Test for sequence generator logic validation
+    # espo_pom_tests for sequence generator logic validation
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
     def test_sequence_generator_validation(self, database_connection_source):
         # Find sequence columns in the data_format using JSONPath

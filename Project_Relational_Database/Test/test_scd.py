@@ -15,7 +15,7 @@ class TestSCDValidation(BaseClass):
     def setup(self, request):
         self.scd_validator = ScdValidator(request)
 
-    scd_data = read_file('Project_Relational_Database\\Data\\MsSQL\\scd_input.json')
+    scd_data = read_file('Project_Relational_Database\\espo_data\\MsSQL\\scd_input.json')
     database_type_source = scd_data['source_db']
 
     @pytest.mark.parametrize("database_connection_source", [database_type_source], indirect=True)

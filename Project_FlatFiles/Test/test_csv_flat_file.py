@@ -11,10 +11,10 @@ class TestFlatFile(BaseClass):
     def setup(self, request):
         self.flat_file_validator = FlatFileValidator(request)
 
-    flat_file_data = read_file(r'Project_FlatFiles/Data/flatfile.json')
+    flat_file_data = read_file(r'Project_FlatFiles/espo_data/flatfile.json')
     database_type = flat_file_data['dbType']
 
-    # Test for CSV validation
+    # espo_pom_tests for CSV validation
     @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
     def test_csv_validation(self, database_connection):
         # Find date columns in the data_format using JSONPath

@@ -9,7 +9,7 @@ class TestMetaData(BaseClass):
     def setup(self, request):
         self.meta_data_validator = MetaDataValidator(request)
 
-    meta_data = read_file('Project_Snowflake\\Data\\MetaDataSnowflake.json')
+    meta_data = read_file('Project_Snowflake\\espo_data\\MetaDataSnowflake.json')
     database_type = meta_data['dbType']
 
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
@@ -22,7 +22,7 @@ class TestMetaData(BaseClass):
                                                        columns=table['columns'],
                                                        validation_type="datatype")
 
-    # Test for meta_data length validation
+    # espo_pom_tests for meta_data length validation
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
     def test_data_length_validation(self, database_connection_source):
         for table in self.meta_data['tables']:

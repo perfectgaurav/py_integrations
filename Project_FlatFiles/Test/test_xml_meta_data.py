@@ -17,9 +17,9 @@ class TestXMLMetaData(BaseClass):
         self.base_validator = BaseValidator(request)
 
     # Reading Xml file path from json file
-    xml_meta_data = read_file("Project_FlatFiles\\Data\\xmlMetaData.json")
+    xml_meta_data = read_file("Project_FlatFiles\\espo_data\\xmlMetaData.json")
     database_type = xml_meta_data['target_db']
-    flat_file_data = read_file('Project_FlatFiles\\Data\\flatfile.json')
+    flat_file_data = read_file('Project_FlatFiles\\espo_data\\flatfile.json')
 
     # Get the calling class name and file location
     caller_frame = inspect.stack()[1]
@@ -27,12 +27,12 @@ class TestXMLMetaData(BaseClass):
     caller_file_path = caller_frame[1]
     project_path = caller_file_path
 
-    # Test to check the valid xml file
+    # espo_pom_tests to check the valid xml file
     def test_xml_file(self):
         self.base_validator.validate_file_extension(file_path=get_absolute(self.xml_meta_data['file_path'],
                                                                            self.project_path), expected_file_type='xml')
 
-    # Test to validate file headers
+    # espo_pom_tests to validate file headers
     def test_validate_headers(self):
         data_list = jsonpath_ng.parse("$.format[*].file_headers[*]").find(self.xml_meta_data)
         for table in data_list:
@@ -40,7 +40,7 @@ class TestXMLMetaData(BaseClass):
                 file_path=get_absolute(self.xml_meta_data['file_path'], self.project_path),
                 headers=table.value['headers'])
 
-    # Test to validate encoding of XML file
+    # espo_pom_tests to validate encoding of XML file
     def test_encoding_validation(self):
         self.xml_meta_data_validator.validate_encoding(
             file_path=get_absolute(self.xml_meta_data['file_path'], self.project_path))

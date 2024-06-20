@@ -20,5 +20,5 @@ class TestDataFormat(BaseClass):
     @pytest.mark.parametrize("database_connection_source", [database_type_Snowflake], indirect=True)
     def test_meta_data_snowflake(self, database_connection_source):
         self.snowflake_generator.get_input_json_snowflake(
-            path=get_absolute('Project_Snowflake\\Data\\MetaDataSnowflake.json',
+            path=get_absolute('Project_Snowflake\\espo_data\\MetaDataSnowflake.json',
                               project_path=self.project_path), database_obj=database_connection_source)

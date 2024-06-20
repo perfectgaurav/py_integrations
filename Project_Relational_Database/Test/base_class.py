@@ -10,7 +10,7 @@ from Project_Relational_Database.Config.config import Configuration
 # Defining a base class
 class BaseClass:
     # Reading database type from a JSON file
-    query_reader = read_file('Project_Relational_Database\\Data\\query_input.csv')
+    query_reader = read_file('Project_Relational_Database\\espo_data\\query_input.csv')
 
     # Reading configuration values from a JSON file
     config = Configuration()

@@ -1,8 +1,0 @@
-[settings]
-initiate_class_driver = true
-application_url = "http://10.127.129.52/espocrm/"
-initialize_selenium_grid = false
-initiate_browser = "CHROME"
-grid_url = "http://localhost:4444/wd/hub"
-application_name = "ESPOCRM"
-sikuli_screenshot_path = "\\src\\main\\resources\\TestData\\images"
