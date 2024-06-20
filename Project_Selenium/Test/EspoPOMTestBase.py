@@ -1,3 +1,4 @@
+import time
 from Client.client_selenium.SeleniumAbstractDriver import SeleniumAbstractDriver
 from Client.client_selenium.SeleniumDriverFactory import SeleniumDriverFactory
 from Core.driver.api.DriverOptions import DriverOptions
@@ -7,10 +8,8 @@ from Core.utilities.validate import BaseValidator
 
 
 class EspoPOMTestBase(TestCaseBase, BaseValidator):
-    def __init__(self, request):
-        super().__init__(request)  # Ensure proper initialization of the base class
-        # self.log = logging.getLogger(self.__class__.__name__)
-        self.web_driver = None
+    def __init__(self):
+        super().__init__()  # Ensure proper initialization of the base class
         self.selenium_driver_factory = SeleniumDriverFactory()
         self.selenium_abstract_driver = None
         self.APP_URL = EspoConfigHolder.get_instance().application_url
