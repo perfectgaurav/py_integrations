@@ -1,6 +1,7 @@
 from Client.client_requests.IApiClient import IApiClient
-from Client.client_requests.api.ApiUtil import ApiUtil
 from Client.client_requests.api.IApiResponse import IApiResponse
+from Reporter.allure_reporter.allure_report import AllureReporter
+
 from Project_Requests.config.EspoConfig import EspoConfig
 from Project_Requests.request_espo_keywords.ServiceKeywords import ServiceKeywords
 from Project_Requests.request_espo_keywords.model.Account import Account
@@ -23,6 +24,7 @@ class AccountKeywords(ServiceKeywords):
             .get()
             .build()
         )
+        AllureReporter.attach_request("Get All Accounts Request", request)
         response = self.execute_request(request)
         return response.get_payload()
 
@@ -40,10 +42,8 @@ class AccountKeywords(ServiceKeywords):
             .post(account_payload)
             .build()
         )
+        AllureReporter.attach_request("Create Account Request", request)
         response = self.execute_request(request)
-        created_account = ApiUtil.from_json(response.get_payload())
-        account_id = created_account.get("id")
-        account.set_id(account_id)
         return response.get_payload()
 
     def edit_account(self, account: Account) -> IApiResponse:
@@ -60,6 +60,7 @@ class AccountKeywords(ServiceKeywords):
             .put(account_payload)
             .build()
         )
+        AllureReporter.attach_request("Edit Account Request", request)
         response = self.execute_request(request)
         return response
 
@@ -71,5 +72,6 @@ class AccountKeywords(ServiceKeywords):
             .delete()
             .build()
         )
+        AllureReporter.attach_request("Delete Account Request", request)
         response = self.execute_request(request)
         return response

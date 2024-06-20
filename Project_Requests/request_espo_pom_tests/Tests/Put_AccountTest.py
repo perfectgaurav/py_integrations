@@ -14,9 +14,19 @@ class EditAccountTest(EspoTestBase):
         self.account_data = Account("Gaurav", "initial@example.com", "+91 91899989878", "www.example.com")
         self.account_keywords = AccountKeywords(self.api_client)
 
-    @AllureReporter.allure_step_logger("Create Account")
     def create_account(self):
-        self.account_keywords.create_account(self.account_data)
+        return self.account_keywords.create_account(self.account_data)
+
+    @AllureReporter.allure_step_logger("Set Account Id")
+    def set_account_id(self, response):
+        created_account = ApiUtil.from_json(response)
+        account_id = created_account.get("id")
+        self.account_data.set_id(account_id)
+
+    @AllureReporter.allure_step_logger("Create Account")
+    def create_account_with_id(self):
+        response = self.create_account()
+        self.set_account_id(response)
 
     @AllureReporter.allure_step_logger("Edit Account")
     def edit_account(self, updated_name):
@@ -37,7 +47,7 @@ def edit_account_test():
 
 
 def test_edit_account(edit_account_test):
-    edit_account_test.create_account()
+    edit_account_test.create_account_with_id()
     updated_name = "Kaushik"
     response = edit_account_test.edit_account(updated_name)
     assert_equals(updated_name, response['name'])
