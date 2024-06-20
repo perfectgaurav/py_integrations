@@ -16,22 +16,22 @@ class TestMetaData(BaseClass):
         self.flat_file_validator = FlatFileValidator(request)
         self.base_validator = BaseValidator(request)
 
-    excel_meta_data = read_file("Project_FlatFiles\\Data\\excelMetaData.json")
+    excel_meta_data = read_file("Project_FlatFiles\\espo_data\\excelMetaData.json")
     database_type = excel_meta_data['target_db']
     excel_file_path = excel_meta_data['file_path']
     excel_query = excel_meta_data['query']
-    flat_file_data = read_file('Project_FlatFiles\\Data\\flatfile.json')
+    flat_file_data = read_file('Project_FlatFiles\\espo_data\\flatfile.json')
 
     caller_frame = inspect.stack()[1]
     # Extract the file path from the frame
     caller_file_path = caller_frame[1]
     project_path = caller_file_path
 
-    # Test to validate file extension
+    # espo_pom_tests to validate file extension
     def test_get_file_extension(self):
         self.base_validator.validate_file_extension(self.excel_meta_data['file_path'], "excel")
 
-    # Test to get names and numbers of sheets
+    # espo_pom_tests to get names and numbers of sheets
     def test_get_sheets(self):
         data_list = jsonpath_ng.parse("$.format[*].get_sheets[*]").find(self.excel_meta_data)
         for table in data_list:
@@ -39,7 +39,7 @@ class TestMetaData(BaseClass):
                                                       number_of_worksheets=table.value['number_of_sheets'],
                                                       name_of_worksheets=table.value['name_of_sheets'])
 
-    # Test to get header of file
+    # espo_pom_tests to get header of file
     def test_file_header(self):
         data_list = jsonpath_ng.parse("$.format[*].file_headers[*]").find(self.excel_meta_data)
         for table in data_list:

@@ -10,13 +10,13 @@ class TestDataValidation(BaseClass):
     def setup(self, request):
         self.data_validation = DataValidation(request)
 
-    data_transformation = read_file('Project_Relational_Database\\Data\\MsSQL\\dataTransformation.json')
-    query_reader = read_file('Project_Relational_Database\\Data\\query_Input.json')
-    queries_csv = read_file('Project_Relational_Database\\Data\\query_input.csv', return_csv_dictionaries=True)
+    data_transformation = read_file('Project_Relational_Database\\espo_data\\MsSQL\\dataTransformation.json')
+    query_reader = read_file('Project_Relational_Database\\espo_data\\query_Input.json')
+    queries_csv = read_file('Project_Relational_Database\\espo_data\\query_input.csv', return_csv_dictionaries=True)
     database_type_source = query_reader['source_db']
     database_type_target = query_reader['target_db']
 
-    # Test for validating data between source and target using CSV as input file
+    # espo_pom_tests for validating data between source and target using CSV as input file
     @pytest.mark.parametrize("database_connection_source", [database_type_source], indirect=True)
     @pytest.mark.parametrize("database_connection_target", [database_type_target], indirect=True)
     @pytest.mark.parametrize("queries_csv", [queries_csv])
@@ -28,7 +28,7 @@ class TestDataValidation(BaseClass):
                                                           source_query=query['source_query'],
                                                           target_query=query['target_query'])
 
-    # Test for validating DATA between source and target using JSON as input file
+    # espo_pom_tests for validating DATA between source and target using JSON as input file
     @pytest.mark.parametrize("database_connection_source", [database_type_source], indirect=True)
     @pytest.mark.parametrize("database_connection_target", [database_type_target], indirect=True)
     def test_source_target_validation_using_json(self, database_connection_source, database_connection_target):
@@ -40,7 +40,7 @@ class TestDataValidation(BaseClass):
                                                           source_query=table.value['source_query'],
                                                           target_query=table.value['target_query'])
 
-    # Test to check for DATA truncation
+    # espo_pom_tests to check for DATA truncation
     @pytest.mark.parametrize("database_connection_source", [database_type_source], indirect=True)
     @pytest.mark.parametrize("database_connection_target", [database_type_target], indirect=True)
     def test_data_truncate_check(self, database_connection_source, database_connection_target):
@@ -57,7 +57,7 @@ class TestDataValidation(BaseClass):
                                                      target_table=table.value['target_table'],
                                                      target_column=table.value['target_column'])
 
-    # Test to validate DATA count between source and target table
+    # espo_pom_tests to validate DATA count between source and target table
     @pytest.mark.parametrize("database_connection_source", [database_type_source], indirect=True)
     @pytest.mark.parametrize("database_connection_target", [database_type_target], indirect=True)
     def test_data_count_validation(self, database_connection_source, database_connection_target):
@@ -109,7 +109,7 @@ class TestDataValidation(BaseClass):
                                                         target_table=table.value['target_name'],
                                                             filter_logic=table.value['filter_logic'])
 
-    # Test for validating sorting transformation
+    # espo_pom_tests for validating sorting transformation
     @pytest.mark.parametrize("database_connection_source", [database_type_source], indirect=True)
     @pytest.mark.parametrize("database_connection_target", [database_type_target], indirect=True)
     def test_sorting_transformation_validation(self, database_connection_source, database_connection_target):
@@ -128,7 +128,7 @@ class TestDataValidation(BaseClass):
                                                                    target_column_name=table.value['target_column_name'],
                                                                    sequence=table.value['sequence'])
 
-    # Test for validating masking transformation
+    # espo_pom_tests for validating masking transformation
     @pytest.mark.parametrize("database_connection_source", [database_type_source], indirect=True)
     @pytest.mark.parametrize("database_connection_target", [database_type_target], indirect=True)
     def test_masking_transformation_validation(self, database_connection_source, database_connection_target):
@@ -158,7 +158,7 @@ class TestDataValidation(BaseClass):
                                                                 target_table=concatenation_data.value['target_table'],
                                                                 columns=concatenation_data.value['columns'])
 
-    # Test for Duplicate Entry validation
+    # espo_pom_tests for Duplicate Entry validation
     @pytest.mark.parametrize("database_connection_target", [database_type_target], indirect=True)
     def test_duplicate_entries_validation(self, database_connection_target):
         data_list = jsonpath_ng.parse("$.format[*].duplicate_entry[*].tables[*]").find(self.data_transformation)

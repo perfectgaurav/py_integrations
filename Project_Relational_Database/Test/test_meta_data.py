@@ -9,10 +9,10 @@ class TestMetaData(BaseClass):
     def setup(self, request):
         self.meta_data_validator = MetaDataValidator(request)
 
-    meta_data = read_file('Project_Relational_Database\\Data\\MsSQL\\MetaDataMSSQL.json')
+    meta_data = read_file('Project_Relational_Database\\espo_data\\MsSQL\\MetaDataMSSQL.json')
     database_type = meta_data['dbType']
 
-    # Test for primary key validation
+    # espo_pom_tests for primary key validation
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
     def test_primary_validation(self, database_connection_source):
         for table in self.meta_data['tables']:
@@ -22,7 +22,7 @@ class TestMetaData(BaseClass):
                                                         schema_name=table['table_schema'],
                                                         expected_primary_keys=table['primary_key'])
 
-    # Test for meta_data data_type validation
+    # espo_pom_tests for meta_data data_type validation
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
     def test_datatype_validation(self, database_connection_source):
         for table in self.meta_data['tables']:
@@ -33,7 +33,7 @@ class TestMetaData(BaseClass):
                                                        columns=table['columns'],
                                                        validation_type="datatype")
 
-    # Test for meta_data length validation
+    # espo_pom_tests for meta_data length validation
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
     def test_data_length_validation(self, database_connection_source):
         for table in self.meta_data['tables']:
@@ -44,7 +44,7 @@ class TestMetaData(BaseClass):
                                                        columns=table['columns'],
                                                        validation_type="data_length")
 
-    # Test for default key validation
+    # espo_pom_tests for default key validation
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
     def test_default_validation(self, database_connection_source):
         for table in self.meta_data['tables']:
@@ -55,7 +55,7 @@ class TestMetaData(BaseClass):
                                                        columns=table['columns'],
                                                        validation_type="default")
 
-    # Test for not-null validation
+    # espo_pom_tests for not-null validation
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
     def test_is_nullable_validation(self, database_connection_source):
         for table in self.meta_data['tables']:
@@ -66,7 +66,7 @@ class TestMetaData(BaseClass):
                                                        columns=table['columns'],
                                                        validation_type="is_nullable")
 
-    # Test for check constraint validation
+    # espo_pom_tests for check constraint validation
 
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
     def test_check_validation(self, database_connection_source):
@@ -78,7 +78,7 @@ class TestMetaData(BaseClass):
                                                        columns=table['columns'],
                                                        validation_type="check")
 
-    # Test for foreign key validation
+    # espo_pom_tests for foreign key validation
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
     def test_foreign_key_validation(self, database_connection_source):
         for table in self.meta_data['tables']:
@@ -89,7 +89,7 @@ class TestMetaData(BaseClass):
                                                        columns=table['columns'],
                                                        validation_type="foreign_key")
 
-    # Test for Sequence validation
+    # espo_pom_tests for Sequence validation
     @pytest.mark.parametrize("database_connection_source", [database_type], indirect=True)
     def test_sequence_validation(self, database_connection_source):
         # Iterate over the sequence columns and perform validation

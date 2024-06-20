@@ -1,22 +1,29 @@
+import inspect
+
 import pytest
 from Client.client_relational_database.connection.client_mssql.pyODBC import PyODBCConnection
 from Client.client_relational_database.connection.client_mysql.mySQL import MySQLConnection
 from Client.client_relational_database.connection.client_postgres.postGres import PostgresConnection
 from Client.client_selenium.selenium import SeleniumClient
+from Core.utilities.file_reader import get_absolute
 from Core.utilities.logger_helper import setup_logging
 from Project_PowerBI.config.config import Configuration
 
 
 class BaseClass:
+    caller_frame = inspect.stack()[1]
+    caller_file_path = caller_frame[1]
+    project_path = caller_file_path
+
     # Create a Configuration instance
     config = Configuration()
 
     browser_config = config.json_config("Browser")
     # Set up logger with a log file named 'test_log.log' and logger name 'Validator'
-    logger = setup_logging('test_log.log', "Validator")
+    logger = setup_logging()
 
     # Get locator information from the specified XML file using GetLocator class
-    locator_xml = browser_config["locator"]
+    locator_xml = get_absolute(browser_config["locator"], project_path)
     # Create a Selenium client with a base URL and browser type
     client = SeleniumClient(
         base_url=browser_config["base_url"],

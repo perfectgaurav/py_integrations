@@ -6,13 +6,13 @@ from Project_PowerBI.test.base_class import BaseClass
 
 class TestPowerBi(BaseClass):
 
-    # Define a setup fixture that runs before each test
+    # Define a setup fixture that runs before each espo_pom_tests
     @pytest.fixture(autouse=True)
     def setup(self, request):
         # Instantiate SocialMediaPage with the request object
         self.social_media_test = SocialMediaPage(request)
 
-    input_data = read_file('Project_PowerBI\\Data\\query_input.json')
+    input_data = read_file('Project_PowerBI\\espo_data\\query_input.json')
     database_type = input_data['dbType']
     data = input_data['Query']
 

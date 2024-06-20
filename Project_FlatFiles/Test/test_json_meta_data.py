@@ -17,7 +17,7 @@ class TestJsonMetaData(BaseClass):
         self.base_validator = BaseValidator(request)
 
     # Reading Xml file path from json file
-    json_data = read_file("Project_FlatFiles\\Data\\jsonMetaData.json")
+    json_data = read_file("Project_FlatFiles\\espo_data\\jsonMetaData.json")
     database_type = json_data['target_db']
 
     caller_frame = inspect.stack()[1]

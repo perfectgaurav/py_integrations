@@ -10,14 +10,14 @@ from Reporter.teams_reporter.teams_reporter import TeamsReport
 from Reporter.jira_reporter.jira_reporter import JiraReport
 from collections import defaultdict
 
-# Dictionary to store test case durations grouped by test class
+# Dictionary to store espo_pom_tests case durations grouped by espo_pom_tests class
 test_durations_by_class = defaultdict(list)
 
 
 @pytest.fixture(scope="session", autouse=True)
 def create_test_duration_lists(request):
     yield
-    # Create variables dynamically for each test class
+    # Create variables dynamically for each espo_pom_tests class
     for class_name, durations in test_durations_by_class.items():
         # Assign the list of durations to a variable with the class name
         globals()[class_name] = durations
@@ -27,7 +27,7 @@ def create_test_duration_lists(request):
 customized_report = CreateReport()
 
 
-# Hook to capture and store test results during test execution
+# Hook to capture and store espo_pom_tests results during espo_pom_tests execution
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
 def pytest_runtest_makereport(item, call):
     outcome = yield
@@ -37,11 +37,11 @@ def pytest_runtest_makereport(item, call):
         item.session.results[item] = rep
     elif rep.when == 'call':
         item.session.results[item] = rep
-        class_name = (rep.nodeid).split(":")[2]  # Get the name of the test class
+        class_name = (rep.nodeid).split(":")[2]  # Get the name of the espo_pom_tests class
         test_durations_by_class[class_name].append(round(rep.duration, 2))
 
 
-# Fixture to summarize and report test results
+# Fixture to summarize and report espo_pom_tests results
 @pytest.fixture(scope='function', autouse=True)
 def summary_report(request):
     yield
@@ -49,13 +49,13 @@ def summary_report(request):
         summarize_result(request)
 
 
-# Function to initialize the test session
+# Function to initialize the espo_pom_tests session
 def pytest_sessionstart(session):
     session.start_date = datetime.datetime.now()
     session.results = dict()
 
 
-# Function to finalize the test session and generate reports
+# Function to finalize the espo_pom_tests session and generate reports
 def pytest_sessionfinish(session):
     start_date = session.start_date
     end_date = datetime.datetime.now()
@@ -76,7 +76,7 @@ def pytest_sessionfinish(session):
     email_report.send_email(session, start_date, end_date)
 
 
-# Function to summarize the test results and attach them to Allure report
+# Function to summarize the espo_pom_tests results and attach them to Allure report
 def summarize_result(results):
     # Create a path to the result_model.html file
     test_case = results.fspath.purebasename

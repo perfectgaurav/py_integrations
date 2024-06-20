@@ -10,7 +10,7 @@ class TestSnowflakeDataValidation(BaseClass):
     def setup(self, request):
         self.data_validation = DataValidation(request)
 
-    query_reader = read_file('Project_Snowflake\\Data\\query_input.json')
+    query_reader = read_file('Project_Snowflake\\espo_data\\query_input.json')
     database_conn_source = 'Snowflake'
     database_conn_target = 'Snowflake'
 

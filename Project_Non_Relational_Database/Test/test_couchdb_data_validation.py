@@ -11,7 +11,7 @@ class TestCouchDBDataValidation(BaseClass):
     def setup(self, request):
         self.data_validation = CouchDBDataValidation(request)
 
-    couch_data_validation = read_file('Project_Non_Relational_Database\\Data\\CouchDB\\couchdataValidation.json')
+    couch_data_validation = read_file('Project_Non_Relational_Database\\espo_data\\CouchDB\\couchdataValidation.json')
     database_type = couch_data_validation['database_type']
 
     @pytest.mark.parametrize("couch_connection", [database_type], indirect=True)

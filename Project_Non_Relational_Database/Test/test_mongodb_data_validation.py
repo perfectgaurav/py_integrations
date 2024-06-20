@@ -11,9 +11,9 @@ class TestMongoDBDataValidation(BaseClass):
     def setup(self, request):
         self.data_validation = MongoDBDataValidation(request)
 
-    data_validation = read_file('Project_Non_Relational_Database\\Data\\MongoDB\\dataValidation.json')
+    data_validation = read_file('Project_Non_Relational_Database\\espo_data\\MongoDB\\dataValidation.json')
     database_type = data_validation['database_type']
-    data_list_csv = read_file("Project_Non_Relational_Database\\Data\\MongoDB\\datavalidation.csv",
+    data_list_csv = read_file("Project_Non_Relational_Database\\espo_data\\MongoDB\\datavalidation.csv",
                               return_csv_dictionaries=True)
 
     @pytest.mark.parametrize("database_connection", [database_type], indirect=True)
