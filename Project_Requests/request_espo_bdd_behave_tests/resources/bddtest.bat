@@ -21,9 +21,11 @@ if exist "%REPORTS_DIR%\Allure\allure-results" (
     rmdir /S /Q "%REPORTS_DIR%\Allure\allure-results"
 )
 
+cd ..
+
 REM Run Behave tests with Allure formatter
-behave Project_Selenium/bdd_tests/features/login_feature/login_test.feature -f allure_behave.formatter:AllureFormatter -o %REPORTS_DIR%\Allure\allure-results
+behave features/get_feature/get_request.feature --steps StepDefinition -f allure_behave.formatter:AllureFormatter -o %REPORTS_DIR%\Allure\allure-results
 
 
 REM Serve the Allure report on the local server
-allure serve %REPORTS_DIR%\Allure\allure-results
+REM allure serve %REPORTS_DIR%\Allure\allure-results
