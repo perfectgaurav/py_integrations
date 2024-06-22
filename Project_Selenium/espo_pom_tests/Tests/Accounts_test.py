@@ -9,7 +9,7 @@ from Project_Selenium.espo_pageobjects.LoginPage import LoginPage
 from Project_Selenium.espo_pom_tests.EspoPOMTestBase import EspoPOMTestBase
 
 
-@pytest.fixture()
+@pytest.fixture(autouse=True)
 def setup_teardown():
     base = EspoPOMTestBase()
     base.before_method()
@@ -17,7 +17,7 @@ def setup_teardown():
     base.after_method()
 
 
-@pytest.fixture()
+@pytest.fixture(autouse=True)
 def login_page(setup_teardown):
     login_page = LoginPage(setup_teardown.selenium_abstract_driver)
     return login_page
