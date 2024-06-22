@@ -21,11 +21,8 @@ if exist "%REPORTS_DIR%\Allure\allure-results" (
     rmdir /S /Q "%REPORTS_DIR%\Allure\allure-results"
 )
 
-REM Change directory to the project root
-cd ..
-
 REM Run pytest for Get_AccountTest.py
-pytest -v Tests/Get_AccountTest.py Tests/Post_AccountTest.py Tests/Put_AccountTest.py Tests/Delete_AccountTest.py  --alluredir=%REPORTS_DIR%\Allure\allure-results
+pytest -v ./request_espo_pom_tests/Get_AccountTest.py ./request_espo_pom_tests/Post_AccountTest.py ./request_espo_pom_tests/Put_AccountTest.py ./request_espo_pom_tests/Delete_AccountTest.py  --alluredir=%REPORTS_DIR%\Allure\allure-results
 
 REM Serve the allure results
 allure serve %REPORTS_DIR%\Allure\allure-results
