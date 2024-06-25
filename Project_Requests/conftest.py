@@ -1,6 +1,9 @@
 import datetime
+import inspect
+import os
 import pytest
-from Core.utilities.file_reader import get_absolute_framework
+from collections import defaultdict
+from Core.utilities.file_reader import get_absolute_framework, get_absolute
 from Reporter.driven_reporter.create_report import CreateReport
 from Reporter.driven_reporter.create_graph import CreateGraph
 from Reporter.email_reporter.email_reporter import EMailReporter
@@ -8,16 +11,15 @@ from Reporter.rally_reporter.rally_reporter import RallyReport
 from Reporter.slack_reporter.slack_reporter import SlackReport
 from Reporter.teams_reporter.teams_reporter import TeamsReport
 from Reporter.jira_reporter.jira_reporter import JiraReport
-from collections import defaultdict
 
-# Dictionary to store espo_pom_tests case durations grouped by espo_pom_tests class
+# Dictionary to store test case durations grouped by test class
 test_durations_by_class = defaultdict(list)
 
 
 @pytest.fixture(scope="session", autouse=True)
 def create_test_duration_lists(request):
     yield
-    # Create variables dynamically for each espo_pom_tests class
+    # Create variables dynamically for each test class
     for class_name, durations in test_durations_by_class.items():
         # Assign the list of durations to a variable with the class name
         globals()[class_name] = durations
@@ -27,35 +29,38 @@ def create_test_duration_lists(request):
 customized_report = CreateReport()
 
 
-# Hook to capture and store espo_pom_tests results during espo_pom_tests execution
+# Hook to capture and store test results during test execution
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
 def pytest_runtest_makereport(item, call):
     outcome = yield
     rep = outcome.get_result()
     setattr(item, "rep_" + rep.when, rep)
+    if not hasattr(item.session, 'results'):
+        item.session.results = {}
     if rep.when == 'setup' and rep.skipped:
-        item.session.results[item] = rep
+        item.session.results[item.nodeid] = rep
     elif rep.when == 'call':
-        item.session.results[item] = rep
-        class_name = (rep.nodeid).split(":")[2]  # Get the name of the espo_pom_tests class
+        item.session.results[item.nodeid] = rep
+        class_name = (rep.nodeid).split(":")[2]  # Get the name of the test class
         test_durations_by_class[class_name].append(round(rep.duration, 2))
 
 
-# Fixture to summarize and report espo_pom_tests results
+# Fixture to summarize and report test results
 @pytest.fixture(scope='function', autouse=True)
 def summary_report(request):
     yield
-    if request.node.rep_setup.passed and request.node.rep_call.failed:
+    if hasattr(request.node, 'rep_setup') and request.node.rep_setup.passed and hasattr(request.node,
+                                                                                        'rep_call') and request.node.rep_call.failed:
         summarize_result(request)
 
 
-# Function to initialize the espo_pom_tests session
+# Function to initialize the test session
 def pytest_sessionstart(session):
     session.start_date = datetime.datetime.now()
-    session.results = dict()
+    session.results = {}
 
 
-# Function to finalize the espo_pom_tests session and generate reports
+# Function to finalize the test session and generate reports
 def pytest_sessionfinish(session):
     start_date = session.start_date
     end_date = datetime.datetime.now()
@@ -76,16 +81,19 @@ def pytest_sessionfinish(session):
     email_report.send_email(session, start_date, end_date)
 
 
-# Function to summarize the espo_pom_tests results and attach them to Allure report
+# Function to summarize the test results and attach them to Allure report
 def summarize_result(results):
     # Create a path to the result_model.html file
     test_case = results.fspath.purebasename
     path = get_absolute_framework('Core\\utilities\\html_attachment\\result_model.html')
-    html = open(path, "r")
-    file_text = ""
-    for line in html.readlines():
-        file_text += line.strip()
-    html.close()
+    with open(path, "r") as html:
+        file_text = "".join(line.strip() for line in html)
+
+    # Check if the node has the 'result' attribute
+    if not hasattr(results.node, 'result'):
+        results.node.result = []
+
+    # Create summary rows and column names based on the test case type
     if "format" in test_case.lower():
         summary = "".join(f"<tr><td>{result.expected}</td>"
                           f"<td>{result.actual}</td>"
@@ -136,7 +144,7 @@ def summarize_result(results):
     # Replace placeholders in the HTML template with actual data
     summary_report = file_text.replace("{TABLE_ROWS}", summary).replace("{ROWS_NAME}", column_name)
 
-    # Attach summary report to Allure , Customized Report and create Jira and Rally issues
+    # Attach summary report to Allure, Customized Report and create Jira and Rally issues
     test_case_name = results.keywords.node.location[2]
     customized_report.attach(summary_report, name=test_case_name, type_attachment="HTML")
 
