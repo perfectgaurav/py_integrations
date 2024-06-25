@@ -24,11 +24,11 @@ def login_page(setup_teardown):
 
 
 class TestLogin:
-    # @AllureReporter.allure_step_logger('espo_pom_tests Login')
-    # @pytest.mark.parametrize("username,password,pagetitle", TestDataProvider().credentials('verifyLogin'))
-    # def test_login(self, login_page, username, password, pagetitle):
-    #     login_page.login_to_espo(username, password)
-    #     assert_equals(login_page.page_title(), pagetitle)
+    @AllureReporter.allure_step_logger('espo_pom_tests Login')
+    @pytest.mark.parametrize("username,password,pagetitle", TestDataProvider().credentials('verifyLogin'))
+    def test_login(self, login_page, username, password, pagetitle):
+        login_page.login_to_espo(username, password)
+        assert_equals(login_page.page_title(), pagetitle)
 
     @AllureReporter.allure_step_logger('espo_pom_tests Invalid Login')
     @pytest.mark.parametrize("username,password", JsonTestProvider().credentials('invalidCredentials'))

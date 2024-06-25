@@ -8,3 +8,4 @@ class EspoConfig:
         self.initiate_browser = "CHROME"
         self.page_title = "EspoCRM"
         self.edit_test = 'Mona Mary'
+        self.logs_directory = 'Logs'
