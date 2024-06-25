@@ -20,7 +20,7 @@ jobs:
 
   # ========== INSTALL PYTHON PACKAGE ==========
   - job: 'install_python_package'
-    displayName: 'Install Python Package from A2ADrivenPython'
+    displayName: 'Install Python Package from A2A.DRIVEN_Python'
     dependsOn: A2A.DRIVEN_Python
     steps:
       - checkout: self
@@ -28,14 +28,14 @@ jobs:
 
       # ========== DOWNLOAD ARTIFACT ==========
       - download: current
-        artifact: 'A2ADrivenPythonPackage'
+        artifact: 'A2A.DRIVEN_PythonPackage'
         displayName: 'Download Python Package Artifact'
 
       # ========== INSTALL PACKAGE ==========
       - script: |
-          package_file=$(find $(System.DefaultWorkingDirectory)/A2ADrivenPythonPackage -name "A2A.DRIVEN_Python-*.tar.gz")
+          package_file=$(find $(System.DefaultWorkingDirectory)/A2A.DRIVEN_PythonPackage -name "A2A.DRIVEN_Python-*.tar.gz")
           pip install $package_file
-        displayName: 'Install Package from Artifact - A2ADrivenPython'
+        displayName: 'Install Package from Artifact - A2A.DRIVEN_Python'
 
   # ========== TAGGING AND RELEASE ==========
   - job: 'tag_and_release'
