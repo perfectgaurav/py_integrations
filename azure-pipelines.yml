@@ -6,6 +6,15 @@ trigger:
     exclude:
       - '*'
 
+resources:
+  pipelines:
+    - pipeline: A2ADrivenPythonBuild
+      source: A2A.DRIVEN_Python
+      trigger:
+        branches:
+          include:
+            - '*'
+
 pool:
   vmImage: 'ubuntu-latest'
 
@@ -18,29 +27,29 @@ jobs:
           echo "##vso[task.setvariable variable=PYTHON_VERSION]3.11"
         displayName: 'Set Python Version'
 
-  # ========== PYTHON PACKAGE BUILD ==========
-  - job: 'python_package_build'
-    displayName: 'Python Package Build - A2A.DRIVEN_Python'
-    dependsOn: set_python_version
+  # ========== INSTALL PYTHON PACKAGE ==========
+  - job: 'install_python_package'
+    displayName: 'Install Python Package from A2ADrivenPython'
+    dependsOn: []
     steps:
       - checkout: self
-        persistCredentials: true
+        clean: true
 
-      # ========== SETUP.PY SDIST ==========
+      # ========== DOWNLOAD ARTIFACT ==========
+      - download: current
+        artifact: 'A2ADrivenPythonPackage'
+        displayName: 'Download Python Package Artifact'
+
+      # ========== INSTALL PACKAGE ==========
       - script: |
-          python$(PYTHON_VERSION) setup.py sdist
-        displayName: 'Run setup.py sdist - A2A.DRIVEN_Python'
-        continueOnError: false
-
-      # ========== PUBLISH PACKAGE ARTIFACT ==========
-      - task: PublishBuildArtifacts@1
-        inputs:
-          artifactName: 'A2ADrivenPythonPackage'
-          pathToPublish: '$(System.DefaultWorkingDirectory)/dist'
+          package_file=$(find $(System.DefaultWorkingDirectory)/A2ADrivenPythonPackage -name "A2A.DRIVEN_Python-*.tar.gz")
+          pip install $package_file
+        displayName: 'Install Package from Artifact - A2ADrivenPython'
 
   # ========== TAGGING AND RELEASE ==========
   - job: 'tag_and_release'
     displayName: 'Tag and Release'
+    dependsOn: install_python_package
     condition: and(eq(variables['Build.Reason'], 'IndividualCI'), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
     steps:
       - checkout: self
