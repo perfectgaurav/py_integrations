@@ -1,4 +1,5 @@
 import pytest
+from Client.client_requests.api.ApiUtil import ApiUtil
 from pytest_bdd import scenarios, given, when, then
 from Client.client_requests.ApiClientImpl import ApiClientImpl
 from Core.utilities.validate import assert_not_null
@@ -29,11 +30,13 @@ def step_given_initialized(context):
 @when('I create an account')
 @AllureReporter.allure_step_logger("Create Account")
 def step_when_create_account(context):
-    context.creation_result = context.account_keyword.create_account(context.account_data)
+    context.created_account = ApiUtil.from_json(context.account_keyword.create_account(context.account_data))
+    context.account_id = context.created_account.get("id")
+    context.account_data.set_id(context.account_id)
 
 
 @then('the account should be created successfully')
 @AllureReporter.allure_step_logger("Verify Account Creation")
 def step_then_verify_account_creation(context):
-    assert_not_null(context.creation_result)
+    assert_not_null(context.created_account)
     context.account_keyword.delete_account(context.account_data)
