@@ -44,6 +44,7 @@ class AccountKeywords(ServiceKeywords):
         )
         AllureReporter.attach_request("Create Account Request", request)
         response = self.execute_request(request)
+        AllureReporter.attach_response("Post Account Response", response.get_status_code())
         return response.get_payload()
 
     def edit_account(self, account: Account) -> IApiResponse:
@@ -62,6 +63,7 @@ class AccountKeywords(ServiceKeywords):
         )
         AllureReporter.attach_request("Edit Account Request", request)
         response = self.execute_request(request)
+        AllureReporter.attach_response("Edit Account Response", response.get_status_code())
         return response
 
     def delete_account(self, account: Account) -> IApiResponse:
@@ -74,4 +76,5 @@ class AccountKeywords(ServiceKeywords):
         )
         AllureReporter.attach_request("Delete Account Request", request)
         response = self.execute_request(request)
+        AllureReporter.attach_response("Delete Account Response", response.get_status_code())
         return response

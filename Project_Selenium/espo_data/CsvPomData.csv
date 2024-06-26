@@ -10,7 +10,7 @@ verifyCreateAllaccounts,admin,nagarro@123,,,,
 verifyDeleteAllaccounts,admin,nagarro@123,,,,
 ,,,,,,
 ,,,Account,Address,phone,Website
-updateDetailsOnOverview,admin,95128846,Mona Mary,Plot 13 Gurgaon,9.20E+11,http://abcde.com
+updateDetailsOnOverview,admin,95128846,Mona Mary,Plot 13 Gurgaon,9483749234,http://abcde.com
 ,,,,,,
 ,,,Website,,,
 verifyEditedWebsiteUrlForUserAccount,admin,nagarro@123,http://nagarro.com,,,
