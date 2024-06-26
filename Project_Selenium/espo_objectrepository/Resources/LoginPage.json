@@ -1,0 +1,43 @@
+{
+  "Modules": {
+    "Element": [
+      {
+        "NameOfElement": "UserNameTextBox",
+        "ElementProperty": {
+          "Type": "id",
+          "Value": "field-userName"
+        }
+      },
+      {
+        "NameOfElement": "PasswordTextBox",
+        "ElementProperty": {
+          "Type": "id",
+          "Value": "field-password"
+        }
+      },
+      {
+        "NameOfElement": "LoginButton",
+        "ElementProperty": {
+          "Type": "xpath",
+          "Value": "//button[@id='btn-login']"
+        }
+      },
+      {
+        "NameOfElement": "NavigationMenu",
+        "ElementProperty": {
+          "Type": "id",
+          "Value": "nav-menu-dropdown"
+        }
+      },
+      {
+        "NameOfElement": "LogoutLink",
+        "ElementProperty": {
+          "Type": "xpath",
+          "Value": "//a[@href='#logout']"
+        }
+      }
+    ],
+    "_xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+    "_xsi:type": "Modules"
+  }
+}
