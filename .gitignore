@@ -3,3 +3,70 @@ Project_Selenium/Logs
 Project_Requests/Logs
 Project_Selenium/espo_bdd_pytest_tests/Logs
 Logs
+
+# Byte-compiled / optimized Python files
+__pycache__/
+*.py[cod]
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+
+# IDE files
+.idea/
+
+# PyCharm files
+*.iml
+.idea_modules/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Miscellaneous
+*.bak
+*.swp
+*~
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Visual Studio Code specific files
+.vscode/
