@@ -10,7 +10,7 @@ scenarios('../features/login_feature/login_test.feature')
 
 
 @pytest.fixture
-def context():
+def context(request):
     class Context:
         pass
 
@@ -18,6 +18,11 @@ def context():
     context.base = BddTestBase()
     context.base.before_method()
     context.login_page = LoginPage(context.base.selenium_abstract_driver)
+
+    def teardown():
+        context.base.after_method()
+
+    request.addfinalizer(teardown)
     return context
 
 
@@ -51,4 +56,3 @@ def invalid_credentials(context):
 @then('I should not be logged in')
 def check_invalid_login(context):
     assert_not_equals(context.login_page.is_login_button_displayed, EspoConfigHolder.get_instance().page_title)
-    context.base.after_method()

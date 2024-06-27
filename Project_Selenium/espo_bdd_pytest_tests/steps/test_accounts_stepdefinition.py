@@ -10,7 +10,7 @@ scenarios('../features/account_feature/account_test.feature')
 
 
 @pytest.fixture
-def context():
+def context(request):
     class Context:
         pass
 
@@ -18,6 +18,11 @@ def context():
     context.base = BddTestBase()
     context.base.before_method()
     context.login_page = LoginPage(context.base.selenium_abstract_driver)
+
+    def teardown():
+        context.base.after_method()
+
+    request.addfinalizer(teardown)
     return context
 
 
@@ -48,4 +53,4 @@ def step_when_edit_account(context, address, phone, email):
 @then('the account should be updated successfully')
 def step_then_check_edit_account(context):
     assert_equals(context.edit_result, EspoConfigHolder.get_instance().edit_test)
-    context.base.after_method()
+    #scontext.base.after_method()

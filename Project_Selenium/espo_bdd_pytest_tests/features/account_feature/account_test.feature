@@ -1,8 +1,10 @@
 Feature: Account editing functionality
 
-  Scenario Outline: Successful account editing
+  Background:
     Given I am on the login page
-    Given I am logged in to Espo with valid credentials
+    And I am logged in to Espo with valid credentials
+
+  Scenario Outline: Successful account editing
     When I search for the account "<account_name>"
     When I edit the account details with address "<address>", phone "<phone>", and email "<email>"
     Then the account should be updated successfully
