@@ -3,6 +3,7 @@ Project_Selenium/Logs
 Project_Requests/Logs
 Project_Selenium/espo_bdd_pytest_tests/Logs
 Logs
+Project_Selenium/pytest.log
 
 # Byte-compiled / optimized Python files
 __pycache__/
