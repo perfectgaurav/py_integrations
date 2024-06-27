@@ -5,21 +5,19 @@ from Project_Requests.request_espo_keywords.AccountKeywords import AccountKeywor
 from Reporter.allure_reporter.allure_report import AllureReporter
 
 
-class GetAccountsTest(EspoTestBase):
+@pytest.fixture(autouse=True)
+def setup_teardown():
+    base = EspoTestBase()
+    yield base
 
-    def __init__(self):
-        super().__init__()
-        self.account_keywords = AccountKeywords(self.api_client)
 
+@pytest.fixture(autouse=True)
+def accounts_page(setup_teardown):
+    account_keywords = AccountKeywords(setup_teardown.api_client)
+    return account_keywords
+
+
+class TestGetAccounts:
     @AllureReporter.allure_step_logger("Get All Accounts")
-    def get_all_accounts(self):
-        return self.account_keywords.get_all_accounts()
-
-
-@pytest.fixture
-def get_accounts_test():
-    return GetAccountsTest()
-
-
-def test_get_all_accounts(get_accounts_test):
-    assert_not_null(get_accounts_test.get_all_accounts())
+    def test_get_all_accounts(self, accounts_page):
+        assert_not_null(accounts_page.get_all_accounts())
