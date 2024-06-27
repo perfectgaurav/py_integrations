@@ -3,6 +3,7 @@ import inspect
 import os
 import pytest
 from collections import defaultdict
+from Core.reporting.api.TestStatus import TestStatus
 from Core.utilities.file_reader import get_absolute_framework, get_absolute
 from Reporter.driven_reporter.create_report import CreateReport
 from Reporter.driven_reporter.create_graph import CreateGraph
@@ -11,7 +12,6 @@ from Reporter.rally_reporter.rally_reporter import RallyReport
 from Reporter.slack_reporter.slack_reporter import SlackReport
 from Reporter.teams_reporter.teams_reporter import TeamsReport
 from Reporter.jira_reporter.jira_reporter import JiraReport
-
 from Project_Selenium.espo_pom_tests.Config.EspoConfigHolder import EspoConfigHolder
 
 # Dictionary to store test case durations grouped by test class
@@ -45,6 +45,23 @@ def pytest_runtest_makereport(item, call):
         item.session.results[item.nodeid] = rep
         class_name = (rep.nodeid).split(":")[2]  # Get the name of the test class
         test_durations_by_class[class_name].append(round(rep.duration, 2))
+
+        # Set test status
+        test_status = TestStatus.parse_pytest_status(rep)
+        item.test_status = test_status
+
+
+# Hook to print test status after each test
+def pytest_runtest_logreport(report):
+    if report.when == 'call':
+        test_status = TestStatus.parse_pytest_status(report)
+        print(f"Test {report.nodeid} finished with status: {test_status}")
+
+
+# Fixture to provide test status
+@pytest.fixture
+def test_status(request):
+    return request.node.test_status
 
 
 # Fixture to summarize and report test results
