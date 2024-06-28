@@ -2,7 +2,7 @@ import pytest
 from pytest_bdd import scenarios, given, when, then, parsers
 from Core.utilities.validate import assert_equals
 from Reporter.allure_reporter.allure_report import AllureReporter
-from Project_Selenium.espo_bdd_pytest_tests.BddTestBase import BddTestBase
+from Project_Selenium.espo_bdd_pytest_tests.steps.base.BddTestBase import BddTestBase
 from Project_Selenium.espo_bdd_pytest_tests.config.EspoConfigHolder import EspoConfigHolder
 from Project_Selenium.espo_pageobjects.LoginPage import LoginPage
 
@@ -53,4 +53,3 @@ def step_when_edit_account(context, address, phone, email):
 @then('the account should be updated successfully')
 def step_then_check_edit_account(context):
     assert_equals(context.edit_result, EspoConfigHolder.get_instance().edit_test)
-    #scontext.base.after_method()
