@@ -1,6 +1,6 @@
 import pytest
 from Client.client_requests.api.ApiUtil import ApiUtil
-from Core.utilities.validate import assert_equals
+from Core.utilities.AssertUtil import *
 from Project_Requests.request_espo_pom_tests.EspoPOMTestBase import EspoTestBase
 from Project_Requests.request_espo_keywords.AccountKeywords import AccountKeywords
 from Project_Requests.request_espo_keywords.model.Account import Account
