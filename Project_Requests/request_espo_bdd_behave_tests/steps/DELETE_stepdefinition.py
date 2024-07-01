@@ -4,6 +4,7 @@ from Core.utilities.validate import assert_equals
 from Project_Requests.request_espo_keywords.AccountKeywords import AccountKeywords
 from Project_Requests.request_espo_keywords.model.Account import Account
 from Reporter.allure_reporter.allure_report import AllureReporter
+from Client.client_requests.api.ApiUtil import ApiUtil
 
 
 @given('I have initialized DeleteAccountTest with account data')
@@ -16,7 +17,9 @@ def step_given_initialized(context):
 @when('I create an account for deletion')
 def step_when_create_account(context):
     context.account_data = Account("Gaurav", "initial@example.com", "+91 91899989878", "www.example.com")
-    context.creation_result = context.account_keywords.create_account(context.account_data)
+    context.created_account = ApiUtil.from_json(context.account_keywords.create_account(context.account_data))
+    context.account_id = context.created_account.get("id")
+    context.account_data.set_id(context.account_id)
 
 
 @AllureReporter.allure_step_logger('Deleting the Account')

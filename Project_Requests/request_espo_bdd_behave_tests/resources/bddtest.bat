@@ -24,7 +24,7 @@ if exist "%REPORTS_DIR%\Allure\allure-results" (
 cd ..
 
 REM Run Behave tests with Allure formatter
-behave features/get_feature/get_request.feature --steps StepDefinition -f allure_behave.formatter:AllureFormatter -o %REPORTS_DIR%\Allure\allure-results
+behave request_espo_bdd_behave_tests/features/get_feature/get_request.feature -f allure_behave.formatter:AllureFormatter -o %REPORTS_DIR%\Allure\allure-results
 
 
 REM Serve the Allure report on the local server
