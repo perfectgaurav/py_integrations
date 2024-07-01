@@ -1,9 +1,11 @@
 import datetime
-import inspect
-import os
 import pytest
 from collections import defaultdict
-from Core.utilities.file_reader import get_absolute_framework, get_absolute
+from Reporter.driven_reporter.create_report import *
+from Core.reporting.api.IReportManager import IReportManager
+from Core.reporting.api.TestReportLogger import TestReportLogger
+from Core.reporting.api.TestStatus import TestStatus
+from Core.utilities.file_reader import get_absolute_framework
 from Reporter.driven_reporter.create_report import CreateReport
 from Reporter.driven_reporter.create_graph import CreateGraph
 from Reporter.email_reporter.email_reporter import EMailReporter
@@ -44,6 +46,16 @@ def pytest_runtest_makereport(item, call):
         class_name = (rep.nodeid).split(":")[2]  # Get the name of the test class
         test_durations_by_class[class_name].append(round(rep.duration, 2))
 
+        # Set test status
+        test_status = TestStatus.parse_pytest_status(rep)
+        item.test_status = test_status
+
+
+# Fixture to provide test status
+@pytest.fixture
+def test_status(request):
+    return request.node.test_status
+
 
 # Fixture to summarize and report test results
 @pytest.fixture(scope='function', autouse=True)
@@ -60,12 +72,34 @@ def pytest_sessionstart(session):
     session.results = {}
 
 
+# Hook to print test status after each test
+def pytest_runtest_logreport(report):
+    report_path = os.path.join(os.environ.get("SystemDrive").upper(),
+                               f"\\Driven_Reports\\Reports\\Report_{time.strftime('%Y%m%d')}")
+    copy_directory(get_absolute_framework("Reporter\\driven_reporter\\template"), report_path)
+    if report.when == 'call':
+        class_name = report.nodeid.split("::")[-2]
+        test_name = report.nodeid.split("::")[-1]
+        write_to_text_file(os.path.join(os.environ.get("SystemDrive").upper(),
+                                        f"\\Driven_Reports\\Reports\\Report_{time.strftime('%Y%m%d')}",
+                                        "script\\output.txt"),
+                           class_name + '.' + test_name + '.' + report.outcome + '.' + str(
+                               TestReportLogger(IReportManager).description_for_test_steps()).replace("'", '').strip(
+                               '[').strip(']'))
+
+
+# Pytest fixture to reset _test_steps before each test
+@pytest.fixture(autouse=True)
+def reset_test_steps_fixture():
+    TestReportLogger().reset_test_steps()
+
+
 # Function to finalize the test session and generate reports
 def pytest_sessionfinish(session):
     start_date = session.start_date
     end_date = datetime.datetime.now()
     execution_time = end_date - start_date
-    customized_report.create_report_output(session, execution_time, test_durations_by_class)
+    customized_report.create_report_output(execution_time, test_durations_by_class)
 
     # Create and send reports to Driven Report, Teams, Slack, and Email
     driven_report = CreateGraph()
