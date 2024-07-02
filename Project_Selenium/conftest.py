@@ -1,6 +1,8 @@
 import datetime
 import inspect
 import os
+
+import allure
 import pytest
 from collections import defaultdict
 from Core.utilities.file_reader import get_absolute_framework, get_absolute
@@ -13,6 +15,22 @@ from Reporter.teams_reporter.teams_reporter import TeamsReport
 from Reporter.jira_reporter.jira_reporter import JiraReport
 
 from Project_Selenium.espo_pom_tests.Config.EspoConfigHolder import EspoConfigHolder
+
+
+@pytest.fixture()
+def screenshot_on_finish(request):
+    yield
+    item = request.node
+    test_name = item.name
+    if item.rep_call.passed or item.rep_call.failed:
+        driver = request.node.funcargs.get('login_page').web_driver
+        allure.attach(driver.get_screenshot_as_png(), name=test_name, attachment_type=allure.attachment_type.PNG)
+
+
+@pytest.fixture()
+def screenshot_for_bdd(request):
+    print("this is working")
+
 
 # Dictionary to store test case durations grouped by test class
 test_durations_by_class = defaultdict(list)
