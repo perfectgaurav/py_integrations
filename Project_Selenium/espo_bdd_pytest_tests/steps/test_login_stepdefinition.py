@@ -54,7 +54,6 @@ def invalid_credentials(context):
                                      EspoConfigHolder.get_instance().invalid_password)
 
 
-@pytest.mark.usefixtures("screenshot_on_finish")
 @AllureReporter.allure_step_logger('Check unsuccessful login')
 @then('I should not be logged in')
 def check_invalid_login(context):

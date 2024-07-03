@@ -27,11 +27,6 @@ def screenshot_on_finish(request):
         allure.attach(driver.get_screenshot_as_png(), name=test_name, attachment_type=allure.attachment_type.PNG)
 
 
-@pytest.fixture()
-def screenshot_for_bdd(request):
-    print("this is working")
-
-
 # Dictionary to store test case durations grouped by test class
 test_durations_by_class = defaultdict(list)
 
@@ -82,6 +77,7 @@ def pytest_sessionstart(session):
 
 # Function to finalize the test session and generate reports
 def pytest_sessionfinish(session):
+    print("session finish")
     start_date = session.start_date
     end_date = datetime.datetime.now()
     execution_time = end_date - start_date

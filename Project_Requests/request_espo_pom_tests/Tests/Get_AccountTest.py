@@ -16,7 +16,7 @@ def accounts_page(setup_teardown):
     account_keywords = AccountKeywords(setup_teardown.api_client)
     return account_keywords
 
-@pytest.mark.usefixtures("screenshot_on_finish")
+
 class TestGetAccounts:
     @AllureReporter.allure_step_logger("Get All Accounts")
     def test_get_all_accounts(self, accounts_page):
