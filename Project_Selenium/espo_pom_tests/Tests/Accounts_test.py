@@ -3,7 +3,6 @@ from Core.utilities.AssertUtil import *
 from Reporter.allure_reporter.allure_report import AllureReporter
 from Project_Selenium.espo_pom_tests.Config.EspoConfigHolder import EspoConfigHolder
 from Project_Selenium.espo_data.JsonTestProvider import JsonTestProvider
-from Project_Selenium.espo_data.TestDataProvider import TestDataProvider
 from Project_Selenium.espo_pageobjects.LoginPage import LoginPage
 from Project_Selenium.espo_pom_tests.EspoPOMTestBase import EspoPOMTestBase
 

@@ -1,10 +1,11 @@
 import datetime
 import pytest
 from collections import defaultdict
+
+from Core.reporting.api.TestStatus import TestStatus
 from Reporter.driven_reporter.create_report import *
 from Core.reporting.api.IReportManager import IReportManager
 from Core.reporting.api.TestReportLogger import TestReportLogger
-from Core.reporting.api.TestStatus import TestStatus
 from Core.utilities.file_reader import get_absolute_framework
 from Reporter.driven_reporter.create_report import CreateReport
 from Reporter.driven_reporter.create_graph import CreateGraph
@@ -77,6 +78,8 @@ def pytest_runtest_logreport(report):
     report_path = os.path.join(os.environ.get("SystemDrive").upper(),
                                f"\\Driven_Reports\\Reports\\Report_{time.strftime('%Y%m%d')}")
     copy_directory(get_absolute_framework("Reporter\\driven_reporter\\template"), report_path)
+    with open(os.path.join(report_path, "script\\output.txt"), 'w') as file:
+        remove_duplicates_from_file(file)
     if report.when == 'call':
         class_name = report.nodeid.split("::")[-2]
         test_name = report.nodeid.split("::")[-1]
