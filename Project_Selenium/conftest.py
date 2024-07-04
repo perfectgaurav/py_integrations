@@ -1,4 +1,6 @@
 import datetime
+import os.path
+
 import pytest
 from collections import defaultdict
 
@@ -78,8 +80,10 @@ def pytest_runtest_logreport(report):
     report_path = os.path.join(os.environ.get("SystemDrive").upper(),
                                f"\\Driven_Reports\\Reports\\Report_{time.strftime('%Y%m%d')}")
     copy_directory(get_absolute_framework("Reporter\\driven_reporter\\template"), report_path)
-    with open(os.path.join(report_path, "script\\output.txt"), 'w') as file:
+    if not os.path.exists(os.path.join(report_path, "script\\output.txt")):
+        file = open(os.path.join(report_path, "script\\output.txt"), 'w')
         remove_duplicates_from_file(file)
+    create_js_data(os.path.join(report_path, "script\\output.txt"), os.path.join(report_path, "script\\output.js"))
     if report.when == 'call':
         class_name = report.nodeid.split("::")[-2]
         test_name = report.nodeid.split("::")[-1]

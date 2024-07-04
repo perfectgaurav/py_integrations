@@ -15,7 +15,6 @@ class LoginPage:
     def set_username(self, username):
         self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "UserNameTextBox").is_displayed()
         self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "UserNameTextBox").set_text(username)
-        time.sleep(1)
 
     def set_password(self, password):
         self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "PasswordTextBox").is_displayed()
@@ -31,7 +30,6 @@ class LoginPage:
         self.set_username(username)
         self.set_password(password)
         self.click_login()
-        self.is_logged_in = True
 
     def click_account(self):
         self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "AccountOption").is_displayed()
