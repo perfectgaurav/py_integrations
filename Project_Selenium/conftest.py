@@ -46,7 +46,8 @@ def pytest_runtest_makereport(item, call):
         item.session.results[item.nodeid] = rep
     elif rep.when == 'call':
         item.session.results[item.nodeid] = rep
-        class_name = (rep.nodeid).split(":")[2]  # Get the name of the test class
+        # Get the name of the test class
+        class_name = rep.nodeid.split("::")[0].split('/')[-1].replace(".py", "")
         test_durations_by_class[class_name].append(round(rep.duration, 2))
 
         # Set test status
@@ -85,8 +86,13 @@ def pytest_runtest_logreport(report):
         remove_duplicates_from_file(file)
     create_js_data(os.path.join(report_path, "script\\output.txt"), os.path.join(report_path, "script\\output.js"))
     if report.when == 'call':
-        class_name = report.nodeid.split("::")[-2]
-        test_name = report.nodeid.split("::")[-1]
+        class_name = report.nodeid.split("::")[0].split('/')[-1].replace(".py", "")
+        if report.nodeid.count('::') == 2:
+            test_name = report.nodeid.split("::")[2]
+        else:
+            test_name = report.nodeid.split("::")[1]
+        if "[" in test_name:
+            test_name = test_name.split('[')[0]
         write_to_text_file(os.path.join(os.environ.get("SystemDrive").upper(),
                                         f"\\Driven_Reports\\Reports\\Report_{time.strftime('%Y%m%d')}",
                                         "script\\output.txt"),
