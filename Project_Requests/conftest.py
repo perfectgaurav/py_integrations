@@ -13,6 +13,7 @@ from Reporter.rally_reporter.rally_reporter import RallyReport
 from Reporter.slack_reporter.slack_reporter import SlackReport
 from Reporter.teams_reporter.teams_reporter import TeamsReport
 from Reporter.jira_reporter.jira_reporter import JiraReport
+from Reporter.testrail_reporter.testrail_reporter import TestRailReport
 
 # Dictionary to store test case durations grouped by test class
 test_durations_by_class = defaultdict(list)
@@ -113,6 +114,10 @@ def pytest_sessionfinish(session):
 
     email_report = EMailReporter()
     email_report.send_email(session, start_date, end_date)
+
+    testrail_report = TestRailReport()
+    testrail_report.add_test_run()
+    testrail_report.log_test_result(session)
 
 
 # Function to summarize the test results and attach them to Allure report

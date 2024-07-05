@@ -2,7 +2,7 @@
   "verifyLogin": [
     {
   "Username": "admin",
-  "Password": "95128846",
+  "Password": "42728043",
   "PageTitle": "EspoCRM"
     },
     {
@@ -34,7 +34,7 @@
   "updateDetailsOnOverview": [
     {
       "Username": "admin",
-      "Password": "95128846",
+      "Password": "42728043",
       "Account": "Mona Mary",
       "Address": "Plot 13 Gurgaon",
       "phone": "9868605314",
