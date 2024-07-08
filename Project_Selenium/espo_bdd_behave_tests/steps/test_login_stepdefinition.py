@@ -1,8 +1,8 @@
 from Core.utilities.validate import assert_equals, assert_not_equals
 from Reporter.allure_reporter.allure_report import AllureReporter
 from behave import given, when, then
-from Project_Selenium.espo_bdd_behave_tests.StepDefinition.base.EspoBehaveTestBase import EspoPOMTestBase
-from Project_Selenium.espo_pom_tests.Config import EspoConfigHolder
+from Project_Selenium.espo_bdd_behave_tests.EspoBehaveTestBase import EspoPOMTestBase
+from Project_Selenium.espo_bdd_pytest_tests.config.EspoConfigHolder import EspoConfigHolder
 from Project_Selenium.espo_pageobjects.LoginPage import LoginPage
 
 

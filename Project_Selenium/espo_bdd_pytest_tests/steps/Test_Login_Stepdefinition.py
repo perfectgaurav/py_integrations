@@ -1,3 +1,4 @@
+import allure
 import pytest
 from pytest_bdd import scenarios, given, when, then, parsers
 from Core.utilities.validate import assert_equals, assert_not_equals
@@ -18,6 +19,7 @@ def context(request):
     context.base = BddTestBase()
     context.base.before_method()
     context.login_page = LoginPage(context.base.selenium_abstract_driver)
+    context.webdriver = context.login_page.web_driver
 
     def teardown():
         context.base.after_method()
@@ -55,4 +57,6 @@ def invalid_credentials(context):
 @AllureReporter.allure_step_logger('Check unsuccessful login')
 @then('I should not be logged in')
 def check_invalid_login(context):
+    # allure.attach(context.webdriver.get_screenshot_as_png(), name="screenshot",
+    #               attachment_type=allure.attachment_type.PNG)
     assert_not_equals(context.login_page.is_login_button_displayed, EspoConfigHolder.get_instance().page_title)

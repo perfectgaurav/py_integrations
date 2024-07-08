@@ -3,7 +3,7 @@ from Client.client_selenium.SeleniumDriverFactory import SeleniumDriverFactory
 from Core.driver.api.DriverOptions import DriverOptions
 from Runner.TestCaseBase import TestCaseBase
 
-from Project_Selenium.espo_pom_tests.Config import EspoConfigHolder
+from Project_Selenium.espo_bdd_behave_tests.config.EspoConfigHolder import EspoConfigHolder
 
 
 class EspoPOMTestBase(TestCaseBase):
