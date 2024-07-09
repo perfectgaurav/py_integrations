@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Modules>
+  <Element>
+    <NameOfElement>username_field</NameOfElement>
+    <ElementProperty>
+      <Type>id</Type>
+      <Value>login_field</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>password_field</NameOfElement>
+    <ElementProperty>
+      <Type>id</Type>
+      <Value>password</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>login</NameOfElement>
+    <ElementProperty>
+      <Type>name</Type>
+      <Value>commit</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>otp_field</NameOfElement>
+    <ElementProperty>
+      <Type>name</Type>
+      <Value>app_otp</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>button</NameOfElement>
+    <ElementProperty>
+      <Type>id</Type>
+      <Value>dialog-show-dialog-4c47ce99-bf9e-47f3-80f1-9195602bce1c</Value>
+    </ElementProperty>
+  </Element>
+
+</Modules>
