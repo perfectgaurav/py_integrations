@@ -1,4 +1,5 @@
 import pytest
+from Core.utilities.AssertUtil import assert_not_equals
 from Reporter.allure_reporter.allure_report import AllureReporter
 from Project_Mfa.mfa_data.TestDataProvider import TestDataProvider
 from Project_Mfa.mfa_duo_tests.MFATestBase import MFATestBase
@@ -24,3 +25,4 @@ class TestLogin:
     @pytest.mark.parametrize("username,password", TestDataProvider().credentials('verifyLogin'))
     def test_login(self, login_page, username, password):
         login_page.login_to_espo( username, password)
+        assert_not_equals(login_page.is_verify_button_displayed(), False)

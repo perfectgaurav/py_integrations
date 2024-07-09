@@ -33,10 +33,10 @@ class LoginPage:
         self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "login").is_displayed()
         self.selenium_abstract_driver.click_element("LoginPage", "login")
 
-    def is_login_button_displayed(self):
+    def is_verify_button_displayed(self):
         is_login_displayed = False
         try:
-            if self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "button").is_displayed():
+            if self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "verify").is_displayed():
                 is_login_displayed = True
         except Exception as e:
             pass

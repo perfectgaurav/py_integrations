@@ -29,10 +29,10 @@
     </ElementProperty>
   </Element>
   <Element>
-    <NameOfElement>button</NameOfElement>
+    <NameOfElement>verify</NameOfElement>
     <ElementProperty>
-      <Type>id</Type>
-      <Value>dialog-show-dialog-4c47ce99-bf9e-47f3-80f1-9195602bce1c</Value>
+      <Type>xpath</Type>
+      <Value>//button[contains(text(),"Verify")]</Value>
     </ElementProperty>
   </Element>
 
