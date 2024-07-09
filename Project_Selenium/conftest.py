@@ -86,6 +86,9 @@ def pytest_runtest_logreport(report):
         remove_duplicates_from_file(file)
     create_js_data(os.path.join(report_path, "script\\output.txt"), os.path.join(report_path, "script\\output.js"))
     if report.when == 'call':
+        testrail_report = TestRailReport()
+        testrail_report.add_test_run()
+        testrail_report.log_test_result(report, TestReportLogger(IReportManager).description_for_test_steps())
         class_name = report.nodeid.split("::")[-2]
         test_name = report.nodeid.split("::")[-1]
         write_to_text_file(os.path.join(os.environ.get("SystemDrive").upper(),
@@ -121,10 +124,6 @@ def pytest_sessionfinish(session):
 
     email_report = EMailReporter()
     email_report.send_email(session, start_date, end_date)
-
-    testrail_report = TestRailReport()
-    testrail_report.add_test_run()
-    testrail_report.log_test_result(session)
 
 
 # Function to summarize the test results and attach them to Allure report

@@ -11,8 +11,8 @@ class EspoConfig:
         if not self.config.has_section('DEFAULT'):
             self.config['DEFAULT'] = {
                 'username': 'admin',
-                'password': '95128846',
-                'base_url': 'https://ngro.espocloud.com',
+                'password': '42728043',
+                'base_url': 'https://ngro.espocloud.eu',
                 'endpoints': '/api/v1/Account'
             }
 
@@ -22,11 +22,11 @@ class EspoConfig:
 
     @property
     def password(self):
-        return self.config['DEFAULT'].get('password', '95128846')
+        return self.config['DEFAULT'].get('password', '42728043')
 
     @property
     def base_url(self):
-        return self.config['DEFAULT'].get('acc_url', 'https://ngro.espocloud.com')
+        return self.config['DEFAULT'].get('acc_url', 'https://ngro.espocloud.eu')
 
     @property
     def endpoints(self):
