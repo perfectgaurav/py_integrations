@@ -1,10 +1,14 @@
 import datetime
+import os.path
+
 import pytest
 from collections import defaultdict
+
+from Core.reporting.api.TestStatus import TestStatus
+from Core.utilities.ScreenshotUtility import ScreenshotUtility
 from Reporter.driven_reporter.create_report import *
 from Core.reporting.api.IReportManager import IReportManager
 from Core.reporting.api.TestReportLogger import TestReportLogger
-from Core.reporting.api.TestStatus import TestStatus
 from Core.utilities.file_reader import get_absolute_framework
 from Reporter.driven_reporter.create_report import CreateReport
 from Reporter.driven_reporter.create_graph import CreateGraph
@@ -13,6 +17,7 @@ from Reporter.rally_reporter.rally_reporter import RallyReport
 from Reporter.slack_reporter.slack_reporter import SlackReport
 from Reporter.teams_reporter.teams_reporter import TeamsReport
 from Reporter.jira_reporter.jira_reporter import JiraReport
+from Reporter.testrail_reporter.testrail_reporter import TestRailReport
 
 # Dictionary to store test case durations grouped by test class
 test_durations_by_class = defaultdict(list)
@@ -77,7 +82,14 @@ def pytest_runtest_logreport(report):
     report_path = os.path.join(os.environ.get("SystemDrive").upper(),
                                f"\\Driven_Reports\\Reports\\Report_{time.strftime('%Y%m%d')}")
     copy_directory(get_absolute_framework("Reporter\\driven_reporter\\template"), report_path)
+    if not os.path.exists(os.path.join(report_path, "script\\output.txt")):
+        file = open(os.path.join(report_path, "script\\output.txt"), 'w')
+        remove_duplicates_from_file(file)
+    create_js_data(os.path.join(report_path, "script\\output.txt"), os.path.join(report_path, "script\\output.js"))
     if report.when == 'call':
+        testrail_report = TestRailReport()
+        testrail_report.add_test_run()
+        testrail_report.log_test_result(report, TestReportLogger(IReportManager).description_for_test_steps())
         class_name = report.nodeid.split("::")[-2]
         test_name = report.nodeid.split("::")[-1]
         write_to_text_file(os.path.join(os.environ.get("SystemDrive").upper(),
@@ -91,7 +103,7 @@ def pytest_runtest_logreport(report):
 # Pytest fixture to reset _test_steps before each test
 @pytest.fixture(autouse=True)
 def reset_test_steps_fixture():
-    TestReportLogger().reset_test_steps()
+    TestReportLogger(IReportManager).reset_test_steps()
 
 
 # Function to finalize the test session and generate reports
