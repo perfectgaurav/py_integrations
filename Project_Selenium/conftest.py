@@ -1,4 +1,6 @@
 import datetime
+
+import allure
 import pytest
 from collections import defaultdict
 
@@ -99,6 +101,13 @@ def pytest_runtest_logreport(report):
         remove_duplicates_from_file(file)
     create_js_data(os.path.join(report_path, "script\\output.txt"), os.path.join(report_path, "script\\output.js"))
     if report.when == 'call':
+        screenshot_name = (report.nodeid.split('::')[-1])
+        if '[' in screenshot_name:
+            screenshot_name = screenshot_name.split('[')[0]
+        screenshot_path = ScreenshotUtility(f"{screenshot_name}_{report.outcome}").capture_screenshot()
+
+        # Initialization and implementation of test rail report
+        test_rail_report(report, screenshot_path)
         class_name = report.nodeid.split("::")[0].split('/')[-1].replace(".py", "")
         if report.nodeid.count('::') == 2:
             test_name = report.nodeid.split("::")[2]
@@ -106,15 +115,6 @@ def pytest_runtest_logreport(report):
             test_name = report.nodeid.split("::")[1]
         if "[" in test_name:
             test_name = test_name.split('[')[0]
-        screenshot_name = (report.nodeid.split('::')[-1])
-        if '[' in screenshot_name:
-            screenshot_name = screenshot_name.split('[')[0]
-        screenshot_path = ScreenshotUtility(f"{screenshot_name}_{report.outcome}").capture_screenshot()
-        testrail_report = TestRailReport()
-        testrail_report.add_test_run()
-        testrail_report.log_test_result(report, TestReportLogger(IReportManager).description_for_test_steps(), screenshot_path)
-        class_name = report.nodeid.split("::")[-2]
-        test_name = report.nodeid.split("::")[-1]
         write_to_text_file(os.path.join(os.environ.get("SystemDrive").upper(),
                                         f"\\Driven_Reports\\Reports\\Report_{time.strftime('%Y%m%d')}",
                                         "script\\output.txt"),
@@ -148,6 +148,13 @@ def pytest_sessionfinish(session):
 
     email_report = EMailReporter()
     email_report.send_email(session, start_date, end_date)
+
+
+def test_rail_report(report, screenshot_path):
+    testrail_report = TestRailReport()
+    testrail_report.add_test_run()
+    testrail_report.log_test_result(report, TestReportLogger(IReportManager).description_for_test_steps(),
+                                    screenshot_path)
 
 
 # Function to summarize the test results and attach them to Allure report
