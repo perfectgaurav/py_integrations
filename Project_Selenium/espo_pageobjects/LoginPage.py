@@ -1,5 +1,6 @@
 import time
 from Client.client_selenium.SeleniumDriverFactory import SeleniumDriverFactory
+from Core.utilities.Waiter import Waiter
 
 
 class LoginPage:
@@ -13,18 +14,16 @@ class LoginPage:
         self.is_logged_in = False
 
     def set_username(self, username):
-        self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "UserNameTextBox").is_displayed()
+        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "UserNameTextBox").is_displayed())
         self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "UserNameTextBox").set_text(username)
 
     def set_password(self, password):
-        self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "PasswordTextBox").is_displayed()
+        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "PasswordTextBox").is_displayed())
         self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "PasswordTextBox").set_text(password)
-        # time.sleep(1)
 
     def click_login(self):
-        self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "LoginButton").is_displayed()
+        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "LoginButton").is_displayed())
         self.selenium_abstract_driver.click_element("LoginPage", "LoginButton")
-        # time.sleep(1)
 
     def login_to_espo(self, username, password):
         self.set_username(username)
@@ -32,28 +31,25 @@ class LoginPage:
         self.click_login()
 
     def click_account(self):
-        self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "AccountOption").is_displayed()
+        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "AccountOption").is_displayed())
         self.selenium_abstract_driver.click_element("LoginPage", "AccountOption")
-        # time.sleep(1)
 
     def test_result(self, text):
         element = self.selenium_abstract_driver.element_by_name("LoginPage", text)
         return element.get_text()
 
     def enter_search_data(self, search_text):
-        self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "AccountsSearchField").is_displayed()
+        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "AccountsSearchField").is_displayed())
         self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "AccountsSearchField").set_text(search_text)
-        time.sleep(1)
 
     def click_search_button(self):
-        self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "SearchButton").is_displayed()
+        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "SearchButton").is_displayed())
         self.selenium_abstract_driver.click_element("LoginPage", "SearchButton")
-        time.sleep(1)
 
     def click_open_searched_data(self):
-        self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "SearchedAccountsData").is_displayed()
-        self.selenium_abstract_driver.click_element("LoginPage", "SearchedAccountsData")
+        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "SearchedAccountsData").is_displayed())
         time.sleep(1)
+        self.selenium_abstract_driver.click_element("LoginPage", "SearchedAccountsData")
 
     def search_account_name(self, search_text):
         self.click_account()
@@ -71,30 +67,25 @@ class LoginPage:
         return value
 
     def click_on_edit(self):
-        self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "EditButton").is_displayed()
+        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "EditButton").is_displayed())
         self.selenium_abstract_driver.click_element("LoginPage", "EditButton")
-        time.sleep(1)
 
     def overview_billing_address_filled(self, billing_address):
-        self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "OverviewBillingAddressField").is_displayed()
+        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "OverviewBillingAddressField").is_displayed())
         self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "OverviewBillingAddressField").set_text(
             billing_address)
-        time.sleep(1)
 
     def overview_phone_filled(self, phone):
-        self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "OverviewPhoneField").is_displayed()
+        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "OverviewPhoneField").is_displayed())
         self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "OverviewPhoneField").set_text(phone)
-        time.sleep(1)
 
     def overview_website_filled(self, website):
-        self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "OverviewWebsiteField").is_displayed()
+        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "OverviewWebsiteField").is_displayed())
         self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "OverviewWebsiteField").set_text(website)
-        time.sleep(1)
 
     def click_save(self):
-        self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "SaveButton").is_displayed()
+        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "SaveButton").is_displayed())
         self.selenium_abstract_driver.click_element("LoginPage", "SaveButton")
-        time.sleep(1)
 
     def is_login_button_displayed(self):
         is_login_displayed = False

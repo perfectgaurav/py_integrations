@@ -1,9 +1,7 @@
 import datetime
-
 import allure
 import pytest
 from collections import defaultdict
-
 from Core.reporting.api.TestStatus import TestStatus
 from Core.utilities.ScreenshotUtility import ScreenshotUtility
 from Reporter.driven_reporter.create_report import *
@@ -18,8 +16,7 @@ from Reporter.slack_reporter.slack_reporter import SlackReport
 from Reporter.teams_reporter.teams_reporter import TeamsReport
 from Reporter.jira_reporter.jira_reporter import JiraReport
 from Reporter.testrail_reporter.testrail_reporter import TestRailReport
-
-from Project_Selenium.espo_pom_tests.Config.EspoConfigHolder import EspoConfigHolder
+from Reporter.allure_reporter.allure_report import AllureReporter
 
 
 @pytest.fixture()
@@ -101,13 +98,15 @@ def pytest_runtest_logreport(report):
         remove_duplicates_from_file(file)
     create_js_data(os.path.join(report_path, "script\\output.txt"), os.path.join(report_path, "script\\output.js"))
     if report.when == 'call':
-        screenshot_name = (report.nodeid.split('::')[-1])
-        if '[' in screenshot_name:
-            screenshot_name = screenshot_name.split('[')[0]
-        screenshot_path = ScreenshotUtility(f"{screenshot_name}_{report.outcome}").capture_screenshot()
+        if report.outcome == "failed":
+            screenshot_name = (report.nodeid.split('::')[-1])
+            if '[' in screenshot_name:
+                screenshot_name = screenshot_name.split('[')[0]
+            screenshot_path = ScreenshotUtility(f"{screenshot_name}_{report.outcome}").capture_screenshot()
+            AllureReporter.attach_screenshot(screenshot_name, screenshot_path)
+            # Initialization and implementation of test rail report
+            test_rail_report(report, screenshot_path)
 
-        # Initialization and implementation of test rail report
-        test_rail_report(report, screenshot_path)
         class_name = report.nodeid.split("::")[0].split('/')[-1].replace(".py", "")
         if report.nodeid.count('::') == 2:
             test_name = report.nodeid.split("::")[2]

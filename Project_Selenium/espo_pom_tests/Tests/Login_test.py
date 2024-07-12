@@ -21,7 +21,6 @@ def login_page(setup_teardown):
     return login_page
 
 
-@pytest.mark.usefixtures("screenshot_on_finish")
 class TestLogin:
 
     @AllureReporter.allure_step_logger('espo_pom_tests Login')
