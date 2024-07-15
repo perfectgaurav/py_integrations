@@ -1,4 +1,4 @@
-from Project_Mfa.mfa_duo_tests.Config.Config import Config
+from Project_Mfa.mfa_tests.Config.Config import Config
 
 
 class ConfigHolder:

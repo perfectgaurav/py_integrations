@@ -4,7 +4,7 @@ from Core.driver.api.DriverOptions import DriverOptions
 from Runner.TestCaseBase import TestCaseBase
 from Core.utilities.validate import BaseValidator
 
-from Project_Mfa.mfa_duo_tests.Config.ConfigHolder import ConfigHolder
+from Project_Mfa.mfa_tests.Config.ConfigHolder import ConfigHolder
 
 
 class MFATestBase(TestCaseBase, BaseValidator):

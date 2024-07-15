@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Modules>
+  <Element>
+    <NameOfElement>UserNameTextBox</NameOfElement>
+    <ElementProperty>
+      <Type>id</Type>
+      <Value>login_emailaddress_field</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>ContinueButton</NameOfElement>
+    <ElementProperty>
+      <Type>id</Type>
+      <Value>login_continue_button</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>PasswordTextBox</NameOfElement>
+    <ElementProperty>
+      <Type>id</Type>
+      <Value>login_password_field</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>LoginButton</NameOfElement>
+    <ElementProperty>
+      <Type>id</Type>
+      <Value>login_perform_localpassword_primary_auth</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>TextMeButton</NameOfElement>
+    <ElementProperty>
+      <Type>id</Type>
+      <Value>passcode-input</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>PasscodeTextBox</NameOfElement>
+    <ElementProperty>
+      <Type>id</Type>
+      <Value>passcode</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>SubmitButton</NameOfElement>
+    <ElementProperty>
+      <Type>xpath</Type>
+      <Value>//button[text()='Submit ']</Value>
+    </ElementProperty>
+  </Element>
+</Modules>
