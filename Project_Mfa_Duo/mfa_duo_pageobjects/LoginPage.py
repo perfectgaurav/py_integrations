@@ -4,6 +4,8 @@ from Client.client_mfa_auth.MfaCodeReader import MFACodeReader
 from Client.client_selenium.SeleniumDriverFactory import SeleniumDriverFactory
 from Client.client_mfa_auth.model.MessageModel import MessageModel
 
+from Project_Mfa_Duo.mfa_duo_tests.config.configholder import configholder
+
 
 class LoginPage:
     PAGE_NAME = "LoginPage"
@@ -39,8 +41,8 @@ class LoginPage:
         self.selenium_abstract_driver.click_element("LoginPage", "TextMeButton")
         time.sleep(2)
 
-    def setPasscode(self, username):
-        passcode = self.getCodeBySender(username)
+    def setPasscode(self, username, encryptionKey, numbers):
+        passcode = self.getCodeBySender(username, encryptionKey, numbers)
         self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "PasscodeTextBox").is_displayed()
         self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "PasscodeTextBox").set_text(passcode)
 
@@ -56,8 +58,8 @@ class LoginPage:
                 return m.get_message()[16:]
         return ""
 
-    def getCodeBySender(self, numbers):
-        otp_messages = MFACodeReader().getOTPMessages()
+    def getCodeBySender(self, username, encryptionKey, numbers):
+        otp_messages = MFACodeReader().getOTPMessages(username, encryptionKey)
         for m in otp_messages:
             if m.get_sender() in numbers:
                 return m.get_message()[16:]

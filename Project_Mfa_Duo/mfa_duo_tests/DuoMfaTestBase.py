@@ -14,6 +14,7 @@ class DuoMfaTestBase(TestCaseBase, BaseValidator):
         self.selenium_driver_factory = SeleniumDriverFactory()
         self.selenium_abstract_driver = None
         self.APP_URL = configholder.get_instance().application_url
+        self.APP_NAME = configholder.get_instance().application_name
 
     def before_method(self):
         self.log_result(True, info_log="Initializing WebDriver")
@@ -24,6 +25,7 @@ class DuoMfaTestBase(TestCaseBase, BaseValidator):
 
         options = DriverOptions()
         options.set_browser(browser_type)
+        options.set_application_name(self.APP_NAME)
 
         # Set capabilities and options based on the browser type
         if browser_type.upper() == "CHROME":

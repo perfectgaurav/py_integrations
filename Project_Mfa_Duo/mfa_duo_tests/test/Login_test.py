@@ -28,5 +28,6 @@ class TestLogin:
         login_page.setPassword(configholder.get_instance().password)
         login_page.clickLogin()
         login_page.clickTextMe()
-        login_page.setPasscode(configholder.get_instance().user_name)
+        login_page.setPasscode(configholder.get_instance().user_name, configholder.get_instance().encryption_key,
+                               configholder.get_instance().numbers)
         login_page.clickSubmit()
