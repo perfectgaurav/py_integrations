@@ -3,7 +3,7 @@ from Core.utilities.AssertUtil import *
 from Reporter.allure_reporter.allure_report import AllureReporter
 from Project_Mfa_Duo.mfa_duo_pageobjects.LoginPage import LoginPage
 from Project_Mfa_Duo.mfa_duo_tests.DuoMfaTestBase import DuoMfaTestBase
-from Project_Mfa_Duo.mfa_duo_tests.config.configholder import configholder
+from Project_Mfa_Duo.Mfa_data.TestDataProvider import TestDataProvider
 
 
 @pytest.fixture(autouse=True)
@@ -21,13 +21,14 @@ def login_page(setup_teardown):
 
 
 class TestLogin:
-    @AllureReporter.allure_step_logger('Mfa_tests Login')
-    def test_login(self, login_page):
-        login_page.setUserName(configholder.get_instance().email)
+    @AllureReporter.allure_step_logger('mfa_test Login')
+    @pytest.mark.parametrize("username,password,pagetitle,app_username,encryption_key",
+                             TestDataProvider().credentials('verifyLogin'))
+    def test_login(self, login_page, username, password, pagetitle, app_username, encryption_key):
+        login_page.setUserName(username)
         login_page.clickContinue()
-        login_page.setPassword(configholder.get_instance().password)
+        login_page.setPassword(password)
         login_page.clickLogin()
-        login_page.clickTextMe()
-        login_page.setPasscode(configholder.get_instance().user_name, configholder.get_instance().encryption_key,
-                               configholder.get_instance().numbers)
+        login_page.setPasscode(app_username, encryption_key)
         login_page.clickSubmit()
+        assert_equals(login_page.page_title(), pagetitle)
