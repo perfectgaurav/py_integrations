@@ -1,4 +1,5 @@
 import pytest
+import allure
 from Core.utilities.AssertUtil import *
 from Reporter.allure_reporter.allure_report import AllureReporter
 from Project_Selenium.espo_data.JsonTestProvider import JsonTestProvider
@@ -23,13 +24,19 @@ def login_page(setup_teardown):
 
 class TestLogin:
 
-    @AllureReporter.allure_step_logger('espo_pom_tests Login')
+    @AllureReporter.allure_step_logger('Logging in with valid credentials')
+    @allure.severity(allure.severity_level.CRITICAL)
+    @allure.description_html("<b>This test method is providing valid credentials for successful login.</b>")
+    @allure.title("Valid Login Test")
     @pytest.mark.parametrize("username,password,pagetitle", TestDataProvider().credentials('verifyLogin'))
     def test_login(self, login_page, username, password, pagetitle):
         login_page.login_to_espo(username, password)
         assert_equals(login_page.page_title(), pagetitle)
 
-    @AllureReporter.allure_step_logger('espo_pom_tests Invalid Login')
+    @AllureReporter.allure_step_logger('Logging in with invalid credentials')
+    @allure.severity(allure.severity_level.NORMAL)
+    @allure.description_html("<b>This test method is providing invalid credentials for unsuccessful login.</b>")
+    @allure.title("Invalid Login Test")
     @pytest.mark.parametrize("username,password", JsonTestProvider().credentials('invalidCredentials'))
     def test_invalid_login(self, login_page, username, password):
         login_page.login_to_espo(username, password)

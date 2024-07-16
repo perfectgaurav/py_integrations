@@ -1,0 +1,42 @@
+import pytest
+from Client.client_api.api.ApiUtil import ApiUtil
+from pytest_bdd import scenarios, given, when, then
+from Client.client_api.ApiClientImpl import ApiClientImpl
+from Core.utilities.validate import assert_not_null
+from Project_API.api_espo_keywords.AccountKeywords import AccountKeywords
+from Reporter.allure_reporter.allure_report import AllureReporter
+from Project_API.api_espo_keywords.model.Account import Account
+
+scenarios('../features/post_feature/post_test.feature')
+
+
+@pytest.fixture
+def context():
+    class Context:
+        pass
+
+    context = Context()
+    return context
+
+
+@given('I have initialized CreateAccountTest with account data')
+@AllureReporter.allure_step_logger('Initiated')
+def step_given_initialized(context):
+    context.api_client = ApiClientImpl()
+    context.account_keyword = AccountKeywords(context.api_client)
+    context.account_data = Account("Kaushik", "Kaushik@example.com", "+91 91899989878", "www.example.com")
+
+
+@when('I create an account')
+@AllureReporter.allure_step_logger("Create Account")
+def step_when_create_account(context):
+    context.created_account = ApiUtil.from_json(context.account_keyword.create_account(context.account_data))
+    context.account_id = context.created_account.get("id")
+    context.account_data.set_id(context.account_id)
+
+
+@then('the account should be created successfully')
+@AllureReporter.allure_step_logger("Verify Account Creation")
+def step_then_verify_account_creation(context):
+    assert_not_null(context.created_account)
+    context.account_keyword.delete_account(context.account_data)
