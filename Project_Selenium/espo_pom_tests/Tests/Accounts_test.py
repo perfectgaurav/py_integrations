@@ -5,7 +5,7 @@ from Reporter.allure_reporter.allure_report import AllureReporter
 from Project_Selenium.espo_pom_tests.Config.EspoConfigHolder import EspoConfigHolder
 from Project_Selenium.espo_data.JsonTestProvider import JsonTestProvider
 from Project_Selenium.espo_pageobjects.LoginPage import LoginPage
-from Project_Selenium.espo_pom_tests.EspoPOMTestBase import EspoPOMTestBase
+from Project_Selenium.espo_pom_tests.Tests.base.EspoPOMTestBase import EspoPOMTestBase
 
 
 @pytest.fixture(autouse=True)
