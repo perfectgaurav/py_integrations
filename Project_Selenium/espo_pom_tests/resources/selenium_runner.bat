@@ -17,6 +17,7 @@ if not exist "%REPORTS_DIR%" (
 
 REM Archive the Reports directory if it exists
 if exist "%ROOT_DIR%\Allure_Reports\allure-results" (
+    powershell.exe -Command "Add-Type -A 'System.IO.Compression.FileSystem'; [IO.Compression.ZipFile]::CreateFromDirectory('%ROOT_DIR%\Allure_Reports\allure-results', '%ARCHIVE_DIR%\%ARCHIVE_NAME%')"
     rmdir /S /Q "%ROOT_DIR%\Allure_Reports\allure-results"
 )
 
