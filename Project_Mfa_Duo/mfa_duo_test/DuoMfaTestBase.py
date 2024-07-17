@@ -3,7 +3,7 @@ from Client.client_selenium.SeleniumDriverFactory import SeleniumDriverFactory
 from Core.driver.api.DriverOptions import DriverOptions
 from Runner.TestCaseBase import TestCaseBase
 
-from Project_Mfa_Duo.mfa_duo_tests.config.configholder import configholder
+from Project_Mfa_Duo.mfa_duo_test.config.configholder import configholder
 from Core.utilities.validate import BaseValidator
 
 

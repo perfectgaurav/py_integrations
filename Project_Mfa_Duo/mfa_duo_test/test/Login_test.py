@@ -2,7 +2,7 @@ import pytest
 from Core.utilities.AssertUtil import *
 from Reporter.allure_reporter.allure_report import AllureReporter
 from Project_Mfa_Duo.mfa_duo_pageobjects.LoginPage import LoginPage
-from Project_Mfa_Duo.mfa_duo_tests.DuoMfaTestBase import DuoMfaTestBase
+from Project_Mfa_Duo.mfa_duo_test.DuoMfaTestBase import DuoMfaTestBase
 from Project_Mfa_Duo.Mfa_data.TestDataProvider import TestDataProvider
 
 

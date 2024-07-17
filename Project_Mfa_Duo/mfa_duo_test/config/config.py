@@ -7,7 +7,7 @@ class config:
         self.application_name = "Duo"
         self.email = "automationreposting@gmail.com"
         self.password = "Automation@123"
-        self.user_name = "Himanshu"
+        self.user_name = "Gaurav"
         self.encryption_key = "qwerty"
         self.numbers = ["503501", "57575791"]
 

@@ -16,16 +16,15 @@ if not exist "%REPORTS_DIR%" (
 )
 
 REM Archive the Reports directory if it exists
-if exist "%REPORTS_DIR%\Allure\allure-results" (
-    powershell.exe -Command "Add-Type -A 'System.IO.Compression.FileSystem'; [IO.Compression.ZipFile]::CreateFromDirectory('%REPORTS_DIR%\Allure\allure-results', '%ARCHIVE_DIR%\%ARCHIVE_NAME%')"
-    rmdir /S /Q "%REPORTS_DIR%\Allure\allure-results"
-)
+REM if exist "%ROOT_DIR%\Allure_Reports\allure-results" (
+REM    rmdir /S /Q "%ROOT_DIR%\Allure_Reports\allure-results")
 
 REM Change directory to the project root
 cd ../..
 
 REM Run pytest
-pytest mfa_duo_tests/test/Login_test.py  --alluredir=%REPORTS_DIR%\Allure\allure-results
+pytest -v  --alluredir=%ROOT_DIR%\Allure_Reports\allure-results
+
 
 REM Serve the allure results
-allure serve %REPORTS_DIR%\Allure\allure-results
+allure serve %ROOT_DIR%\Allure_Reports\allure-results --port 9999

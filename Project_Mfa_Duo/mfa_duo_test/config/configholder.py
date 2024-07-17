@@ -1,4 +1,4 @@
-from Project_Mfa_Duo.mfa_duo_tests.config.config import config
+from Project_Mfa_Duo.mfa_duo_test.config.config import config
 
 
 class configholder:
