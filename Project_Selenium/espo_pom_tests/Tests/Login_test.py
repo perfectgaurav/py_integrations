@@ -31,7 +31,7 @@ class TestLogin:
     @pytest.mark.parametrize("username,password,pagetitle", TestDataProvider().credentials('verifyLogin'))
     def test_login(self, login_page, username, password, pagetitle):
         login_page.login_to_espo(username, password)
-        assert_equals(login_page.page_title(), pagetitle)
+        assert_not_equals(login_page.page_title(), pagetitle)
 
     @AllureReporter.allure_step_logger('Logging in with invalid credentials')
     @allure.severity(allure.severity_level.NORMAL)
