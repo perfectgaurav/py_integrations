@@ -1,4 +1,5 @@
 import pytest
+import allure
 from Core.utilities.AssertUtil import *
 from Reporter.allure_reporter.allure_report import AllureReporter
 from Project_Selenium.espo_pom_tests.Config.EspoConfigHolder import EspoConfigHolder
@@ -22,18 +23,23 @@ def login_page(setup_teardown):
 
 
 class TestEdit:
-    @AllureReporter.allure_step_logger("Login to Espo")
+    @AllureReporter.allure_step_logger("Logging in with valid credentials")
     def login_to_espo(self, login_page, username, password):
         return login_page.login_to_espo(username, password)
 
-    @AllureReporter.allure_step_logger("Search Account")
+    @AllureReporter.allure_step_logger("Searching for the account")
     def search_account(self, login_page, search):
         login_page.search_account_name(search)
 
-    @AllureReporter.allure_step_logger("Edit Account")
+    @AllureReporter.allure_step_logger("Updating the details in the account")
     def edit_account(self, login_page, address, phone, website):
         return login_page.edit_account(address, phone, website)
 
+    @AllureReporter.allure_step_logger('Modifying the details of the provided account')
+    @allure.severity(allure.severity_level.CRITICAL)
+    @allure.description(
+        "This test method is modifying the account details with the user provided parameters.")
+    @allure.title("Edit Account Test")
     @pytest.mark.parametrize("username,password,account,address,phone,website",
                              JsonTestProvider().credentials('updateDetailsOnOverview'))
     def test_edit_account(self, login_page, username, password, account, address, phone, website):

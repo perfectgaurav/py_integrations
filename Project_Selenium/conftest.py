@@ -2,6 +2,7 @@ import datetime
 import allure
 import pytest
 from collections import defaultdict
+from Project_Selenium.espo_pom_tests.Config.EspoConfigHolder import EspoConfigHolder
 from Core.reporting.api.TestStatus import TestStatus
 from Core.utilities.ScreenshotUtility import ScreenshotUtility
 from Reporter.driven_reporter.create_report import *
@@ -147,6 +148,12 @@ def pytest_sessionfinish(session):
 
     email_report = EMailReporter()
     email_report.send_email(session, start_date, end_date)
+
+    env_properties_path = os.path.join(os.getcwd(), "environment.properties")
+    with open(env_properties_path, "w") as f:
+        f.write(f"URL: {EspoConfigHolder.get_instance().application_url}\n")
+        f.write(f"Browser: {EspoConfigHolder.get_instance().initiate_browser}\n")
+        f.write(f"Environment: {EspoConfigHolder.get_instance().environment}")
 
 
 def test_rail_report(report, screenshot_path):

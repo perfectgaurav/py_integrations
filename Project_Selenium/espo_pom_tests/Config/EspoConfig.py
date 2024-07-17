@@ -9,3 +9,4 @@ class EspoConfig:
         self.page_title = "EspoCRM"
         self.edit_test = 'Mona Mary'
         self.logs_directory = 'Logs'
+        self.environment = 'QA'
