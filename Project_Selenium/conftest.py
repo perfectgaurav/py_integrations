@@ -1,9 +1,14 @@
 import datetime
-import inspect
-import os
+import allure
 import pytest
 from collections import defaultdict
-from Core.utilities.file_reader import get_absolute_framework, get_absolute
+from Project_Selenium.espo_pom_tests.Config.EspoConfigHolder import EspoConfigHolder
+from Core.reporting.api.TestStatus import TestStatus
+from Core.utilities.ScreenshotUtility import ScreenshotUtility
+from Reporter.driven_reporter.create_report import *
+from Core.reporting.api.IReportManager import IReportManager
+from Core.reporting.api.TestReportLogger import TestReportLogger
+from Core.utilities.file_reader import get_absolute_framework
 from Reporter.driven_reporter.create_report import CreateReport
 from Reporter.driven_reporter.create_graph import CreateGraph
 from Reporter.email_reporter.email_reporter import EMailReporter
@@ -11,8 +16,7 @@ from Reporter.rally_reporter.rally_reporter import RallyReport
 from Reporter.slack_reporter.slack_reporter import SlackReport
 from Reporter.teams_reporter.teams_reporter import TeamsReport
 from Reporter.jira_reporter.jira_reporter import JiraReport
-
-from Project_Selenium.espo_pom_tests.Config.EspoConfigHolder import EspoConfigHolder
+from Reporter.testrail_reporter.testrail_reporter import TestRailReport
 
 # Dictionary to store test case durations grouped by test class
 test_durations_by_class = defaultdict(list)
@@ -43,8 +47,19 @@ def pytest_runtest_makereport(item, call):
         item.session.results[item.nodeid] = rep
     elif rep.when == 'call':
         item.session.results[item.nodeid] = rep
-        class_name = (rep.nodeid).split(":")[2]  # Get the name of the test class
+        # Get the name of the test class
+        class_name = rep.nodeid.split("::")[0].split('/')[-1].replace(".py", "")
         test_durations_by_class[class_name].append(round(rep.duration, 2))
+
+        # Set test status
+        test_status = TestStatus.parse_pytest_status(rep)
+        item.test_status = test_status
+
+
+# Fixture to provide test status
+@pytest.fixture
+def test_status(request):
+    return request.node.test_status
 
 
 # Fixture to summarize and report test results
@@ -62,35 +77,50 @@ def pytest_sessionstart(session):
     session.results = {}
 
 
+# Hook to print test status after each test
+def pytest_runtest_logreport(report):
+    report_path = os.path.join(os.environ.get("SystemDrive").upper(),
+                               f"\\Driven_Reports\\Reports\\Report_{time.strftime('%Y%m%d')}")
+    copy_directory(get_absolute_framework("Reporter\\driven_reporter\\template"), report_path)
+    if not os.path.exists(os.path.join(report_path, "script\\output.txt")):
+        file = open(os.path.join(report_path, "script\\output.txt"), 'w')
+        remove_duplicates_from_file(file)
+    create_js_data(os.path.join(report_path, "script\\output.txt"), os.path.join(report_path, "script\\output.js"))
+    if report.when == 'call':
+        screenshot_name = (report.nodeid.split('::')[-1])
+        if '[' in screenshot_name:
+            screenshot_name = screenshot_name.split('[')[0]
+        screenshot_path = ScreenshotUtility(f"{screenshot_name}_{report.outcome}").capture_screenshot()
+
+        # Initialization and implementation of test rail report
+        test_rail_report(report, screenshot_path)
+        class_name = report.nodeid.split("::")[0].split('/')[-1].replace(".py", "")
+        if report.nodeid.count('::') == 2:
+            test_name = report.nodeid.split("::")[2]
+        else:
+            test_name = report.nodeid.split("::")[1]
+        if "[" in test_name:
+            test_name = test_name.split('[')[0]
+        write_to_text_file(os.path.join(os.environ.get("SystemDrive").upper(),
+                                        f"\\Driven_Reports\\Reports\\Report_{time.strftime('%Y%m%d')}",
+                                        "script\\output.txt"),
+                           class_name + '.' + test_name + '.' + report.outcome + '.' + str(
+                               TestReportLogger(IReportManager).description_for_test_steps()).replace("'", '').strip(
+                               '[').strip(']'))
+
+
+# Pytest fixture to reset _test_steps before each test
+@pytest.fixture(autouse=True)
+def reset_test_steps_fixture():
+    TestReportLogger().reset_test_steps()
+
+
 # Function to finalize the test session and generate reports
 def pytest_sessionfinish(session):
     start_date = session.start_date
     end_date = datetime.datetime.now()
     execution_time = end_date - start_date
-    customized_report.create_report_output(session, execution_time, test_durations_by_class)
-
-    caller_frame = inspect.stack()[1]
-    # Extract the file path from the frame
-    caller_file_path = caller_frame[1]
-    project_path = caller_file_path
-
-    logs_path = get_absolute(relative_path=EspoConfigHolder.get_instance().logs_directory, project_path=project_path)
-
-    def read_log_file(logs_directory):
-        log_files = sorted(os.listdir(logs_directory))
-        latest_log_file = os.path.join(logs_directory, log_files[-1])
-        with open(latest_log_file, 'r') as file:
-            log_content = file.read()
-        return log_content
-
-    html_path = get_absolute_framework('Core\\utilities\\html_attachment\\logs.html')
-    with open(html_path, 'r') as html_open:
-        html_text = "".join(line.strip() for line in html_open)
-
-    logs = read_log_file(logs_path).replace('\n', '<br>')
-    code_replace = html_text.replace("{LOGS}", logs)
-
-    customized_report.attach(code_replace, 'Logs', type_attachment="HTML")
+    customized_report.create_report_output(execution_time, test_durations_by_class)
 
     # Create and send reports to Driven Report, Teams, Slack, and Email
     driven_report = CreateGraph()
@@ -105,8 +135,18 @@ def pytest_sessionfinish(session):
     email_report = EMailReporter()
     email_report.send_email(session, start_date, end_date)
 
-    jira_report = JiraReport()
-    jira_report.create_jira_issue(collect_failed_test_results(session.results))
+    env_properties_path = os.path.join(os.getcwd(), "environment.properties")
+    with open(env_properties_path, "w") as f:
+        f.write(f"URL: {EspoConfigHolder.get_instance().application_url}\n")
+        f.write(f"Browser: {EspoConfigHolder.get_instance().initiate_browser}\n")
+        f.write(f"Environment: {EspoConfigHolder.get_instance().environment}")
+
+
+def test_rail_report(report, screenshot_path):
+    testrail_report = TestRailReport()
+    testrail_report.add_test_run()
+    testrail_report.log_test_result(report, TestReportLogger(IReportManager).description_for_test_steps(),
+                                    screenshot_path)
 
 
 # Function to summarize the test results and attach them to Allure report
