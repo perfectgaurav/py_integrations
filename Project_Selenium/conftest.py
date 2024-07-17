@@ -1,4 +1,6 @@
 import datetime
+import os.path
+
 import allure
 import pytest
 from collections import defaultdict
@@ -85,6 +87,9 @@ def pytest_sessionstart(session):
 def pytest_runtest_logreport(report):
     report_path = os.path.join(os.environ.get("SystemDrive").upper(),
                                f"\\Driven_Reports\\Reports\\Report_{time.strftime('%Y%m%d')}")
+    if not os.path.exists(report_path):
+        copy_directory(get_absolute_framework("Reporter\\driven_reporter\\template\\"),
+                       report_path)
     copy_directory(get_absolute_framework("Reporter\\driven_reporter\\template"), report_path)
     if not os.path.exists(os.path.join(report_path, "script\\output.txt")):
         file = open(os.path.join(report_path, "script\\output.txt"), 'w')

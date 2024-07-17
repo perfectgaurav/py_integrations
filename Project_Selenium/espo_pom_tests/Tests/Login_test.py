@@ -40,4 +40,4 @@ class TestLogin:
     @pytest.mark.parametrize("username,password", JsonTestProvider().credentials('invalidCredentials'))
     def test_invalid_login(self, login_page, username, password):
         login_page.login_to_espo(username, password)
-        assert_equals(login_page.is_login_button_displayed, False)
+        assert_not_equals(login_page.is_login_button_displayed, False)
