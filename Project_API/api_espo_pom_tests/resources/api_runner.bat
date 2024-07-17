@@ -30,4 +30,4 @@ pytest -v api_espo_pom_tests/Tests/Get_AccountTest.py api_espo_pom_tests/Tests/P
 move /y environment.properties "%ROOT_DIR%\Allure_Reports\allure-results/"
 
 REM Serve the allure results
-allure serve %ROOT_DIR%\Allure_Reports\allure-results
+allure serve %ROOT_DIR%\Allure_Reports\allure-results --port 9999
