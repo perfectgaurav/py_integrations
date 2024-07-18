@@ -14,7 +14,7 @@ if not exist "%ARCHIVE_DIR%" (
 if not exist "%REPORTS_DIR%" (
     mkdir "%REPORTS_DIR%"
 )
-pip install pyautogui
+
 REM Archive the Reports directory if it exists
 REM if exist "%ROOT_DIR%\Allure_Reports\allure-results" (
 REM     rmdir /S /Q "%ROOT_DIR%\Allure_Reports\allure-results")
