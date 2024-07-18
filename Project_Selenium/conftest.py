@@ -17,6 +17,17 @@ from Reporter.slack_reporter.slack_reporter import SlackReport
 from Reporter.teams_reporter.teams_reporter import TeamsReport
 from Reporter.jira_reporter.jira_reporter import JiraReport
 from Reporter.testrail_reporter.testrail_reporter import TestRailReport
+from Reporter.allure_reporter.allure_report import AllureReporter
+
+@pytest.fixture()
+def screenshot_on_finish(request):
+    yield
+    item = request.node
+    test_name = item.name
+    if item.rep_call.passed or item.rep_call.failed:
+        driver = request.node.funcargs.get('login_page').web_driver
+        allure.attach(driver.get_screenshot_as_png(), name=test_name, attachment_type=allure.attachment_type.PNG)
+
 
 # Dictionary to store test case durations grouped by test class
 test_durations_by_class = defaultdict(list)
@@ -87,10 +98,13 @@ def pytest_runtest_logreport(report):
         remove_duplicates_from_file(file)
     create_js_data(os.path.join(report_path, "script\\output.txt"), os.path.join(report_path, "script\\output.js"))
     if report.when == 'call':
-        screenshot_name = (report.nodeid.split('::')[-1])
+        if report.outcome == "failed":
+            screenshot_name = (report.nodeid.split('::')[-1])
         if '[' in screenshot_name:
             screenshot_name = screenshot_name.split('[')[0]
         screenshot_path = ScreenshotUtility(f"{screenshot_name}_{report.outcome}").capture_screenshot()
+        AllureReporter.attach_screenshot(screenshot_name, screenshot_path)
+
 
         # Initialization and implementation of test rail report
         test_rail_report(report, screenshot_path)
