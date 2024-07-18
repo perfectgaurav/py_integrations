@@ -2,7 +2,6 @@ import datetime
 import allure
 import pytest
 from collections import defaultdict
-from Project_Selenium.espo_pom_tests.Config.EspoConfigHolder import EspoConfigHolder
 from Core.reporting.api.TestStatus import TestStatus
 from Core.utilities.ScreenshotUtility import ScreenshotUtility
 from Reporter.driven_reporter.create_report import *
