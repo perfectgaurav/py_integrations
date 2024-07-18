@@ -1,0 +1,11 @@
+{
+  "verifyLogin": [
+    {
+      "Username": "automationreposting@gmail.com",
+      "Password": "Automation@123",
+      "PageTitle": "Protect an Application - Applications - Demo - Duo",
+      "app_username": "Himanshu",
+      "encryption_key": "qwerty"
+    }
+  ]
+}
