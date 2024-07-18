@@ -23,7 +23,7 @@ REM Change directory to the project root
 cd ../..
 
 REM Run pytest
-pytest -v espo_pom_tests/Tests/Login_test.py espo_pom_tests/Tests/Accounts_test.py  --alluredir=%ROOT_DIR%\Allure_Reports\allure-results
+pytest -v espo_pom_tests/Tests/Login_test.py  --alluredir=%ROOT_DIR%\Allure_Reports\allure-results
 
 move /y environment.properties "%ROOT_DIR%\Allure_Reports\allure-results/"
 

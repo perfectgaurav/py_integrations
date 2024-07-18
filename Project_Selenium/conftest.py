@@ -20,6 +20,7 @@ from Reporter.teams_reporter.teams_reporter import TeamsReport
 from Reporter.jira_reporter.jira_reporter import JiraReport
 from Reporter.testrail_reporter.testrail_reporter import TestRailReport
 
+from Project_Selenium.espo_pom_tests.Config.EspoConfigHolder import EspoConfigHolder
 
 # Dictionary to store test case durations grouped by test class
 test_durations_by_class = defaultdict(list)
