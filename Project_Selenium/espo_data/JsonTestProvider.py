@@ -7,7 +7,7 @@ from Core.utilities.validate import BaseValidator
 class JsonTestProvider(BaseValidator):
     USER_DIRECTORY = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     FILE_NAME = "JsonDataFile.json"
-    DATA_FILE = os.path.join(USER_DIRECTORY, 'espo_data', FILE_NAME)
+    DATA_FILE = os.path.join(USER_DIRECTORY, 'Mfa_data', FILE_NAME)
 
     def credentials(self, method_name):
         data = None
