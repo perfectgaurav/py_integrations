@@ -197,7 +197,40 @@ def summarize_result(results):
     customized_report.attach(summary_report, name=test_case_name, type_attachment="HTML")
 
     jira_report = JiraReport()
-    jira_report.create_jira_issue(results)
+    jira_report.create_jira_issue(extract_failed_test_results(results))
 
     rally_report = RallyReport()
     rally_report.create_rally_issue(results)
+
+
+def extract_failed_test_results(request):
+    failed_results = {
+        'test_results': []
+    }
+    nodeid = request.node.nodeid
+    rep = request.node.rep_call
+    if rep.failed:
+        failed_results['test_results'].append({
+            'expected': rep.longreprtext,  # Example of what you might want to include
+            'actual': str(rep.outcome),
+            'reason': rep.longreprtext,
+            'failed': True,
+            'head_line': nodeid.split('::')[-1]  # Use the test name as the headline
+        })
+    return failed_results
+
+
+def collect_failed_test_results(session_results):
+    failed_results = {}
+    for nodeid, rep in session_results.items():
+        if rep.when == 'call' and rep.failed:
+            failed_results[nodeid] = {
+                'test_results': [{
+                    'expected': rep.longreprtext,  # Example of what you might want to include
+                    'actual': str(rep.outcome),
+                    'reason': rep.longreprtext,
+                    'failed': True,
+                    'head_line': nodeid.split('::')[-1]  # Use the test name as the headline
+                }]
+            }
+    return failed_results
