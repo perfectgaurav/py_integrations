@@ -16,10 +16,8 @@ if not exist "%REPORTS_DIR%" (
 )
 
 REM Archive the Reports directory if it exists
-if exist "%ROOT_DIR%\Allure_Reports\allure-results" (
-    powershell.exe -Command "Add-Type -A 'System.IO.Compression.FileSystem'; [IO.Compression.ZipFile]::CreateFromDirectory('%ROOT_DIR%\Allure_Reports\allure-results', '%ARCHIVE_DIR%\%ARCHIVE_NAME%')"
-    rmdir /S /Q "%ROOT_DIR%\Allure_Reports\allure-results"
-)
+REM if exist "%ROOT_DIR%\Allure_Reports\allure-results" (
+REM    rmdir /S /Q "%ROOT_DIR%\Allure_Reports\allure-results")
 
 REM Change directory to the project root
 cd ../..
@@ -30,4 +28,4 @@ pytest -v api_espo_pom_tests/Tests/Get_AccountTest.py api_espo_pom_tests/Tests/P
 move /y environment.properties "%ROOT_DIR%\Allure_Reports\allure-results/"
 
 REM Serve the allure results
-allure serve %ROOT_DIR%\Allure_Reports\allure-results
+allure serve %ROOT_DIR%\Allure_Reports\allure-results --port 9999

@@ -2,7 +2,6 @@
 Logs/
 Project_Selenium/pytest.log
 pytest.log/
-__init__.py
 
 # Byte-compiled / optimized Python files
 __pycache__/

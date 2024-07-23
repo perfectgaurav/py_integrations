@@ -17,15 +17,18 @@ def context():
     return context
 
 
+AllureReport = AllureReporter()
+
+
 @given('I have initialized GetAccountsTest')
-@AllureReporter.allure_step_logger('Initiated')
+@AllureReport.allure_step_logger('Initiated')
 def step_given_initialized(context):
     context.api_client = ApiClientImpl()
     context.account_keyword = AccountKeywords(context.api_client)
 
 
 @then('I retrieve all accounts')
-@AllureReporter.allure_step_logger('All Accounts')
+@AllureReport.allure_step_logger('All Accounts')
 def step_then_retrieve_accounts(context):
     accounts = context.account_keyword.get_all_accounts()
     assert_not_null(accounts)

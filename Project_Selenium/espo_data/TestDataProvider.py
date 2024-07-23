@@ -6,7 +6,7 @@ from Core.utilities.validate import BaseValidator
 class TestDataProvider(CSVutil, BaseValidator):
     USER_DIRECTORY = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     FILE_NAME = "CsvPomData.csv"
-    DATA_FILE = os.path.join(USER_DIRECTORY, 'Mfa_data', FILE_NAME)
+    DATA_FILE = os.path.join(USER_DIRECTORY, 'espo_data', FILE_NAME)
 
     def credentials(self, method_name):
         data = None

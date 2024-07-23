@@ -25,8 +25,11 @@ def step_given_initialized(context):
     context.account_keyword = AccountKeywords(context.api_client)
 
 
+AllureReport = AllureReporter()
+
+
 @when('I create an account for editing')
-@AllureReporter.allure_step_logger('Creating an Account')
+@AllureReport.allure_step_logger('Creating an Account')
 def step_when_create_account(context):
     context.account_data = Account("Gaurav", "Gaurav@example.com", "+91 91899989878", "www.example.com")
     context.created_account = ApiUtil.from_json(context.account_keyword.create_account(context.account_data))
@@ -35,7 +38,7 @@ def step_when_create_account(context):
 
 
 @when(parsers.parse('I edit the account with updated name "{account_name}"'))
-@AllureReporter.allure_step_logger('Editing the Account')
+@AllureReport.allure_step_logger('Editing the Account')
 def step_when_edit_account(context, account_name):
     context.account_data.set_name(account_name)
     context.edit_response = context.account_keyword.edit_account(context.account_data)
@@ -43,7 +46,7 @@ def step_when_edit_account(context, account_name):
 
 
 @then(parsers.parse('the account should be updated successfully with name "{account_name}"'))
-@AllureReporter.allure_step_logger('Verify Account Update')
+@AllureReport.allure_step_logger('Verify Account Update')
 def step_then_verify_account_update(context, account_name):
     assert_equals(context.updated_account['name'], account_name, "Failed to update account name.")
     context.account_keyword.delete_account(context.account_data)

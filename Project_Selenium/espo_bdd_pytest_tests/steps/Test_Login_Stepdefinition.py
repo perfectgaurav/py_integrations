@@ -33,28 +33,31 @@ def login_page(context):
     pass
 
 
-@AllureReporter.allure_step_logger('Inserting valid credentials')
+AllureReport = AllureReporter()
+
+
+@AllureReport.allure_step_logger('Inserting valid credentials')
 @when(parsers.parse('I log in with username "{username}" and password "{password}"'))
 def login(context):
     context.login_page.login_to_espo(EspoConfigHolder.get_instance().username,
                                      EspoConfigHolder.get_instance().password)
 
 
-@AllureReporter.allure_step_logger('Checking for successful login')
+@AllureReport.allure_step_logger('Checking for successful login')
 @then('I should be logged in successfully')
 def check_login(context):
     assert_equals(context.login_page.page_title(), EspoConfigHolder.get_instance().page_title)
     context.base.after_method()
 
 
-@AllureReporter.allure_step_logger('Inserting invalid credentials')
+@AllureReport.allure_step_logger('Inserting invalid credentials')
 @when(parsers.parse('I log in with username "{invalid_username}" and password "{invalid_password}"'))
 def invalid_credentials(context):
     context.login_page.login_to_espo(EspoConfigHolder.get_instance().username,
                                      EspoConfigHolder.get_instance().invalid_password)
 
 
-@AllureReporter.allure_step_logger('Checking for unsuccessful login')
+@AllureReport.allure_step_logger('Checking for unsuccessful login')
 @then('I should not be logged in')
 def check_invalid_login(context):
     assert_not_equals(context.login_page.is_login_button_displayed, EspoConfigHolder.get_instance().page_title)

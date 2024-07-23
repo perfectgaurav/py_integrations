@@ -16,6 +16,9 @@ def setup_teardown():
     base.after_method()
 
 
+AllureReport = AllureReporter()
+
+
 @pytest.fixture(autouse=True)
 def login_page(setup_teardown):
     login_page = LoginPage(setup_teardown.selenium_abstract_driver)
@@ -23,19 +26,19 @@ def login_page(setup_teardown):
 
 
 class TestEdit:
-    @AllureReporter.allure_step_logger("Logging in with valid credentials")
+    @AllureReport.allure_step_logger("Logging in with valid credentials")
     def login_to_espo(self, login_page, username, password):
         return login_page.login_to_espo(username, password)
 
-    @AllureReporter.allure_step_logger("Searching for the account")
+    @AllureReport.allure_step_logger("Searching for the account")
     def search_account(self, login_page, search):
         login_page.search_account_name(search)
 
-    @AllureReporter.allure_step_logger("Updating the details in the account")
+    @AllureReport.allure_step_logger("Updating the details in the account")
     def edit_account(self, login_page, address, phone, website):
         return login_page.edit_account(address, phone, website)
 
-    @AllureReporter.allure_step_logger('Modifying the details of the provided account')
+    @AllureReport.allure_step_logger('Modifying the details of the provided account')
     @allure.severity(allure.severity_level.CRITICAL)
     @allure.description(
         "This test method is modifying the account details with the user provided parameters.")

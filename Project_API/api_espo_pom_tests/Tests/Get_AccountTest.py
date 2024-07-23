@@ -18,8 +18,11 @@ def accounts_page(setup_teardown):
     return account_keywords
 
 
+AllureReport = AllureReporter()
+
+
 class TestGetAccounts:
     @allure.severity(allure.severity_level.MINOR)
-    @AllureReporter.allure_step_logger("Retrieving all accounts")
+    @AllureReport.allure_step_logger("Retrieving all accounts")
     def test_get_all_accounts(self, accounts_page):
         assert_not_null(accounts_page.get_all_accounts())
