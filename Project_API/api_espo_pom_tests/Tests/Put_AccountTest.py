@@ -24,19 +24,22 @@ def account_keywords(setup_teardown):
     return AccountKeywords(setup_teardown.api_client)
 
 
-@AllureReporter.allure_step_logger("Creating an account")
+AllureReport = AllureReporter()
+
+
+@AllureReport.allure_step_logger("Creating an account")
 def account_creation(account_keywords, account_data):
     return account_keywords.create_account(account_data)
 
 
-@AllureReporter.allure_step_logger("Setting id of the newly created account")
+@AllureReport.allure_step_logger("Setting id of the newly created account")
 def set_account_id(account_data, response):
     created_account = ApiUtil.from_json(response)
     account_id = created_account.get("id")
     account_data.set_id(account_id)
 
 
-@AllureReporter.allure_step_logger("Editing the account details")
+@AllureReport.allure_step_logger("Editing the account details")
 def edit_account(account_keywords, account_data, updated_name):
     account_data.set_name(updated_name)
     edit_response = account_keywords.edit_account(account_data)
@@ -45,14 +48,14 @@ def edit_account(account_keywords, account_data, updated_name):
     return updated_account
 
 
-@AllureReporter.allure_step_logger("Deleting the account")
+@AllureReport.allure_step_logger("Deleting the account")
 def account_deletion(account_keywords, account_data):
     return account_keywords.delete_account(account_data).get_status_code()
 
 
 class TestPutAccount:
     @allure.severity(allure.severity_level.NORMAL)
-    @AllureReporter.allure_step_logger("Test: Modifying details of the account")
+    @AllureReport.allure_step_logger("Test: Modifying details of the account")
     def test_put_account(self, account_keywords, account_data):
         response = account_creation(account_keywords, account_data)
         set_account_id(account_data, response)

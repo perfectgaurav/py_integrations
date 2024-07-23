@@ -16,10 +16,9 @@ if not exist "%REPORTS_DIR%" (
 )
 
 REM Archive the Reports directory if it exists
-if exist "%REPORTS_DIR%\Allure\allure-results" (
-    powershell.exe -Command "Add-Type -A 'System.IO.Compression.FileSystem'; [IO.Compression.ZipFile]::CreateFromDirectory('%REPORTS_DIR%\Allure\allure-results', '%ARCHIVE_DIR%\%ARCHIVE_NAME%')"
-    rmdir /S /Q "%REPORTS_DIR%\Allure\allure-results"
-)
+REM if exist "%REPORTS_DIR%\Allure\allure-results" (
+REM     powershell.exe -Command "Add-Type -A 'System.IO.Compression.FileSystem'; [IO.Compression.ZipFile]::CreateFromDirectory('%REPORTS_DIR%\Allure\allure-results', '%ARCHIVE_DIR%\%ARCHIVE_NAME%')"
+REM     rmdir /S /Q "%REPORTS_DIR%\Allure\allure-results")
 
 cd ..
 
@@ -28,4 +27,4 @@ behave request_espo_bdd_behave_tests/features/get_feature/get_request.feature -f
 
 
 REM Serve the Allure report on the local server
-REM allure serve %REPORTS_DIR%\Allure\allure-results
+allure serve %REPORTS_DIR%\Allure\allure-results

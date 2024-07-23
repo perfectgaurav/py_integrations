@@ -99,7 +99,7 @@ def pytest_runtest_logreport(report):
             if '[' in screenshot_name:
                 screenshot_name = screenshot_name.split('[')[0]
             screenshot_path = ScreenshotUtility(f"{screenshot_name}_{report.outcome}").capture_screenshot()
-            AllureReporter.attach_screenshot(screenshot_name, screenshot_path)
+            AllureReporter().attach_screenshot(screenshot_name, screenshot_path)
             # Initialization and implementation of test rail report
             test_rail_report(report, screenshot_path)
 

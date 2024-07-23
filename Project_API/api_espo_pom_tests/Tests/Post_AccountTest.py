@@ -24,24 +24,27 @@ def account_keywords(setup_teardown):
     return AccountKeywords(setup_teardown.api_client)
 
 
-@AllureReporter.allure_step_logger("Creating an account")
+AllureReport = AllureReporter()
+
+
+@AllureReport.allure_step_logger("Creating an account")
 def account_creation(account_keywords, account_data):
     return account_keywords.create_account(account_data)
 
 
-@AllureReporter.allure_step_logger("Setting id of the newly created account")
+@AllureReport.allure_step_logger("Setting id of the newly created account")
 def set_account_id(account_data, account_id):
     return account_data.set_id(account_id)
 
 
-@AllureReporter.allure_step_logger("Deleting the account")
+@AllureReport.allure_step_logger("Deleting the account")
 def account_deletion(account_keywords, account_data):
     return account_keywords.delete_account(account_data).get_status_code()
 
 
 class TestPostAccount:
     @allure.severity(allure.severity_level.CRITICAL)
-    @AllureReporter.allure_step_logger("Test: Creation of a new Account")
+    @AllureReport.allure_step_logger("Test: Creation of a new Account")
     def test_post_account(self, account_keywords, account_data):
         response = account_creation(account_keywords, account_data)
         created_account = ApiUtil.from_json(response)

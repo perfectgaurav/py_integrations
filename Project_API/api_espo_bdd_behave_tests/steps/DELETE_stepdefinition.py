@@ -13,7 +13,10 @@ def step_given_initialized(context):
     context.account_keywords = AccountKeywords(context.api_client)
 
 
-@AllureReporter.allure_step_logger('Creating an Account')
+AllureReport = AllureReporter()
+
+
+@AllureReport.allure_step_logger('Creating an Account')
 @when('I create an account for deletion')
 def step_when_create_account(context):
     context.account_data = Account("Gaurav", "initial@example.com", "+91 91899989878", "www.example.com")
@@ -22,13 +25,13 @@ def step_when_create_account(context):
     context.account_data.set_id(context.account_id)
 
 
-@AllureReporter.allure_step_logger('Deleting the Account')
+@AllureReport.allure_step_logger('Deleting the Account')
 @when('I delete the account')
 def step_when_delete_account(context):
     context.deletion_status_code = context.account_keywords.delete_account(context.account_data).get_status_code()
 
 
-@AllureReporter.allure_step_logger('Verify Account Deletion')
+@AllureReport.allure_step_logger('Verify Account Deletion')
 @then('the account should be deleted successfully')
 def step_then_verify_account_deletion(context):
     assert_equals(context.deletion_status_code, 200, "Failed to delete account.")

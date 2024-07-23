@@ -19,8 +19,11 @@ def context():
     return context
 
 
+AllureReport = AllureReporter()
+
+
 @given('I have initialized CreateAccountTest with account data')
-@AllureReporter.allure_step_logger('Initiated')
+@AllureReport.allure_step_logger('Initiated')
 def step_given_initialized(context):
     context.api_client = ApiClientImpl()
     context.account_keyword = AccountKeywords(context.api_client)
@@ -28,7 +31,7 @@ def step_given_initialized(context):
 
 
 @when('I create an account')
-@AllureReporter.allure_step_logger("Create Account")
+@AllureReport.allure_step_logger("Create Account")
 def step_when_create_account(context):
     context.created_account = ApiUtil.from_json(context.account_keyword.create_account(context.account_data))
     context.account_id = context.created_account.get("id")
@@ -36,7 +39,7 @@ def step_when_create_account(context):
 
 
 @then('the account should be created successfully')
-@AllureReporter.allure_step_logger("Verify Account Creation")
+@AllureReport.allure_step_logger("Verify Account Creation")
 def step_then_verify_account_creation(context):
     assert_not_null(context.created_account)
     context.account_keyword.delete_account(context.account_data)

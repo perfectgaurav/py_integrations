@@ -13,27 +13,30 @@ def login_page(context):
     context.login_page = LoginPage(context.base.selenium_abstract_driver)
 
 
-@AllureReporter.allure_step_logger('Inserting Username and Password')
+AllureReport = AllureReporter()
+
+
+@AllureReport.allure_step_logger('Inserting Username and Password')
 @when('I log in with username "username" and password "password"')
 def login(context):
     context.login_page.login_to_espo(EspoConfigHolder.get_instance().username, EspoConfigHolder.get_instance().password)
 
 
-@AllureReporter.allure_step_logger('Check successful login')
+@AllureReport.allure_step_logger('Check successful login')
 @then('I should be logged in successfully')
 def check_login(context):
     assert_equals(context.login_page.page_title(), EspoConfigHolder.get_instance().page_title)
     context.base.after_method()
 
 
-@AllureReporter.allure_step_logger('Inserting username and invalid password')
+@AllureReport.allure_step_logger('Inserting username and invalid password')
 @when('I log in with username "invalid_username" and password "invalid_password"')
 def invalid_credentials(context):
     context.login_page.login_to_espo(EspoConfigHolder.get_instance().username,
                                      EspoConfigHolder.get_instance().invalid_password)
 
 
-@AllureReporter.allure_step_logger('Check unsuccessful login')
+@AllureReport.allure_step_logger('Check unsuccessful login')
 @then('I should not be logged in')
 def check_invalid_login(context):
     assert_not_equals(context.login_page.page_title(), EspoConfigHolder.get_instance().page_title)
