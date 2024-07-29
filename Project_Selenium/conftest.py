@@ -1,6 +1,4 @@
 import datetime
-import os.path
-
 import allure
 import pytest
 from collections import defaultdict
@@ -19,11 +17,20 @@ from Reporter.slack_reporter.slack_reporter import SlackReport
 from Reporter.teams_reporter.teams_reporter import TeamsReport
 from Reporter.jira_reporter.jira_reporter import JiraReport
 from Reporter.testrail_reporter.testrail_reporter import TestRailReport
+from Reporter.xray_cloud_reporter.listeners.XrayCloudListeners import XrayCloudListener
 
 from Project_Selenium.espo_pom_tests.Config.EspoConfigHolder import EspoConfigHolder
 
 # Dictionary to store test case durations grouped by test class
 test_durations_by_class = defaultdict(list)
+listener = XrayCloudListener()
+
+
+# ----Initialize Xray Reporter-------
+@pytest.fixture(scope="session", autouse=True)
+def setup_xray_reporter():
+    listener.generate_token()
+    listener.create_test_execution()
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -85,21 +92,24 @@ def pytest_sessionstart(session):
 def pytest_runtest_logreport(report):
     report_path = os.path.join(os.environ.get("SystemDrive").upper(),
                                f"\\Driven_Reports\\Reports\\Report_{time.strftime('%Y%m%d')}")
-    if not os.path.exists(report_path):
-        copy_directory(get_absolute_framework("Reporter\\driven_reporter\\template\\"),
-                       report_path)
     copy_directory(get_absolute_framework("Reporter\\driven_reporter\\template"), report_path)
     if not os.path.exists(os.path.join(report_path, "script\\output.txt")):
         file = open(os.path.join(report_path, "script\\output.txt"), 'w')
         remove_duplicates_from_file(file)
     create_js_data(os.path.join(report_path, "script\\output.txt"), os.path.join(report_path, "script\\output.js"))
     if report.when == 'call':
+        # ----attaching test steps in xray------
+        listener.attach_test_to_test_execution(report.nodeid.split('::')[-1])
+        # ----updating test steps in xray-------
+        listener.update_test_with_status(method_steps, report.outcome)
         if report.outcome == "failed":
             screenshot_name = (report.nodeid.split('::')[-1])
             if '[' in screenshot_name:
                 screenshot_name = screenshot_name.split('[')[0]
             screenshot_path = ScreenshotUtility(f"{screenshot_name}_{report.outcome}").capture_screenshot()
-            AllureReporter().attach_screenshot(screenshot_name, screenshot_path)
+            AllureReporter.attach_screenshot(screenshot_name, screenshot_path)
+            # -----attaching screenshot to failed test in xray-------
+            listener.update_attachment(screenshot_name, screenshot_path)
             # Initialization and implementation of test rail report
             test_rail_report(report, screenshot_path)
 
@@ -114,7 +124,7 @@ def pytest_runtest_logreport(report):
                                         f"\\Driven_Reports\\Reports\\Report_{time.strftime('%Y%m%d')}",
                                         "script\\output.txt"),
                            class_name + '.' + test_name + '.' + report.outcome + '.' + str(
-                               TestReportLogger(IReportManager).description_for_test_steps()).replace("'", '').strip(
+                               method_steps).replace("'", '').strip(
                                '[').strip(']'))
 
 
