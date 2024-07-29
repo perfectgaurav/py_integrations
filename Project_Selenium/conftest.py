@@ -1,21 +1,19 @@
 import datetime
-import allure
-import pytest
 from collections import defaultdict
+import pytest
+from Core.reporting.api.IReportManager import IReportManager
+from Core.reporting.api.TestReportLogger import TestReportLogger
 from Core.reporting.api.TestStatus import TestStatus
 from Core.utilities.ScreenshotUtility import ScreenshotUtility
 from Reporter.allure_reporter.allure_report import AllureReporter
-from Reporter.driven_reporter.create_report import *
-from Core.reporting.api.IReportManager import IReportManager
-from Core.reporting.api.TestReportLogger import TestReportLogger
-from Core.utilities.file_reader import get_absolute_framework
-from Reporter.driven_reporter.create_report import CreateReport
 from Reporter.driven_reporter.create_graph import CreateGraph
+from Reporter.driven_reporter.create_report import *
+from Reporter.driven_reporter.create_report import CreateReport
 from Reporter.email_reporter.email_reporter import EMailReporter
+from Reporter.jira_reporter.jira_reporter import JiraReport
 from Reporter.rally_reporter.rally_reporter import RallyReport
 from Reporter.slack_reporter.slack_reporter import SlackReport
 from Reporter.teams_reporter.teams_reporter import TeamsReport
-from Reporter.jira_reporter.jira_reporter import JiraReport
 from Reporter.testrail_reporter.testrail_reporter import TestRailReport
 from Reporter.xray_cloud_reporter.listeners.XrayCloudListeners import XrayCloudListener
 
@@ -90,6 +88,7 @@ def pytest_sessionstart(session):
 
 # Hook to print test status after each test
 def pytest_runtest_logreport(report):
+    method_steps = TestReportLogger(IReportManager).description_for_test_steps()
     report_path = os.path.join(os.environ.get("SystemDrive").upper(),
                                f"\\Driven_Reports\\Reports\\Report_{time.strftime('%Y%m%d')}")
     copy_directory(get_absolute_framework("Reporter\\driven_reporter\\template"), report_path)
