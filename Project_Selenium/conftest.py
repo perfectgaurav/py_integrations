@@ -91,7 +91,11 @@ def pytest_runtest_logreport(report):
     method_steps = TestReportLogger(IReportManager).description_for_test_steps()
     report_path = os.path.join(os.environ.get("SystemDrive").upper(),
                                f"\\Driven_Reports\\Reports\\Report_{time.strftime('%Y%m%d')}")
+    if not os.path.exists(report_path):
+        copy_directory(get_absolute_framework("Reporter\\driven_reporter\\template\\"),
+                       report_path)
     copy_directory(get_absolute_framework("Reporter\\driven_reporter\\template"), report_path)
+
     if not os.path.exists(os.path.join(report_path, "script\\output.txt")):
         file = open(os.path.join(report_path, "script\\output.txt"), 'w')
         remove_duplicates_from_file(file)
@@ -106,7 +110,7 @@ def pytest_runtest_logreport(report):
             if '[' in screenshot_name:
                 screenshot_name = screenshot_name.split('[')[0]
             screenshot_path = ScreenshotUtility(f"{screenshot_name}_{report.outcome}").capture_screenshot()
-            AllureReporter.attach_screenshot(screenshot_name, screenshot_path)
+            AllureReporter().attach_screenshot(screenshot_name, screenshot_path)
             # -----attaching screenshot to failed test in xray-------
             listener.update_attachment(screenshot_name, screenshot_path)
             # Initialization and implementation of test rail report

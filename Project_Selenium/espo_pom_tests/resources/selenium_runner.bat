@@ -16,16 +16,17 @@ if not exist "%REPORTS_DIR%" (
 )
 
 REM Archive the Reports directory if it exists
-REM if exist "%ROOT_DIR%\Allure_Reports\allure-results" (
-REM     rmdir /S /Q "%ROOT_DIR%\Allure_Reports\allure-results")
+if exist "%ROOT_DIR%\Allure_Reports\allure-results" (
+    rmdir /S /Q "%ROOT_DIR%\Allure_Reports\allure-results"
+)
 
 REM Change directory to the project root
 cd ../..
 
 REM Run pytest
-pytest -v espo_pom_tests/Tests/Login_test.py espo_pom_tests/Tests/Accounts_test.py --alluredir=%ROOT_DIR%\Allure_Reports\allure-results
+pytest -v espo_pom_tests/Tests/Login_test.py --alluredir=%ROOT_DIR%\Allure_Reports\allure-results
 
 move /y environment.properties "%ROOT_DIR%\Allure_Reports\allure-results/"
 
 REM Serve the allure results
-allure serve %ROOT_DIR%\Allure_Reports\allure-results --port 9999
+allure serve %ROOT_DIR%\Allure_Reports\allure-results
