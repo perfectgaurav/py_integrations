@@ -10,7 +10,6 @@ from Core.utilities.validate import BaseValidator
 
 class EspoPOMTestBase(TestCaseBase, BaseValidator):
     def __init__(self):
-        super().__init__()
         self.web_driver = None
         self.selenium_driver_factory = SeleniumDriverFactory()
         self.selenium_abstract_driver = None
@@ -29,7 +28,7 @@ class EspoPOMTestBase(TestCaseBase, BaseValidator):
         # Create WebDriver instance
         self.web_driver = self.create_web_driver(options)
         if not self.web_driver:
-            self.log_result(False, error_log="Failed to create WebDriver instance.")
+            self.logger.error(False, error_log="Failed to create WebDriver instance.")
             raise RuntimeError("Failed to create WebDriver instance.")
 
         self.log_result(True, info_log="WebDriver initialized successfully")
