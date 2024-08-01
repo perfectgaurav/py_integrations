@@ -2,6 +2,7 @@ from Client.client_selenium.SeleniumAbstractDriver import SeleniumAbstractDriver
 from Client.client_selenium.SeleniumDriverFactory import SeleniumDriverFactory
 from Core.driver.api.DriverOptions import DriverOptions
 from Core.utilities.AutomationFrameworkException import AutomationFrameworkException
+from Core.video_recording import ScreenRecorder
 from Core.webdriver.Browser import Browser
 from Runner.TestCaseBase import TestCaseBase
 from Project_Selenium.espo_pom_tests.Config.EspoConfigHolder import EspoConfigHolder
@@ -14,14 +15,18 @@ class EspoPOMTestBase(TestCaseBase, BaseValidator):
         self.selenium_driver_factory = SeleniumDriverFactory()
         self.selenium_abstract_driver = None
         self.APP_URL = EspoConfigHolder.get_instance().application_url
+        output_file = "TestVideo.avi"
+
+        #Create Object for Recording
+        self.recorder = ScreenRecorder(output_file)
 
     def before_method(self):
         self.log_result(True, info_log="Initializing WebDriver")
-
         # Fetch configuration values
         esp_config = EspoConfigHolder.get_instance()
         browser_type = esp_config.initiate_browser
-
+        #Start Recording
+        self.recorder.start_recording()
         # Initialize DriverOptions
         options = self.initialize_driver_options(browser_type)
 
@@ -50,6 +55,8 @@ class EspoPOMTestBase(TestCaseBase, BaseValidator):
             self.web_driver.quit()
             self.web_driver = None
             self.log_result(True, info_log="WebDriver quit successfully")
+        #End Recording
+        self.recorder.stop_recording()
 
     def initialize_driver_options(self, browser_type):
         options = DriverOptions()
