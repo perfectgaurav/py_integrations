@@ -16,12 +16,13 @@ from Reporter.slack_reporter.slack_reporter import SlackReport
 from Reporter.teams_reporter.teams_reporter import TeamsReport
 from Reporter.testrail_reporter.testrail_reporter import TestRailReport
 from Reporter.xray_cloud_reporter.listeners.XrayCloudListeners import XrayCloudListener
-
+from Reporter.zephyr_reporter.listeners.ZephyrListener import ZephyrListener
 from Project_Selenium.espo_pom_tests.Config.EspoConfigHolder import EspoConfigHolder
 
 # Dictionary to store test case durations grouped by test class
 test_durations_by_class = defaultdict(list)
 listener = XrayCloudListener()
+zephyr_listener = ZephyrListener()
 
 
 # ----Initialize Xray Reporter-------
@@ -29,6 +30,12 @@ listener = XrayCloudListener()
 def setup_xray_reporter():
     listener.generate_token()
     listener.create_test_execution()
+
+
+# ----Initialize Zephyr Reporter-------
+@pytest.fixture(scope="session", autouse=True)
+def setup_zephyr_reporter():
+    zephyr_listener.create_test_cycle()
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -89,6 +96,7 @@ def pytest_sessionstart(session):
 # Hook to print test status after each test
 def pytest_runtest_logreport(report):
     method_steps = TestReportLogger(IReportManager).description_for_test_steps()
+    method_name = report.nodeid.split('::')[-1]
     report_path = os.path.join(os.environ.get("SystemDrive").upper(),
                                f"\\Driven_Reports\\Reports\\Report_{time.strftime('%Y%m%d')}")
     if not os.path.exists(report_path):
@@ -101,8 +109,12 @@ def pytest_runtest_logreport(report):
         remove_duplicates_from_file(file)
     create_js_data(os.path.join(report_path, "script\\output.txt"), os.path.join(report_path, "script\\output.js"))
     if report.when == 'call':
+        # ----updating zephyr status--------
+        zephyr_listener.update_test_execution(method_name, report.outcome)
+        # ----updating test steps in zephyr when passed-------
+        zephyr_listener.add_test_steps(method_name, method_steps)
         # ----attaching test steps in xray------
-        listener.attach_test_to_test_execution(report.nodeid.split('::')[-1])
+        listener.attach_test_to_test_execution(method_name)
         # ----updating test steps in xray-------
         listener.update_test_with_status(method_steps, report.outcome)
         if report.outcome == "failed":

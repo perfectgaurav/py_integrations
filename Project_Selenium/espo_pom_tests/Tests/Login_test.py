@@ -28,7 +28,7 @@ def login_page(setup_teardown):
 
 class TestLogin:
 
-    @reporting_meta_data(issue_id="XRAYP-433")
+    @reporting_meta_data(issue_id="KAN-T1")  # to update xray step in existing issue or to pass issue id for zephyr #
     @allure.severity(allure.severity_level.CRITICAL)
     @AllureReport.allure_step_logger('Logging in with valid credentials')
     @allure.description("This test method is providing valid credentials for successful login.")
@@ -38,7 +38,7 @@ class TestLogin:
         login_page.login_to_espo(username, password)
         assert_equals(login_page.page_title(), pagetitle)
 
-    @reporting_meta_data(issue_id="XRAYP-428")
+    @reporting_meta_data(issue_id="KAN-T2")  # tto update xray step in existing issue or to pass issue id for zephyr #
     @allure.severity(allure.severity_level.NORMAL)
     @AllureReport.allure_step_logger('Logging in with invalid credentials')
     @allure.description("This test method is providing invalid credentials for unsuccessful login.")
