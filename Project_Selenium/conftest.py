@@ -15,6 +15,7 @@ from Reporter.rally_reporter.rally_reporter import RallyReport
 from Reporter.slack_reporter.slack_reporter import SlackReport
 from Reporter.teams_reporter.teams_reporter import TeamsReport
 from Reporter.testrail_reporter.testrail_reporter import TestRailReport
+from Reporter.zephyr_reporter.listeners.ZephyrListener import ZephyrListener
 from Reporter.xray_cloud_reporter.listeners.XrayCloudListeners import XrayCloudListener
 from Project_Selenium.espo_pom_tests.Config.EspoConfigHolder import EspoConfigHolder
 
@@ -28,6 +29,7 @@ slack_report = SlackReport()
 email_report = EMailReporter()
 jira_report = JiraReport()
 rally_report = RallyReport()
+zephyr_listener = ZephyrListener()
 
 
 # ----Initialize Xray Reporter-------
@@ -43,6 +45,12 @@ def setup_xray_reporter_and_create_test_duration_lists(request):
     for class_name, durations in test_durations_by_class.items():
         # Assign the list of durations to a variable with the class name
         globals()[class_name] = durations
+
+
+# ----Initialize Zephyr Reporter-------
+@pytest.fixture(scope="session", autouse=True)
+def setup_zephyr_reporter():
+    zephyr_listener.create_test_cycle()
 
 
 # Hook to capture and store test results during test execution
@@ -104,11 +112,12 @@ def failed_test_actions(report):
     # -----attaching screenshot to failed test in xray-------
     xray_listener.update_attachment(screenshot_name, screenshot_path)
     # Initialization and implementation of test rail report
-    test_rail_report(report, screenshot_path)
+    testrail_report(report, screenshot_path)
 
 
 def after_test_actions(report):
     method_steps = TestReportLogger(IReportManager).description_for_test_steps()
+    method_name = report.nodeid.split('::')[-1]
     report_path = os.path.join(os.environ.get("SystemDrive").upper(),
                                f"\\Driven_Reports\\Reports\\Report_{time.strftime('%Y%m%d')}")
     if not os.path.exists(report_path):
@@ -120,6 +129,11 @@ def after_test_actions(report):
         file = open(os.path.join(report_path, script_path), 'w')
         remove_duplicates_from_file(file)
     create_js_data(os.path.join(report_path, script_path), os.path.join(report_path, "script\\output.js"))
+
+    # ----updating zephyr status--------
+    zephyr_listener.update_test_execution(method_name, report.outcome)
+    # ----updating test steps in zephyr when passed-------
+    zephyr_listener.add_test_steps(method_name, method_steps)
 
     # ----attaching test steps in xray------
     xray_listener.attach_test_to_test_execution(report.nodeid.split('::')[-1])
@@ -169,7 +183,7 @@ def pytest_sessionfinish(session):
         f.write(f"Environment: {EspoConfigHolder.get_instance().environment}")
 
 
-def test_rail_report(report, screenshot_path):
+def testrail_report(report, screenshot_path):
     testrail_report = TestRailReport()
     testrail_report.add_test_run()
     testrail_report.log_test_result(report, TestReportLogger(IReportManager).description_for_test_steps(),
