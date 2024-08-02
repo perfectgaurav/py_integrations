@@ -15,6 +15,10 @@ if not exist "%REPORTS_DIR%" (
     mkdir "%REPORTS_DIR%"
 )
 
+if not exist "%ROOT_DIR%\Allure_Reports\allure-results" (
+    mkdir "%ROOT_DIR%\Allure_Reports\allure-results"
+)
+
 REM Archive the Reports directory if it exists
 REM if exist "%REPORTS_DIR%\Allure\allure-results" (
 REM     powershell.exe -Command "Add-Type -A 'System.IO.Compression.FileSystem'; [IO.Compression.ZipFile]::CreateFromDirectory('%REPORTS_DIR%\Allure\allure-results', '%ARCHIVE_DIR%\%ARCHIVE_NAME%')"
@@ -22,8 +26,14 @@ REM     rmdir /S /Q "%REPORTS_DIR%\Allure\allure-results")
 
 REM Run Behave tests with Allure formatter
 REM behave Project_Requests/request_espo_bdd_behave_tests/features/get_feature/get_request.feature Project_Requests/request_espo_bdd_behave_tests/features/post_feature/post_request.feature Project_Requests/request_espo_bdd_behave_tests/features/delete_feature/delete_request.feature Project_Requests/request_espo_bdd_behave_tests/features/put_feature/put_request.feature -f allure_behave.formatter:AllureFormatter -o %REPORTS_DIR%\Allure\allure-results
-behave Project_Selenium/espo_bdd_behave_tests/features/login_feature/login_test.feature -f allure_behave.formatter:AllureFormatter -o %REPORTS_DIR%\Allure\allure-results
+behave Project_Selenium/espo_bdd_behave_tests/features/login_feature/login_test.feature Project_Selenium/espo_bdd_behave_tests/features/account_feature/account_test.feature
 
+REM Step 1: Create the environment.txt file using echo commands
+(
+echo URL: https://ngro.espocloud.eu
+echo Browser: Chrome
+echo Environment: QA
+) > "%ROOT_DIR%\Allure_Reports\allure-results\environment.properties"
 
 REM Serve the Allure report on the local server
-allure serve %REPORTS_DIR%\Allure\allure-results
+allure serve %ROOT_DIR%\Allure_Reports\allure-results
