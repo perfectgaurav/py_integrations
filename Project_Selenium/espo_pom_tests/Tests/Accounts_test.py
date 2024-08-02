@@ -1,5 +1,6 @@
 import pytest
 import allure
+from Core.annotation.ReportingMetaData import reporting_meta_data
 from Core.utilities.AssertUtil import *
 from Reporter.allure_reporter.allure_report import AllureReporter
 from Project_Selenium.espo_pom_tests.Config.EspoConfigHolder import EspoConfigHolder
@@ -38,6 +39,7 @@ class TestEdit:
     def edit_account(self, login_page, address, phone, website):
         return login_page.edit_account(address, phone, website)
 
+    @reporting_meta_data(issue_id="KAN-T4")
     @AllureReport.allure_step_logger('Modifying the details of the provided account')
     @allure.severity(allure.severity_level.CRITICAL)
     @allure.description(

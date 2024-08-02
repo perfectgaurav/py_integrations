@@ -40,7 +40,6 @@ def setup_xray_reporter_and_create_test_duration_lists(request):
     xray_listener.create_test_execution()
 
     yield
-
     # Create variables dynamically for each test class
     for class_name, durations in test_durations_by_class.items():
         # Assign the list of durations to a variable with the class name
