@@ -15,10 +15,8 @@ class EspoPOMTestBase(TestCaseBase, BaseValidator):
         self.selenium_driver_factory = SeleniumDriverFactory()
         self.selenium_abstract_driver = None
         self.APP_URL = EspoConfigHolder.get_instance().application_url
-        output_file = "TestVideo.avi"
-
         #Create Object for Recording
-        self.recorder = ScreenRecorder(output_file)
+        self.recorder = ScreenRecorder(EspoConfigHolder.get_instance().video_output_file)
 
     def before_method(self):
         self.log_result(True, info_log="Initializing WebDriver")
