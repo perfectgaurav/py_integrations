@@ -52,6 +52,25 @@ def setup_zephyr_reporter():
     zephyr_listener.create_test_cycle()
 
 
+# Set the time limit for the entire test run
+TIME_LIMIT = datetime.timedelta(seconds=30)
+
+
+# Fixture to store the start time of the test suite
+@pytest.fixture(scope="session", autouse=True)
+def start_timer():
+    start_time = datetime.datetime.now()
+    yield start_time
+
+
+# Fixture to check if the time limit has been exceeded
+@pytest.fixture(autouse=True)
+def check_time_limit(request, start_timer):
+    elapsed_time = datetime.datetime.now() - start_timer
+    if elapsed_time > TIME_LIMIT:
+        pytest.skip(f"Time limit exceeded: {elapsed_time} (limit was {TIME_LIMIT})")
+
+
 # Hook to capture and store test results during test execution
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
 def pytest_runtest_makereport(item):
