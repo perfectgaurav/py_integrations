@@ -18,6 +18,7 @@ from Reporter.testrail_reporter.testrail_reporter import TestRailReport
 from Reporter.zephyr_reporter.listeners.ZephyrListener import ZephyrListener
 from Reporter.xray_cloud_reporter.listeners.XrayCloudListeners import XrayCloudListener
 from Project_Selenium.espo_pom_tests.Config.EspoConfigHolder import EspoConfigHolder
+from Reporter.database_reporter.db_reporter import DatabaseResults
 
 # Dictionary to store test case durations grouped by test class
 test_durations_by_class = defaultdict(list)
@@ -30,6 +31,10 @@ email_report = EMailReporter()
 jira_report = JiraReport()
 rally_report = RallyReport()
 zephyr_listener = ZephyrListener()
+database_reporter = DatabaseResults()
+
+# Load the list of specific test names to execute in a specific order
+priority_testcases = database_reporter.priority_test_case()
 
 
 # ----Initialize Xray Reporter-------
@@ -69,6 +74,30 @@ def check_time_limit(request, start_timer):
     elapsed_time = datetime.datetime.now() - start_timer
     if elapsed_time > TIME_LIMIT:
         pytest.skip(f"Time limit exceeded: {elapsed_time} (limit was {TIME_LIMIT})")
+
+
+# Hook to modify collected items based on specific test names and order them
+def pytest_collection_modifyitems(config, items):
+    if priority_testcases:
+        # Create lists to hold selected and deselected items
+        selected_items = []
+        deselected_items = []
+
+        # Iterate through the SPECIFIC_TEST_NAMES in the specified order
+        for test_name in priority_testcases:
+            for item in items:
+                if test_name in item.nodeid:
+                    selected_items.append(item)
+
+        # Any item not in selected_items is deselected
+        deselected_items = [item for item in items if item not in selected_items]
+
+        # Modify the items in place
+        items[:] = selected_items
+
+        # Hook to handle deselection of items not in the specific list
+        if deselected_items:
+            config.hook.pytest_deselected(items=deselected_items)
 
 
 # Hook to capture and store test results during test execution
@@ -136,6 +165,7 @@ def failed_test_actions(report):
 def after_test_actions(report):
     method_steps = TestReportLogger(IReportManager).description_for_test_steps()
     method_name = report.nodeid.split('::')[-1]
+    database_reporter.update_test_case_result(method_name, report.outcome)
     report_path = os.path.join(os.environ.get("SystemDrive").upper(),
                                f"\\Driven_Reports\\Reports\\Report_{time.strftime('%Y%m%d')}")
     if not os.path.exists(report_path):
