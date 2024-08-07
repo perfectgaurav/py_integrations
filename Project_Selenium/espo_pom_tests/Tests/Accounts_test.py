@@ -39,7 +39,7 @@ class TestEdit:
     def edit_account(self, login_page, address, phone, website):
         return login_page.edit_account(address, phone, website)
 
-    @reporting_meta_data(issue_id="KAN-T4")
+    @reporting_meta_data(issue_id="3")
     @AllureReport.allure_step_logger('Modifying the details of the provided account')
     @allure.severity(allure.severity_level.CRITICAL)
     @allure.description(
