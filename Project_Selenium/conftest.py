@@ -14,9 +14,9 @@ from Reporter.jira_reporter.jira_reporter import JiraReport
 from Reporter.rally_reporter.rally_reporter import RallyReport
 from Reporter.slack_reporter.slack_reporter import SlackReport
 from Reporter.teams_reporter.teams_reporter import TeamsReport
-from Reporter.testrail_reporter.testrail_reporter import TestRailReport
 from Reporter.zephyr_reporter.listeners.ZephyrListener import ZephyrListener
 from Reporter.xray_cloud_reporter.listeners.XrayCloudListeners import XrayCloudListener
+from Reporter.testrail_reporter.listeners.TestRailListeners import TestRailListener
 from Project_Selenium.espo_pom_tests.Config.EspoConfigHolder import EspoConfigHolder
 
 # Dictionary to store test case durations grouped by test class
@@ -30,6 +30,7 @@ email_report = EMailReporter()
 jira_report = JiraReport()
 rally_report = RallyReport()
 zephyr_listener = ZephyrListener()
+testrail_reporter = TestRailListener()
 
 
 # ----Initialize Xray Reporter-------
@@ -40,6 +41,7 @@ def setup_xray_reporter_and_create_test_duration_lists(request):
     xray_listener.create_test_execution()
 
     yield
+
     # Create variables dynamically for each test class
     for class_name, durations in test_durations_by_class.items():
         # Assign the list of durations to a variable with the class name
@@ -102,20 +104,25 @@ def pytest_runtest_logreport(report):
         failed_test_actions(report)
 
 
-def failed_test_actions(report):
+def take_screenshot(report):
     screenshot_name = (report.nodeid.split('::')[-1])
     if '[' in screenshot_name:
         screenshot_name = screenshot_name.split('[')[0]
     screenshot_path = ScreenshotUtility(f"{screenshot_name}_{report.outcome}").capture_screenshot()
+    return screenshot_name, screenshot_path
+
+
+def failed_test_actions(report):
+    screenshot_name, screenshot_path = take_screenshot(report)
     AllureReporter().attach_screenshot(screenshot_name, screenshot_path)
     # -----attaching screenshot to failed test in xray-------
     xray_listener.update_attachment(screenshot_name, screenshot_path)
-    # Initialization and implementation of test rail report
-    testrail_report(report, screenshot_path)
 
 
 def after_test_actions(report):
+    screenshot_name, screenshot_path = take_screenshot(report)
     method_steps = TestReportLogger(IReportManager).description_for_test_steps()
+    status = report.outcome
     method_name = report.nodeid.split('::')[-1]
     report_path = os.path.join(os.environ.get("SystemDrive").upper(),
                                f"\\Driven_Reports\\Reports\\Report_{time.strftime('%Y%m%d')}")
@@ -128,7 +135,9 @@ def after_test_actions(report):
         file = open(os.path.join(report_path, script_path), 'w')
         remove_duplicates_from_file(file)
     create_js_data(os.path.join(report_path, script_path), os.path.join(report_path, "script\\output.js"))
-
+    # ------TestRail------------
+    testrail_reporter.collect_test_case_results(method_name, status)
+    testrail_reporter.on_finish(screenshot_path)
     # ----updating zephyr status--------
     zephyr_listener.update_test_execution(method_name, report.outcome)
     # ----updating test steps in zephyr when passed-------
@@ -180,13 +189,6 @@ def pytest_sessionfinish(session):
         f.write(f"URL: {EspoConfigHolder.get_instance().application_url}\n")
         f.write(f"Browser: {EspoConfigHolder.get_instance().initiate_browser}\n")
         f.write(f"Environment: {EspoConfigHolder.get_instance().environment}")
-
-
-def testrail_report(report, screenshot_path):
-    testrail_report = TestRailReport()
-    testrail_report.add_test_run()
-    testrail_report.log_test_result(report, TestReportLogger(IReportManager).description_for_test_steps(),
-                                    screenshot_path)
 
 
 # Function to summarize the test results and attach them to Allure report
