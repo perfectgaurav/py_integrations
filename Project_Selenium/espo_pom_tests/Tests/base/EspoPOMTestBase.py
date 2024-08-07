@@ -3,15 +3,14 @@ from Client.client_selenium.SeleniumDriverFactory import SeleniumDriverFactory
 from Core.driver.api.DriverOptions import DriverOptions
 from Core.utilities.AutomationFrameworkException import AutomationFrameworkException
 from Core.utilities.logger_helper import setup_logging
+from Core.utilities.validate import BaseValidator
 from Core.video_recording import ScreenRecorder
 from Core.webdriver.Browser import Browser
 from Runner.TestCaseBase import TestCaseBase
 from Project_Selenium.espo_pom_tests.Config.EspoConfigHolder import EspoConfigHolder
 
 
-class EspoPOMTestBase(TestCaseBase):
-    logger = None
-
+class EspoPOMTestBase(TestCaseBase, BaseValidator):
     def __init__(self):
         self.web_driver = None
         self.selenium_driver_factory = SeleniumDriverFactory()
@@ -19,8 +18,6 @@ class EspoPOMTestBase(TestCaseBase):
         self.APP_URL = EspoConfigHolder.get_instance().application_url
         # Create Object for Recording
         self.recorder = ScreenRecorder(EspoConfigHolder.get_instance().video_output_file)
-        if EspoPOMTestBase.logger is None:
-            EspoPOMTestBase.logger = setup_logging()  # Initialize logger if not already done
 
     def before_method(self):
         self.logger.info("Initializing WebDriver")
