@@ -4,7 +4,7 @@ from Core.driver.api.DriverOptions import DriverOptions
 from Runner.TestCaseBase import TestCaseBase
 from Core.utilities.validate import BaseValidator
 
-from Project_Mfa.mfa_tests.Config.ConfigHolder import ConfigHolder
+from Project_Mfa.mfa_duo_tests.Config.ConfigHolder import ConfigHolder
 
 
 class MFATestBase(TestCaseBase, BaseValidator):
@@ -16,7 +16,7 @@ class MFATestBase(TestCaseBase, BaseValidator):
         self.APP_URL = ConfigHolder.get_instance().application_url
 
     def before_method(self):
-        self.log_result(True, info_log="Initializing WebDriver")
+        self.logger.info("Initializing WebDriver")
         # self.log.info("Initializing WebDriver")
 
         # Fetch the browser type from configuration
@@ -44,17 +44,17 @@ class MFATestBase(TestCaseBase, BaseValidator):
         # Create web driver using SeleniumDriverFactory
         self.web_driver = self.selenium_driver_factory.create_concrete(options).get_web_driver()
         if not self.web_driver:
-            self.log_result(False, error_log="Failed to create WebDriver instance.")
+            self.logger.error("Failed to create WebDriver instance.")
             # self.log.error("Failed to create WebDriver instance.")
             raise RuntimeError("Failed to create WebDriver instance.")
-        self.log_result(True, info_log="WebDriver initialized successfully")
+        self.logger.info("WebDriver initialized successfully")
         # self.log.info("WebDriver initialized successfully")
 
         # Initialize SeleniumAbstractDriver
-        self.log_result(True, info_log="Initializing SeleniumAbstractDriver")
+        self.logger.info("Initializing SeleniumAbstractDriver")
         # self.log.info("Initializing SeleniumAbstractDriver")
         self.selenium_abstract_driver = SeleniumAbstractDriver(self.web_driver)
-        self.log_result(True, info_log="SeleniumAbstractDriver initialized successfully")
+        self.logger.info("SeleniumAbstractDriver initialized successfully")
         # self.log.info("SeleniumAbstractDriver initialized successfully")
 
         # Navigate to the application URL
@@ -62,15 +62,15 @@ class MFATestBase(TestCaseBase, BaseValidator):
         return self.selenium_abstract_driver
 
     def after_method(self):
-        self.log_result(True, info_log="Quitting SeleniumAbstractDriver and WebDriver")
+        self.logger.info("Quitting SeleniumAbstractDriver and WebDriver")
         # self.log.info("Quitting SeleniumAbstractDriver and WebDriver")
         if self.selenium_abstract_driver:
             self.selenium_abstract_driver.quit()
             self.selenium_abstract_driver = None
-            self.log_result(True, info_log="SeleniumAbstractDriver quit successfully")
+            self.logger.info("SeleniumAbstractDriver quit successfully")
             # self.log.info("SeleniumAbstractDriver quit successfully")
         if self.web_driver:
             self.web_driver.quit()
             self.web_driver = None
-            self.log_result(True, info_log="WebDriver quit successfully")
+            self.logger.info("WebDriver quit successfully")
             # self.log.info("WebDriver quit successfully")
