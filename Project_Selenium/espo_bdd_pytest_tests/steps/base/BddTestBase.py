@@ -18,7 +18,7 @@ class BddTestBase(TestCaseBase, BaseValidator):
         self.APP_URL = EspoConfigHolder.get_instance().application_url
 
     def before_method(self):
-        self.log_result(True, info_log="Initializing WebDriver")
+        self.logger.info("Initializing WebDriver")
 
         # Fetch configuration values
         esp_config = EspoConfigHolder.get_instance()
@@ -30,10 +30,10 @@ class BddTestBase(TestCaseBase, BaseValidator):
         # Create WebDriver instance
         self.web_driver = self.create_web_driver(options)
         if not self.web_driver:
-            self.log_result(False, error_log="Failed to create WebDriver instance.")
+            self.logger.error("Failed to create WebDriver instance.")
             raise RuntimeError("Failed to create WebDriver instance.")
 
-        self.log_result(True, info_log="WebDriver initialized successfully")
+        self.logger.info("WebDriver initialized successfully")
 
         # Initialize SeleniumAbstractDriver
         self.initialize_selenium_abstract_driver()
@@ -43,15 +43,15 @@ class BddTestBase(TestCaseBase, BaseValidator):
         return self.selenium_abstract_driver
 
     def after_method(self):
-        self.log_result(True, info_log="Quitting SeleniumAbstractDriver and WebDriver")
+        self.logger.info("Quitting SeleniumAbstractDriver and WebDriver")
         if self.selenium_abstract_driver:
             self.selenium_abstract_driver.quit()
             self.selenium_abstract_driver = None
-            self.log_result(True, info_log="SeleniumAbstractDriver quit successfully")
+            self.logger.info("SeleniumAbstractDriver quit successfully")
         if self.web_driver:
             self.web_driver.quit()
             self.web_driver = None
-            self.log_result(True, info_log="WebDriver quit successfully")
+            self.logger.info("WebDriver quit successfully")
 
     def initialize_driver_options(self, browser_type):
         options = DriverOptions()
@@ -83,6 +83,6 @@ class BddTestBase(TestCaseBase, BaseValidator):
         return self.selenium_driver_factory.create_concrete(options).get_web_driver()
 
     def initialize_selenium_abstract_driver(self):
-        self.log_result(True, info_log="Initializing SeleniumAbstractDriver")
+        self.logger.info("Initializing SeleniumAbstractDriver")
         self.selenium_abstract_driver = SeleniumAbstractDriver(self.web_driver)
-        self.log_result(True, info_log="SeleniumAbstractDriver initialized successfully")
+        self.logger.info("SeleniumAbstractDriver initialized successfully")
