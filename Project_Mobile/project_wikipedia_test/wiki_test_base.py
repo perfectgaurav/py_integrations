@@ -16,7 +16,7 @@ class WikiTestBase(BaseValidator):
 
     def before_method(self):
         # Method to be called before each test method
-        self.log_result(True, info_log="Initializing Appium WebDriver")
+        self.logger.info("Initializing Appium WebDriver")
 
         # Retrieve configuration settings from the WikiConfigHolder singleton instance
         config = WikiConfigHolder.get_instance()
@@ -54,7 +54,7 @@ class WikiTestBase(BaseValidator):
 
     def after_method(self):
         # Method to be called after each test method
-        self.log_result(True, info_log="Quitting AppiumWebDriver")
+        self.logger.info("Quitting AppiumWebDriver")
 
         # Clean up the resources used by the abstract Appium driver
         self.appium_abstract_driver.clean_up()
