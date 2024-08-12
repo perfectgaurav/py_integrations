@@ -1,0 +1,57 @@
+{
+  "Modules": {
+    "Element": [
+      {
+        "NameOfElement": "AccountOption",
+        "ElementProperty": {
+          "Type": "xpath",
+          "Value": "//a[@href='#Account']"
+        }
+      },
+      {
+        "NameOfElement": "AddDashlet",
+        "ElementProperty": {
+          "Type": "xpath",
+          "Value": "//*[@title='Add Dashlet']"
+        }
+      },
+      {
+        "NameOfElement": "AddCalender",
+        "ElementProperty": {
+          "Type": "xpath",
+          "Value": "//*[@data-name='Calendar' and contains(text(),'Add')]"
+        }
+      },
+      {
+        "NameOfElement": "CalenderTileTitleText",
+        "ElementProperty": {
+          "Type": "xpath",
+          "Value": "//*[@class='action' and contains(text(),'Calendar')]"
+        }
+      },
+      {
+        "NameOfElement": "CalenderToggleMenu",
+        "ElementProperty": {
+          "Type": "xpath",
+          "Value": "(//*[contains(@id,'dashlet-d')]/div[@class='panel-heading'])[last()]//button[contains(@class,'menu-button')]"
+        }
+      },
+      {
+        "NameOfElement": "CalenderRemoveOption",
+        "ElementProperty": {
+          "Type": "xpath",
+          "Value": "(//*[contains(@id,'dashlet-d')]/div[@class='panel-heading'])[last()]//a[@data-action='remove']"
+        }
+      },
+      {
+        "NameOfElement": "ConfirmationPopup",
+        "ElementProperty": {
+          "Type": "xpath",
+          "Value": "//*[@data-name='confirm']"
+        }
+      }
+    ],
+    "_xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+    "_xsi:type": "Modules"
+  }
+}
