@@ -14,7 +14,6 @@ from Reporter.jira_reporter.jira_reporter import JiraReport
 from Reporter.rally_reporter.rally_reporter import RallyReport
 from Reporter.slack_reporter.slack_reporter import SlackReport
 from Reporter.teams_reporter.teams_reporter import TeamsReport
-from Reporter.testrail_reporter.testrail_reporter import TestRailReport
 from Reporter.zephyr_reporter.listeners.ZephyrListener import ZephyrListener
 from Reporter.xray_cloud_reporter.listeners.XrayCloudListeners import XrayCloudListener
 from Reporter.testrail_reporter.listeners.TestRailListeners import TestRailListener
@@ -32,6 +31,11 @@ email_report = EMailReporter()
 jira_report = JiraReport()
 rally_report = RallyReport()
 zephyr_listener = ZephyrListener()
+testrail_reporter = TestRailListener()
+database_reporter = DatabaseResults()
+
+# Load the list of specific test names to execute in a specific order
+priority_testcases = database_reporter.priority_test_case()
 
 
 # ----Initialize Xray Reporter-------
@@ -42,6 +46,7 @@ def setup_xray_reporter_and_create_test_duration_lists(request):
     xray_listener.create_test_execution()
 
     yield
+
     # Create variables dynamically for each test class
     for class_name, durations in test_durations_by_class.items():
         # Assign the list of durations to a variable with the class name
@@ -147,7 +152,7 @@ def pytest_runtest_logreport(report):
         failed_test_actions(report)
 
 
-def failed_test_actions(report):
+def take_screenshot(report):
     screenshot_name = (report.nodeid.split('::')[-1])
     if '[' in screenshot_name:
         screenshot_name = screenshot_name.split('[')[0]
@@ -160,8 +165,6 @@ def failed_test_actions(report):
     AllureReporter().attach_screenshot(screenshot_name, screenshot_path)
     # -----attaching screenshot to failed test in xray-------
     xray_listener.update_attachment(screenshot_name, screenshot_path)
-    # Initialization and implementation of test rail report
-    testrail_report(report, screenshot_path)
 
 
 def after_test_actions(report):
@@ -235,13 +238,6 @@ def pytest_sessionfinish(session):
         f.write(f"URL: {EspoConfigHolder.get_instance().application_url}\n")
         f.write(f"Browser: {EspoConfigHolder.get_instance().initiate_browser}\n")
         f.write(f"Environment: {EspoConfigHolder.get_instance().environment}")
-
-
-def testrail_report(report, screenshot_path):
-    testrail_report = TestRailReport()
-    testrail_report.add_test_run()
-    testrail_report.log_test_result(report, TestReportLogger(IReportManager).description_for_test_steps(),
-                                    screenshot_path)
 
 
 # Function to summarize the test results and attach them to Allure report
