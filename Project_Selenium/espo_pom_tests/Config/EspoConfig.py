@@ -10,4 +10,4 @@ class EspoConfig:
         self.edit_test = 'Mona Mary'
         self.logs_directory = 'Logs'
         self.environment = 'QA'
-        self.video_output_file="wikipedia_search.avi"
+        self.video_output_file = "wikipedia_search.avi"
