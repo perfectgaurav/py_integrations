@@ -37,6 +37,9 @@ database_reporter = DatabaseResults()
 # Load the list of specific test names to execute in a specific order
 priority_testcases = database_reporter.priority_test_case()
 
+# Time constraint flag
+time_limiter = False
+
 
 # ----Initialize Xray Reporter-------
 @pytest.fixture(scope="session", autouse=True)
@@ -73,9 +76,10 @@ def start_timer():
 # Fixture to check if the time limit has been exceeded
 @pytest.fixture(autouse=True)
 def check_time_limit(request, start_timer):
-    elapsed_time = datetime.datetime.now() - start_timer
-    if elapsed_time > TIME_LIMIT:
-        pytest.skip(f"Time limit exceeded: {elapsed_time} (limit was {TIME_LIMIT})")
+    if time_limiter:
+        elapsed_time = datetime.datetime.now() - start_timer
+        if elapsed_time > TIME_LIMIT:
+            pytest.skip(f"Time limit exceeded: {elapsed_time} (limit was {TIME_LIMIT})")
 
 
 # Hook to modify collected items based on specific test names and order them
