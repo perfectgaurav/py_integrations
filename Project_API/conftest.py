@@ -182,7 +182,7 @@ def after_test_actions(report):
 # Pytest fixture to reset _test_steps before each test
 @pytest.fixture(autouse=True)
 def reset_test_steps_fixture():
-    TestReportLogger().reset_test_steps()
+    TestReportLogger(report_manager=IReportManager).reset_test_steps()
 
 
 # Function to finalize the test session and generate reports
