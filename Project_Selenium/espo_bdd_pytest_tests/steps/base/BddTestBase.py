@@ -2,14 +2,13 @@ from Client.client_selenium.SeleniumAbstractDriver import SeleniumAbstractDriver
 from Client.client_selenium.SeleniumDriverFactory import SeleniumDriverFactory
 from Core.driver.api.DriverOptions import DriverOptions
 from Core.utilities.AutomationFrameworkException import AutomationFrameworkException
-from Core.utilities.validate import BaseValidator
 from Core.webdriver.Browser import Browser
 from Runner.TestCaseBase import TestCaseBase
-
+from Core.utilities.logger_helper import setup_logging
 from Project_Selenium.espo_bdd_pytest_tests.config.EspoConfigHolder import EspoConfigHolder
 
 
-class BddTestBase(TestCaseBase, BaseValidator):
+class BddTestBase(TestCaseBase):
     def __init__(self):
         super().__init__()  # Ensure proper initialization of the base class
         self.web_driver = None
@@ -18,7 +17,7 @@ class BddTestBase(TestCaseBase, BaseValidator):
         self.APP_URL = EspoConfigHolder.get_instance().application_url
 
     def before_method(self):
-        self.logger.info("Initializing WebDriver")
+        setup_logging().info("Initializing WebDriver")
 
         # Fetch configuration values
         esp_config = EspoConfigHolder.get_instance()
@@ -30,10 +29,10 @@ class BddTestBase(TestCaseBase, BaseValidator):
         # Create WebDriver instance
         self.web_driver = self.create_web_driver(options)
         if not self.web_driver:
-            self.logger.error("Failed to create WebDriver instance.")
+            setup_logging().error("Failed to create WebDriver instance.")
             raise RuntimeError("Failed to create WebDriver instance.")
 
-        self.logger.info("WebDriver initialized successfully")
+        setup_logging().info("WebDriver initialized successfully")
 
         # Initialize SeleniumAbstractDriver
         self.initialize_selenium_abstract_driver()
@@ -43,15 +42,15 @@ class BddTestBase(TestCaseBase, BaseValidator):
         return self.selenium_abstract_driver
 
     def after_method(self):
-        self.logger.info("Quitting SeleniumAbstractDriver and WebDriver")
+        setup_logging().info("Quitting SeleniumAbstractDriver and WebDriver")
         if self.selenium_abstract_driver:
             self.selenium_abstract_driver.quit()
             self.selenium_abstract_driver = None
-            self.logger.info("SeleniumAbstractDriver quit successfully")
+            setup_logging().info("SeleniumAbstractDriver quit successfully")
         if self.web_driver:
             self.web_driver.quit()
             self.web_driver = None
-            self.logger.info("WebDriver quit successfully")
+            setup_logging().info("WebDriver quit successfully")
 
     def initialize_driver_options(self, browser_type):
         options = DriverOptions()
@@ -83,6 +82,6 @@ class BddTestBase(TestCaseBase, BaseValidator):
         return self.selenium_driver_factory.create_concrete(options).get_web_driver()
 
     def initialize_selenium_abstract_driver(self):
-        self.logger.info("Initializing SeleniumAbstractDriver")
+        setup_logging().info("Initializing SeleniumAbstractDriver")
         self.selenium_abstract_driver = SeleniumAbstractDriver(self.web_driver)
-        self.logger.info("SeleniumAbstractDriver initialized successfully")
+        setup_logging().info("SeleniumAbstractDriver initialized successfully")

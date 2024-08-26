@@ -1,9 +1,9 @@
 import os
 from Core.utilities.CSVutil import CSVutil
-from Core.utilities.validate import BaseValidator
+from Core.utilities.logger_helper import setup_logging
 
 
-class TestDataProvider(CSVutil, BaseValidator):
+class TestDataProvider(CSVutil):
     USER_DIRECTORY = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     FILE_NAME = "CsvPomData.csv"
     DATA_FILE = os.path.join(USER_DIRECTORY, 'espo_data', FILE_NAME)
@@ -11,13 +11,13 @@ class TestDataProvider(CSVutil, BaseValidator):
     def credentials(self, method_name):
         data = None
         try:
-            self.logger.info(f'Reading CSV file for test: {method_name}')
+            setup_logging().info(f'Reading CSV file for test: {method_name}')
             csv_data = self.reader(
                 method_name, ',', TestDataProvider.DATA_FILE
             )
             filtered_data = [tuple([value for value in sublist if value]) for sublist in csv_data]
             data = [item for item in filtered_data if len(item) >= 2]
         except Exception as e:
-            self.logger.error(f'Exception raised: {e}')
+            setup_logging().error(f'Exception raised: {e}')
             raise Exception(e)
         return data
