@@ -19,9 +19,8 @@ if not exist "%ROOT_DIR%\Allure_Reports\allure-results" (
     mkdir "%ROOT_DIR%\Allure_Reports\allure-results"
 )
 
-REM Archive the Reports directory if it exists
+REM Delete the Reports directory if it exists
 if exist "%ROOT_DIR%\Allure_Reports\allure-results" (
-    powershell.exe -Command "Add-Type -A 'System.IO.Compression.FileSystem'; [IO.Compression.ZipFile]::CreateFromDirectory('%ROOT_DIR%\Allure_Reports\allure-results', '%ARCHIVE_DIR%\%ARCHIVE_NAME%')"
     rmdir /S /Q "%ROOT_DIR%\Allure_Reports\allure-results")
 
 REM Run Behave tests with Allure formatter
@@ -35,5 +34,18 @@ echo Browser: Chrome
 echo Environment: QA
 ) > "%ROOT_DIR%\Allure_Reports\allure-results\environment.properties"
 
-REM Serve the Allure report on the local server
+REM Delete the Reports directory if it exists
+if exist "%ROOT_DIR%\Allure_Reports\allure-results" (
+    rmdir /S /Q "%ROOT_DIR%\Allure_Reports\allure-reports"
+)
+
+REM Generate the Allure report
+call allure generate %ROOT_DIR%\Allure_Reports\allure-results -o %ROOT_DIR%\Allure_Reports\allure-reports --clean
+
+REM Copy the history folder to allure-results
+if exist "%ROOT_DIR%\Allure_Reports\allure-reports\history" (
+    xcopy /E /I /Y "%ROOT_DIR%\Allure_Reports\allure-reports\history" "%ROOT_DIR%\Allure_Reports\allure-results\history"
+)
+
+REM Serve the allure results
 allure serve %ROOT_DIR%\Allure_Reports\allure-results
