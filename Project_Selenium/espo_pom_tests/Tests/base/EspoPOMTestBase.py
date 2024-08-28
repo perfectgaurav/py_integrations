@@ -3,15 +3,15 @@ from Client.client_selenium.SeleniumDriverFactory import SeleniumDriverFactory
 from Core.driver.api.DriverOptions import DriverOptions
 from Core.utilities.AutomationFrameworkException import AutomationFrameworkException
 from Core.utilities.logger_helper import setup_logging
-from Core.utilities.validate import BaseValidator
 from Core.video_recording import ScreenRecorder
 from Core.webdriver.Browser import Browser
 from Runner.TestCaseBase import TestCaseBase
 from Project_Selenium.espo_pom_tests.Config.EspoConfigHolder import EspoConfigHolder
 
 
-class EspoPOMTestBase(TestCaseBase, BaseValidator):
+class EspoPOMTestBase(TestCaseBase):
     def __init__(self):
+        self.logs = setup_logging()
         self.web_driver = None
         self.selenium_driver_factory = SeleniumDriverFactory()
         self.selenium_abstract_driver = None
@@ -20,7 +20,7 @@ class EspoPOMTestBase(TestCaseBase, BaseValidator):
         self.recorder = ScreenRecorder(EspoConfigHolder.get_instance().video_output_file)
 
     def before_method(self):
-        self.logger.info("Initializing WebDriver")
+        self.logs.info("Initializing WebDriver")
         # Fetch configuration values
         esp_config = EspoConfigHolder.get_instance()
         browser_type = esp_config.initiate_browser
@@ -32,10 +32,10 @@ class EspoPOMTestBase(TestCaseBase, BaseValidator):
         # Create WebDriver instance
         self.web_driver = self.create_web_driver(options)
         if not self.web_driver:
-            self.logger.error("Failed to create WebDriver instance.")
+            self.logs.error("Failed to create WebDriver instance.")
             raise RuntimeError("Failed to create WebDriver instance.")
 
-        self.logger.info("WebDriver initialized successfully")
+        self.logs.info("WebDriver initialized successfully")
 
         # Initialize SeleniumAbstractDriver
         self.initialize_selenium_abstract_driver()
@@ -45,15 +45,15 @@ class EspoPOMTestBase(TestCaseBase, BaseValidator):
         return self.selenium_abstract_driver
 
     def after_method(self):
-        self.logger.info("Quitting SeleniumAbstractDriver and WebDriver")
+        self.logs.info("Quitting SeleniumAbstractDriver and WebDriver")
         if self.selenium_abstract_driver:
             self.selenium_abstract_driver.quit()
             self.selenium_abstract_driver = None
-            self.logger.info("SeleniumAbstractDriver quit successfully")
+            self.logs.info("SeleniumAbstractDriver quit successfully")
         if self.web_driver:
             self.web_driver.quit()
             self.web_driver = None
-            self.logger.info("WebDriver quit successfully")
+            self.logs.info("WebDriver quit successfully")
         # End Recording
         self.recorder.stop_recording()
 
@@ -87,6 +87,6 @@ class EspoPOMTestBase(TestCaseBase, BaseValidator):
         return self.selenium_driver_factory.create_concrete(options).get_web_driver()
 
     def initialize_selenium_abstract_driver(self):
-        self.logger.info("Initializing SeleniumAbstractDriver")
+        self.logs.info("Initializing SeleniumAbstractDriver")
         self.selenium_abstract_driver = SeleniumAbstractDriver(self.web_driver)
-        self.logger.info("SeleniumAbstractDriver initialized successfully")
+        self.logs.info("SeleniumAbstractDriver initialized successfully")
