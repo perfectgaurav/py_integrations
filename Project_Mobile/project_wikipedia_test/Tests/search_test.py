@@ -37,7 +37,8 @@ class TestSearch:
     @allure.title("Valid Search Test in Android")
     @pytest.mark.parametrize("input_search", TestDataProvider().credentials('verifySearch'))
     def test_search(self, search_page, input_search):
-        search_page.search_text(input_search)
+        result = search_page.search_text(input_search)
+        assert_equals(result, str(input_search[0]))
 
 
     @reporting_meta_data(issue_id="XRAYP-433")

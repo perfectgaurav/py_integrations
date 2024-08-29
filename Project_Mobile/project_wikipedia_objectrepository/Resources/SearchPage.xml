@@ -21,11 +21,4 @@
       <Value>(//android.widget.TextView[contains(@resource-id, 'page_list_item_title')])[1]</Value>
     </ElementProperty>
   </Element>
-    <Element>
-    <NameOfElement>Heading</NameOfElement>
-    <ElementProperty>
-      <Type>id</Type>
-      <Value>org.wikipedia:id/view_page_title_text</Value>
-    </ElementProperty>
-  </Element>
 </Modules>
