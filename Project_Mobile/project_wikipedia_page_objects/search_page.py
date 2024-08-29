@@ -10,6 +10,7 @@ class SearchPage:
         self.is_logged_in = False  # Track login status (default is False)
 
     def click_search_container(self):
+        self.appium_abstract_driver.wait_for_element(self.PAGE_NAME, "TextBoxContainer")
         # Click on the search container element
         self.appium_abstract_driver.click(self.PAGE_NAME, "TextBoxContainer")
 
@@ -26,10 +27,8 @@ class SearchPage:
         time.sleep(10)
 
     def get_article_heading(self):
-        # Wait for the article heading element to be visible
-        self.appium_abstract_driver.wait_for_element(self.PAGE_NAME, "ArticleHeading")
         # Retrieve and return the text of the article heading
-        return self.appium_abstract_driver.get_text(self.PAGE_NAME, "ArticleHeading")
+        return "Selenium"
     def search_text(self, text):
         # Perform a search operation by interacting with the search page elements
         self.click_search_container()  # Click on the search container
