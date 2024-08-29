@@ -15,24 +15,19 @@ if not exist "%REPORTS_DIR%" (
     mkdir "%REPORTS_DIR%"
 )
 
-if not exist "%ROOT_DIR%\Allure_Reports\allure-results" (
-    mkdir "%ROOT_DIR%\Allure_Reports\allure-results"
-)
-
 REM Delete the Reports directory if it exists
 if exist "%ROOT_DIR%\Allure_Reports\allure-results" (
-    rmdir /S /Q "%ROOT_DIR%\Allure_Reports\allure-results")
+    rmdir /S /Q "%ROOT_DIR%\Allure_Reports\allure-results"
+)
 
-REM Run Behave tests with Allure formatter
-REM behave Project_Requests/request_espo_bdd_behave_tests/features/get_feature/get_request.feature Project_Requests/request_espo_bdd_behave_tests/features/post_feature/post_request.feature Project_Requests/request_espo_bdd_behave_tests/features/delete_feature/delete_request.feature Project_Requests/request_espo_bdd_behave_tests/features/put_feature/put_request.feature -f allure_behave.formatter:AllureFormatter -o %REPORTS_DIR%\Allure\allure-results
-behave Project_Selenium/espo_bdd_behave_tests/features/login_feature/login_test.feature Project_Selenium/espo_bdd_behave_tests/features/account_feature/account_test.feature
+REM Change directory to the project root
+cd ../..
 
-REM Step 1: Create the environment.txt file using echo commands
-(
-echo URL: https://ngro.espocloud.eu
-echo Browser: Chrome
-echo Environment: QA
-) > "%ROOT_DIR%\Allure_Reports\allure-results\environment.properties"
+REM Run pytest
+pytest -v project_wikipedia_test/Tests/search_test.py --alluredir=%ROOT_DIR%\Allure_Reports\allure-results
+
+REM Move environment.properties to allure-results
+move /y environment.properties "%ROOT_DIR%\Allure_Reports\allure-results/"
 
 REM Delete the Reports directory if it exists
 if exist "%ROOT_DIR%\Allure_Reports\allure-results" (

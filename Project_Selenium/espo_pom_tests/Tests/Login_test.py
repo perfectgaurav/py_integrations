@@ -1,6 +1,5 @@
 import pytest
 import allure
-from Core.annotation.ReportingMetaData import reporting_meta_data
 from Core.utilities.AssertUtil import *
 from Reporter.allure_reporter.allure_report import AllureReporter
 from Project_Selenium.espo_data.JsonTestProvider import JsonTestProvider

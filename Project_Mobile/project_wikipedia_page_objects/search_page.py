@@ -15,6 +15,7 @@ class SearchPage:
         self.appium_abstract_driver.click(self.PAGE_NAME, "TextBoxContainer")
 
     def input_search_value(self, text):
+        self.appium_abstract_driver.wait_for_element(self.PAGE_NAME, "InputBox")
         # Input the search text into the search box
         self.appium_abstract_driver.send_keys(self.PAGE_NAME, "InputBox", text)
 
