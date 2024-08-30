@@ -19,10 +19,6 @@ if not exist "%ROOT_DIR%\Allure_Reports\allure-results" (
     mkdir "%ROOT_DIR%\Allure_Reports\allure-results"
 )
 
-REM Delete the Reports directory if it exists
-if exist "%ROOT_DIR%\Allure_Reports\allure-results" (
-    rmdir /S /Q "%ROOT_DIR%\Allure_Reports\allure-results")
-
 REM Run Behave tests with Allure formatter
 behave Project_Selenium/espo_bdd_behave_tests/features/login_feature/login_test.feature Project_Selenium/espo_bdd_behave_tests/features/account_feature/account_test.feature
 

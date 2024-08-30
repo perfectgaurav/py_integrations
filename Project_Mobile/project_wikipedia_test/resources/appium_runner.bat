@@ -16,15 +16,15 @@ if not exist "%REPORTS_DIR%" (
 )
 
 REM Delete the Reports directory if it exists
-if exist "%ROOT_DIR%\Allure_Reports\allure-results" (
-    rmdir /S /Q "%ROOT_DIR%\Allure_Reports\allure-results"
-)
+REM if exist "%ROOT_DIR%\Allure_Reports\allure-results" (
+REM     rmdir /S /Q "%ROOT_DIR%\Allure_Reports\allure-results"
+REM )
 
 REM Change directory to the project root
 cd ../..
 
 REM Run pytest
-pytest -v project_wikipedia_test/Tests/search_test.py --alluredir=%ROOT_DIR%\Allure_Reports\allure-results
+pytest -v project_wikipedia_test/Tests/search_test_android.py --alluredir=%ROOT_DIR%\Allure_Reports\allure-results
 
 REM Move environment.properties to allure-results
 move /y environment.properties "%ROOT_DIR%\Allure_Reports\allure-results/"

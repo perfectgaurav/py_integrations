@@ -33,15 +33,6 @@ def search_page_ios(setup_teardown):
 
 class TestSearch:
     @allure.severity(allure.severity_level.CRITICAL)
-    @AllureReport.allure_step_logger('Checking the functionality of Search component')
-    @allure.description("This test method is search data on wikipedia Native application on Android.")
-    @allure.title("Valid Search Test in Android")
-    @pytest.mark.parametrize("input_search", TestDataProvider().credentials('verifySearch'))
-    def test_search(self, search_page, input_search):
-        result = search_page.search_text(input_search)
-        assert_equals(result, str(input_search[0]))
-
-    @allure.severity(allure.severity_level.CRITICAL)
     @AllureReport.allure_step_logger('Search in Input Value on IOS')
     @allure.description(
         "This test method is search data on wikipedia web application on ios safari using Browser Stack.")

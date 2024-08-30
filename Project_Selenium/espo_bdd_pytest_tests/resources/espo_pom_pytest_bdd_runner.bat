@@ -15,11 +15,6 @@ if not exist "%REPORTS_DIR%" (
     mkdir "%REPORTS_DIR%"
 )
 
-REM Delete the Reports directory if it exists
-if exist "%ROOT_DIR%\Allure_Reports\allure-results" (
-    rmdir /S /Q "%ROOT_DIR%\Allure_Reports\allure-results"
-    )
-
 REM Change directory to the project root
 cd ../..
 

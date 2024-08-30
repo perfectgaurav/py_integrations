@@ -1,7 +1,7 @@
 class WikiConfig:
     def __init__(self):
-        self.application_type = "BrowserStackIosWebApp"  # Type of application being tested on BrowserStack
-        # self.application_type = "AndroidNativeApp"  # Type of application being tested
+        # self.application_type = "BrowserStackIosWebApp"  # Type of application being tested on BrowserStack
+        self.application_type = "AndroidNativeApp"  # Type of application being tested
 
         # Configuration for Android native application testing
         self.platform_name = "Android"  # Platform on which the app is running
@@ -14,8 +14,8 @@ class WikiConfig:
         self.no_reset = True  # Do not reset the app state between sessions
 
         # Configuration for BrowserStack iOS web application testing
-        self.user_name = "mohitsharma_34IS59"  # BrowserStack username
-        self.access_key = "a586kzUby7ohgQa1nxkA"  # BrowserStack access key
+        self.user_name = "sanyamgupta_hRwc7E"  # BrowserStack username
+        self.access_key = "F3PbZcSzZSuccopMe9F3"  # BrowserStack access key
         self.project_name = "My Appium Project"  # Name of the Appium project
         self.build_name = "Wikipedia Web Test"  # Name of the build
         self.session_name = "Wikipedia Search Test on Safari"  # Name of the session
