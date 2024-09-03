@@ -1,0 +1,40 @@
+{
+  "MAXIMIZE_BTN": {
+    "title": "Maximize",
+    "control_type": "Button"
+  },
+  "NEW_ORDER_BTN": {
+    "title": "New Order",
+    "control_type": "Button"
+  },
+  "QUANTITY_FIELD": {
+    "title": "1",
+    "control_type": "Edit"
+  },
+   "CUSTOMER_NAME_FIELD": {
+    "auto_id": "Edit7",
+    "name": "Customer Name:Edit"
+  },
+  "MASTERCARD_RADIO_BTN": {
+    "title": "MasterCard",
+    "control_type": "RadioButton"
+  },
+  "CLOSE_BTN": {
+    "title": "Close",
+    "control_type": "Button"
+  },
+  "DELETE_ORDER_BTN": {
+    "title": "Delete Order",
+    "control_type": "Button"
+  },
+  "CONFIRM_DELETE_YES_BTN": {
+    "title": "Yes",
+    "auto_id": "6",
+    "control_type": "Button"
+  },
+  "SAVE_NO_BTN": {
+    "title": "No",
+    "auto_id": "7",
+    "control_type": "Button"
+  }
+}
