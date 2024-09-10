@@ -1,10 +1,12 @@
+import time
+
 import pytest
 import allure
 from Core.utilities.AssertUtil import *
 from Reporter.allure_reporter.allure_report import AllureReporter
 from Project_Mobile.project_wikipedia_data.test_data_provider import TestDataProvider
+from Project_Mobile.project_wikipedia_page_objects.login_page import LoginPage
 from Project_Mobile.project_wikipedia_page_objects.search_page import SearchPage
-from Project_Mobile.project_wikipedia_page_objects.search_page_ios import SearchPageIOS
 from Project_Mobile.project_wikipedia_test.Tests.base.wiki_test_base import WikiTestBase
 
 
@@ -24,12 +26,10 @@ def search_page(setup_teardown):
     search_page = SearchPage(setup_teardown.appium_abstract_driver)
     return search_page
 
-
 @pytest.fixture(autouse=True)
-def search_page_ios(setup_teardown):
-    search_page_ios = SearchPageIOS(setup_teardown.appium_abstract_driver)
-    return search_page_ios
-
+def login_page(setup_teardown):
+    login_page = LoginPage(setup_teardown.appium_abstract_driver)
+    return login_page
 
 class TestSearch:
     @allure.severity(allure.severity_level.CRITICAL)
@@ -40,3 +40,13 @@ class TestSearch:
     def test_search(self, search_page, input_search):
         result = search_page.search_text(input_search)
         assert_equals(result, str(input_search[0]))
+
+
+
+    @allure.severity(allure.severity_level.CRITICAL)
+    @AllureReport.allure_step_logger('Checking the functionality of Search component')
+    @allure.description("This test method is search data on wikipedia Native application on Android.")
+    @allure.title("Valid Search Test in Android")
+    @pytest.mark.parametrize("input_search,user,password", TestDataProvider().credentials('login'))
+    def test_login(self, login_page,input_search, user,password):
+        assert_equals(login_page.login(user,password),True)

@@ -21,4 +21,18 @@
       <Value>//span[@class='mw-page-title-main']</Value>
     </ElementProperty>
   </Element>
+  <Element>
+    <NameOfElement>Wiktionary</NameOfElement>
+    <ElementProperty>
+      <Type>xpath</Type>
+      <Value>//span[text()='Wiktionary']</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>Wiktionary_logo</NameOfElement>
+    <ElementProperty>
+      <Type>xpath</Type>
+      <Value>//span[@class='central-textlogo']</Value>
+    </ElementProperty>
+  </Element>
 </Modules>

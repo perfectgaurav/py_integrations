@@ -30,17 +30,6 @@ class WikiTestBase:
         self.options.app_package = config.app_package
         self.options.no_reset_app = config.no_reset
 
-        # Set BrowserStack options for IOS
-        self.options.browser_stack_user = config.user_name
-        self.options.browser_stack_key = config.access_key
-        self.options.browser_stack_project_name = config.project_name
-        self.options.browser_stack_build_version = config.build_name
-        self.options.browser_stack_session_name = config.session_name
-        self.options.browser_stack_device = config.device_name_ios
-        self.options.browser_stack_os_version = config.os_version
-        self.options.browser = config.browser_name
-        self.options.application_url = config.application_url
-
         # Create the Appium WebDriver instance using the configured options
         self.appium_web_driver = self.appium_driver_factory.create_concrete(self.options)
 

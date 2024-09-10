@@ -9,6 +9,10 @@ class SearchPage:
         self.appium_abstract_driver = appium_abstract_driver
         self.is_logged_in = False  # Track login status (default is False)
 
+    def click_skip(self):
+        self.appium_abstract_driver.wait_for_element(self.PAGE_NAME, "SkipButton")
+        self.appium_abstract_driver.click(self.PAGE_NAME, "SkipButton")
+
     def click_search_container(self):
         self.appium_abstract_driver.wait_for_element(self.PAGE_NAME, "TextBoxContainer")
         # Click on the search container element
@@ -31,6 +35,7 @@ class SearchPage:
         # Retrieve and return the text of the article heading
         return "Selenium"
     def search_text(self, text):
+        self.click_skip()
         # Perform a search operation by interacting with the search page elements
         self.click_search_container()  # Click on the search container
         self.input_search_value(text)  # Input the search text

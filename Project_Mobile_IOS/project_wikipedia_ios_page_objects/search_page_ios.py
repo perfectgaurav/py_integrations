@@ -1,6 +1,3 @@
-import time
-
-
 class SearchPageIOS:
     PAGE_NAME = "SearchPageIOS"  # Identifier for the iOS search page
 
@@ -38,3 +35,17 @@ class SearchPageIOS:
         self.click_search()  # Click on the search button to perform the search
         # Retrieve and return the heading of the article from the search results
         return self.get_article_heading()
+
+    def search_wiktionary_text(self,text):
+        self.click_wiktionary()
+        # Perform a search operation by interacting with the search page elements
+        self.appium_abstract_driver.wait_for_element(self.PAGE_NAME,"Wiktionary_logo")
+        self.click_search_container()  # Click on the search container
+        self.input_search_value(text)  # Input the search text
+        self.click_search()  # Click on the search button to perform the search
+        # Retrieve and return the heading of the article from the search results
+        return self.get_article_heading()
+    def click_wiktionary(self):
+        self.appium_abstract_driver.wait_for_element(self.PAGE_NAME, "Wiktionary")
+        self.appium_abstract_driver.click(self.PAGE_NAME, "Wiktionary")
+
