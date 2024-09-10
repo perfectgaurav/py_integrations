@@ -1,12 +1,13 @@
 import json
+import time
 
 from Client.client_win.HelperMethods import HelperMethods
 
 
 class PageObject:
-    def __init__(self, app, locator_file):
+    def __init__(self, app, main_window, locator_file):
         self.page_name = "Orders"
-        self.helper = HelperMethods(app)
+        self.helper = HelperMethods(app, main_window)
         self.locators = self.load_locators(
             locator_file=r"C:\AQT_Projects\New folder\A2A.DRIVEN_PythonIntegrations\Project_Win\win_objectrepository\Resources\Orders.json")
 
@@ -57,6 +58,7 @@ class PageObject:
         """Deletes the current order."""
         locator = self.get_locator('DELETE_ORDER_BTN')
         self.helper.click_input(locator)
+        time.sleep(1)
         confirm_locator = self.get_locator('CONFIRM_DELETE_YES_BTN')
         self.helper.click_input(confirm_locator)
 
