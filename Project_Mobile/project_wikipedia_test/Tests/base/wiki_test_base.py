@@ -1,6 +1,9 @@
+import inspect
+
 from Client.client_appium.AbstractAppiumDriver import AbstractAppiumDriver
 from Client.client_appium.AppiumDriverFactory import AppiumDriverFactory
 from Core.driver.api.DriverOptions import DriverOptions
+from Core.utilities.file_reader import get_absolute
 from Project_Mobile.project_wikipedia_test.config.wiki_config_holder import WikiConfigHolder
 
 
@@ -12,9 +15,12 @@ class WikiTestBase:
         self.appium_abstract_driver = None  # Placeholder for the abstract Appium driver
         self.options = DriverOptions()  # Options object for configuring the Appium driver
 
+    # Method to be called before each test method
     def before_method(self):
-        # Method to be called before each test method
-
+        caller_frame = inspect.stack()[1]
+        # Extract the file path from the frame
+        caller_file_path = caller_frame[1]
+        project_path = caller_file_path
         # Retrieve configuration settings from the WikiConfigHolder singleton instance
         config = WikiConfigHolder.get_instance()
 
@@ -23,7 +29,7 @@ class WikiTestBase:
         # Set Appium driver options based on the configuration for Appium
         self.options.platform_version = config.platform_version
         self.options.device_name = config.device_name
-        self.options.apk_path = config.app
+        self.options.apk_path = get_absolute(config.app, project_path)
         self.options.automation_name = config.automation_name
         self.options.platform_name = config.platform_name
         self.options.app_activity = config.app_activity
