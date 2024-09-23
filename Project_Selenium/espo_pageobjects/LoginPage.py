@@ -1,6 +1,7 @@
 import time
 from Client.client_selenium.SeleniumDriverFactory import SeleniumDriverFactory
 from Core.utilities.Waiter import Waiter
+from selenium.webdriver.common.by import By
 
 
 class LoginPage:
@@ -16,19 +17,120 @@ class LoginPage:
     def set_username(self, username):
         Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "UserNameTextBox").is_displayed())
         self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "UserNameTextBox").set_text(username)
+        self.selenium_abstract_driver.click_element(self.PAGE_NAME, "NextButton")
+
+        time.sleep(2)
 
     def set_password(self, password):
         Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "PasswordTextBox").is_displayed())
         self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "PasswordTextBox").set_text(password)
+        time.sleep(2)
 
     def click_login(self):
         Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "LoginButton").is_displayed())
         self.selenium_abstract_driver.click_element("LoginPage", "LoginButton")
+        time.sleep(2)
+
+    def click_yes(self):
+        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "LoginButton").is_displayed())
+        self.selenium_abstract_driver.click_element("LoginPage", "LoginButton")
+
+
+    def selectWeight(self):
+        time.sleep(20)
+        my_webdriver = self.selenium_abstract_driver.get_driver()
+
+        # Finding and traversing through the shadow DOM elements
+        shadow_host1 = my_webdriver.find_element(By.CSS_SELECTOR, '#app')
+        shadow_root1 = shadow_host1.shadow_root
+
+        time.sleep(1)
+        shadow_host2 = shadow_root1.find_element(By.CSS_SELECTOR, '#contentViewManager')
+        shadow_root2 = shadow_host2.shadow_root
+
+        time.sleep(1)
+        shadow_host3 = shadow_root2.find_element(By.CSS_SELECTOR, 'rock-content-view[id^="currentApp_"]')
+        shadow_root3 = shadow_host3.shadow_root
+
+        time.sleep(1)
+        shadow_host4 = shadow_root3.find_element(By.CSS_SELECTOR, 'app-dashboard[id^="app-dashboard-component-"]')
+        shadow_root4 = shadow_host4.shadow_root
+
+        time.sleep(1)
+        shadow_host5 = shadow_root4.find_element(By.CSS_SELECTOR, "rock-dashboard-widgets[contextdata='{}']")
+        shadow_root5 = shadow_host5.shadow_root
+
+        time.sleep(1)
+        shadow_host6 = shadow_root5.find_element(By.CSS_SELECTOR, 'rock-widget-panel')
+        shadow_root6 = shadow_host6.shadow_root
+
+        time.sleep(1)
+        shadow_host7 = shadow_root6.find_element(By.CSS_SELECTOR, '#rock-business-conditions-summary')
+        shadow_root7 = shadow_host7.shadow_root
+
+        time.sleep(1)
+        shadow_host8 = shadow_root7.find_element(By.CSS_SELECTOR,
+                                                 'rock-business-conditions-summary[id^="rock-business-conditions-summary-component-"]')
+        shadow_root8 = shadow_host8.shadow_root
+
+        time.sleep(1)
+        shadow_host9 = shadow_root8.find_element(By.CSS_SELECTOR,
+                                                 'rock-business-conditions-summary-item-list[id^="rock-business-conditions-summary-item-list-component-"]')
+        shadow_root9 = shadow_host9.shadow_root
+
+        time.sleep(1)
+        shadow_host10 = shadow_root9.find_element(By.CSS_SELECTOR, 'rock-business-conditions-summary-item:nth-child(9)')
+        shadow_root10 = shadow_host10.shadow_root
+
+        # Now interact with the final element
+        final_element = shadow_root10.find_element(By.CSS_SELECTOR, '.list-item.half-width')
+
+        final_element.click();
+
+    def SelectSKU(self):
+        #to be made
+        # This Element is inside 9 nested shadow DOM.
+
+        my_webdriver = self.selenium_abstract_driver.get_driver()
+
+        css_selectors = [
+            "#app",
+            "#contentViewManager",
+            "#currentApp_rsBhpqsx1rZC15gOYK",
+            "#app-entity-discovery-component-rs3ItOkq4B6FZAaDBs",
+            "#entitySearchDiscoveryGrid",
+            "#entitySearchGrid",
+            "#entityGrid",
+            "pebble-grid[pagesize='50']",
+            "#grid"
+        ]
+
+        shadow_root = my_webdriver.find_element(By.CSS_SELECTOR, css_selectors[0])
+
+        for selector in css_selectors[1:]:
+            shadow_root = self.get_shadow_root(shadow_root.find_element(By.CSS_SELECTOR, selector))
+            time.sleep(1)  # Sleep to wait for any loading, adjust as necessary
+
+        target_element = shadow_root.find_element(By.CSS_SELECTOR, "div:nth-child(4) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2)")
+        target_element.click()
+
+
+
+    # Function to get shadow root
+    def get_shadow_root(self,element):
+        my_webdriver = self.selenium_abstract_driver.get_driver()
+        return my_webdriver.execute_script('return arguments[0].shadowRoot', element)
+
+
+
+
 
     def login_to_espo(self, username, password):
         self.set_username(username)
         self.set_password(password)
         self.click_login()
+        self.click_yes()
+
 
     def click_account(self):
         Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "AccountOption").is_displayed())

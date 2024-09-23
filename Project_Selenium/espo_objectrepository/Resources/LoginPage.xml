@@ -3,22 +3,29 @@
   <Element>
     <NameOfElement>UserNameTextBox</NameOfElement>
     <ElementProperty>
-      <Type>id</Type>
-      <Value>field-userName</Value>
+      <Type>xpath</Type>
+      <Value>//input[@type='email']</Value>
     </ElementProperty>
   </Element>
   <Element>
     <NameOfElement>PasswordTextBox</NameOfElement>
     <ElementProperty>
-      <Type>id</Type>
-      <Value>field-password</Value>
+      <Type>xpath</Type>
+      <Value>//input[@type='password']</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>NextButton</NameOfElement>
+    <ElementProperty>
+      <Type>xpath</Type>
+      <Value>//input[@type='submit']</Value>
     </ElementProperty>
   </Element>
   <Element>
     <NameOfElement>LoginButton</NameOfElement>
     <ElementProperty>
       <Type>xpath</Type>
-      <Value>//button[@id='btn-login']</Value>
+      <Value>//input[@type='submit']</Value>
     </ElementProperty>
   </Element>
   <Element>

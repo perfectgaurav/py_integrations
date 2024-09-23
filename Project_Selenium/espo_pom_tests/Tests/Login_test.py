@@ -35,6 +35,7 @@ class TestLogin:
     @pytest.mark.parametrize("username,password,pagetitle", TestDataProvider().credentials('verifyLogin'))
     def test_login(self, login_page, username, password, pagetitle):
         login_page.login_to_espo(username, password)
+        login_page.selectWeight()
         assert_equals(login_page.page_title(), pagetitle)
 
     @allure.severity(allure.severity_level.NORMAL)
