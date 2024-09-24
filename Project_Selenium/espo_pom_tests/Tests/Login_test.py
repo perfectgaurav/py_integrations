@@ -34,8 +34,11 @@ class TestLogin:
     @allure.title("Valid Login Test")
     @pytest.mark.parametrize("username,password,pagetitle", TestDataProvider().credentials('verifyLogin'))
     def test_login(self, login_page, username, password, pagetitle):
-        login_page.login_to_espo(username, password)
-        login_page.selectWeight()
+        login_page.login_to_syndigo(username, password)
+        login_page.expand_business_conditions()
+        login_page.select_weight_failures()
+        login_page.select_sku_failures()
+        login_page.select_weight_attribute()
         assert_equals(login_page.page_title(), pagetitle)
 
     @allure.severity(allure.severity_level.NORMAL)
@@ -44,5 +47,5 @@ class TestLogin:
     @allure.title("Invalid Login Test")
     @pytest.mark.parametrize("username,password", JsonTestProvider().credentials('invalidCredentials'))
     def test_invalid_login(self, login_page, username, password):
-        login_page.login_to_espo(username, password)
+        login_page.login_to_syndigo(username, password)
         assert_not_equals(login_page.is_login_button_displayed, False)

@@ -1,7 +1,13 @@
 import time
+
+from Core.utilities.logger_helper import setup_logging
+from selenium.common import NoSuchElementException
+from selenium.webdriver.support import expected_conditions as EC
+
 from Client.client_selenium.SeleniumDriverFactory import SeleniumDriverFactory
 from Core.utilities.Waiter import Waiter
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support.wait import WebDriverWait
 
 
 class LoginPage:
@@ -9,6 +15,7 @@ class LoginPage:
 
     def __init__(self, selenium_abstract_driver):
         self.page_name = "LoginPage"  # Define page_name here
+        self.logs = setup_logging()
         self.selenium_driver_factory = SeleniumDriverFactory()
         self.web_driver = selenium_abstract_driver.web_driver
         self.selenium_abstract_driver = selenium_abstract_driver
@@ -36,7 +43,7 @@ class LoginPage:
         self.selenium_abstract_driver.click_element("LoginPage", "LoginButton")
 
 
-    def selectWeight(self):
+    def select_weight(self):
         time.sleep(20)
         my_webdriver = self.selenium_abstract_driver.get_driver()
 
@@ -85,47 +92,136 @@ class LoginPage:
         # Now interact with the final element
         final_element = shadow_root10.find_element(By.CSS_SELECTOR, '.list-item.half-width')
 
-        final_element.click();
+        final_element.click()
 
-    def SelectSKU(self):
-        #to be made
-        # This Element is inside 9 nested shadow DOM.
+    def traverse_shadow_dom(self,driver, selectors):
+        """Function to traverse through shadow DOM elements and return the final shadow root."""
+        shadow_root = driver
+        for selector in selectors:
+            self.logs.info("Navigating to shadow dom for selector: "+selector)
+            shadow_host = shadow_root.find_element(By.CSS_SELECTOR, selector)
+            shadow_root = shadow_host.shadow_root
+            time.sleep(1)  # Optional: Keep for ensuring elements are loaded properly.
+        return shadow_root
 
+    def expand_business_conditions(self):
+        # Get the WebDriver instance
         my_webdriver = self.selenium_abstract_driver.get_driver()
 
-        css_selectors = [
+        # List of CSS selectors to traverse through shadow DOM
+        selectors = [
             "#app",
             "#contentViewManager",
-            "#currentApp_rsBhpqsx1rZC15gOYK",
-            "#app-entity-discovery-component-rs3ItOkq4B6FZAaDBs",
-            "#entitySearchDiscoveryGrid",
-            "#entitySearchGrid",
-            "#entityGrid",
-            "pebble-grid[pagesize='50']",
-            "#grid"
+            "rock-content-view[id^='currentApp_']",
+            "app-dashboard[id^='app-dashboard-component-']",
+            "rock-dashboard-widgets",
+            "rock-widget-panel",
+            "#rock-business-conditions-summary",
+            "pebble-card-v2[id='2']"
         ]
 
-        shadow_root = my_webdriver.find_element(By.CSS_SELECTOR, css_selectors[0])
+        # Traverse through the shadow DOM elements and get the final shadow root
+        final_shadow_root = self.traverse_shadow_dom(my_webdriver, selectors)
 
-        for selector in css_selectors[1:]:
-            shadow_root = self.get_shadow_root(shadow_root.find_element(By.CSS_SELECTOR, selector))
-            time.sleep(1)  # Sleep to wait for any loading, adjust as necessary
+        # Now interact with the final element
+        final_element = final_shadow_root.find_element(By.CSS_SELECTOR, '#maximize')
+        final_element.click()
 
-        target_element = shadow_root.find_element(By.CSS_SELECTOR, "div:nth-child(4) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2)")
-        target_element.click()
-
-
-
-    # Function to get shadow root
-    def get_shadow_root(self,element):
+    def select_weight_failures(self):
+        # Get the WebDriver instance
         my_webdriver = self.selenium_abstract_driver.get_driver()
-        return my_webdriver.execute_script('return arguments[0].shadowRoot', element)
 
+        # List of CSS selectors to traverse through shadow DOM
+        selectors = [
+            '#app',
+            '#contentViewManager',
+            'rock-content-view[id^="currentApp_"]',
+            'app-dashboard[id^="app-dashboard-component-"]',
+            'rock-dashboard-widgets[contextdata="{}"]',
+            'rock-widget-panel',
+            '#rock-business-conditions-summary',
+            'rock-business-conditions-summary[id^="rock-business-conditions-summary-component-"]',
+            'rock-business-conditions-summary-item-list[id^="rock-business-conditions-summary-item-list-component-"]'
+        ]
 
+        # Traverse through the shadow DOM elements and get the final shadow root
+        final_shadow_root = self.traverse_shadow_dom(my_webdriver, selectors)
 
+        # Now find the items dynamically
+        try:
+            items = final_shadow_root.find_elements(By.CSS_SELECTOR, "rock-business-conditions-summary-item")
+            element_found = False
 
+            # Iterate through each rock-business-conditions-summary-item
+            for item in reversed(items):
+                item_shadow = item.shadow_root  # Get the shadow root for each item
 
-    def login_to_espo(self, username, password):
+                # Try to find your target element inside this item's shadow root
+                try:
+                    target_element = item_shadow.find_element(By.CSS_SELECTOR, 'div[title="SKU - Weight Comparison"]')
+                    if target_element:
+                        element_found = True
+                        target_element.click()  # Perform action on the target element
+                        break  # Exit loop if found
+                except NoSuchElementException:
+                    # Element not found in this item, continue to next
+                    continue
+
+            if not element_found:
+                print("Element not found in any of the items.")
+        except NoSuchElementException:
+            print("No items found.")
+
+    def select_sku_failures(self):
+        # Get the WebDriver instance
+        my_webdriver = self.selenium_abstract_driver.get_driver()
+
+        # List of CSS selectors to traverse through shadow DOM
+        selectors = [
+            '#app',
+            '#contentViewManager',
+            'rock-content-view[id^="currentApp_"]',
+            'app-entity-discovery[id^="app-entity-discovery-component-"]',
+            '#entitySearchDiscoveryGrid',
+            '#entitySearchGrid',
+            '#entityGrid',
+            'pebble-grid[pagesize=\'50\']',
+            '#grid'
+        ]
+
+        # Traverse through the shadow DOM elements and get the final shadow root
+        final_shadow_root = self.traverse_shadow_dom(my_webdriver, selectors)
+
+        # Now interact with the final element
+        final_element = final_shadow_root.find_element(By.CSS_SELECTOR, 'div:nth-child(4) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2)')
+        final_element.click()
+
+    def select_weight_attribute(self):
+        # Get the WebDriver instance
+        my_webdriver = self.selenium_abstract_driver.get_driver()
+
+        # List of CSS selectors to traverse through shadow DOM
+        selectors = [
+            '#app',
+            '#contentViewManager',
+            'rock-content-view[id^="currentApp_"]',
+            'app-entity-manage[id^="app-entity-manage-component-"]',
+            '#rockDetailTabs',
+            '#rockTabs',
+            'rock-entity-summary[id^="rock-entity-summary-component-"]',
+            '#rsyHuRpXhzoEQYq2BR',
+            '#rock-entity-tofix',
+            'rock-entity-tofix[id^="rock-entity-tofix-component-"]'
+        ]
+
+        # Traverse through the shadow DOM elements and get the final shadow root
+        final_shadow_root = self.traverse_shadow_dom(my_webdriver, selectors)
+
+        # Now interact with the final element
+        final_element = final_shadow_root.find_element(By.CSS_SELECTOR, 'div:nth-child(3) > pebble-accordion:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1)')
+        final_element.click()
+
+    def login_to_syndigo(self, username, password):
         self.set_username(username)
         self.set_password(password)
         self.click_login()

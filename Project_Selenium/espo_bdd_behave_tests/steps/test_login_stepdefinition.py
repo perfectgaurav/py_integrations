@@ -19,7 +19,7 @@ AllureReport = AllureReporter()
 @AllureReport.allure_step_logger('Inserting Username and Password')
 @when('I log in with username "username" and password "password"')
 def login(context):
-    context.login_page.login_to_espo(EspoConfigHolder.get_instance().username, EspoConfigHolder.get_instance().password)
+    context.login_page.login_to_syndigo(EspoConfigHolder.get_instance().username, EspoConfigHolder.get_instance().password)
 
 
 @AllureReport.allure_step_logger('Check successful login')
@@ -32,8 +32,8 @@ def check_login(context):
 @AllureReport.allure_step_logger('Inserting username and invalid password')
 @when('I log in with username "invalid_username" and password "invalid_password"')
 def invalid_credentials(context):
-    context.login_page.login_to_espo(EspoConfigHolder.get_instance().username,
-                                     EspoConfigHolder.get_instance().invalid_password)
+    context.login_page.login_to_syndigo(EspoConfigHolder.get_instance().username,
+                                        EspoConfigHolder.get_instance().invalid_password)
 
 
 @AllureReport.allure_step_logger('Check unsuccessful login')

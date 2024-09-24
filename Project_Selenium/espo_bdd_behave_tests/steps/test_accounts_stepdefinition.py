@@ -19,7 +19,7 @@ AllureReport = AllureReporter()
 @AllureReport.allure_step_logger('Inserting Username and Password')
 @given('I am logged in to Espo with valid credentials')
 def step_given_logged_in(context):
-    context.login_page.login_to_espo(EspoConfigHolder.get_instance().username, EspoConfigHolder.get_instance().password)
+    context.login_page.login_to_syndigo(EspoConfigHolder.get_instance().username, EspoConfigHolder.get_instance().password)
 
 
 @AllureReport.allure_step_logger('Search for account name')
