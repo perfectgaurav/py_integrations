@@ -2,6 +2,7 @@ import time
 
 from Core.utilities.logger_helper import setup_logging
 from selenium.common import NoSuchElementException
+from selenium.webdriver import ActionChains
 from selenium.webdriver.support import expected_conditions as EC
 
 from Client.client_selenium.SeleniumDriverFactory import SeleniumDriverFactory
@@ -126,6 +127,103 @@ class LoginPage:
         # Now interact with the final element
         final_element = final_shadow_root.find_element(By.CSS_SELECTOR, '#maximize')
         final_element.click()
+
+    def open_search_thing_domain(self):
+        # Get the WebDriver instance
+        my_webdriver = self.selenium_abstract_driver.get_driver()
+
+        # List of CSS selectors to traverse through shadow DOM
+        selectors = [
+            '#app',
+            'app-common',
+            'rock-navmenu[id="navMenu"]'
+        ]
+
+        # Traverse through the shadow DOM elements and get the final shadow root
+        pre_shadow_root = self.traverse_shadow_dom(my_webdriver, selectors)
+
+
+
+        # Now interact with the final element
+        final_element = pre_shadow_root.find_element(By.CSS_SELECTOR, '#pageMenuIcon_3')
+        final_element.click()
+
+        actions = ActionChains(my_webdriver)
+        # Move to the element to hover
+        actions.move_to_element(final_element).perform()
+        # Wait for a few seconds to see the effect (optional)
+        time.sleep(2)
+
+        self.click_open_search_thing_domain()
+
+    def click_open_search_thing_domain(self):
+        # Get the WebDriver instance
+        my_webdriver = self.selenium_abstract_driver.get_driver()
+
+        # List of CSS selectors to traverse through shadow DOM
+        selectors = [
+            '#app',
+            'app-common',
+            'rock-navmenu[id="navMenu"]',
+            'pebble-actions-dropdown'
+        ]
+
+        # Traverse through the shadow DOM elements and get the final shadow root
+        shadow_root = self.traverse_shadow_dom(my_webdriver, selectors)
+
+        # Now interact with the final element
+        final_element = shadow_root.find_element(By.CSS_SELECTOR, '#actionItem[title="Search Thing Domain "]')
+        final_element.click()
+        time.sleep(2)
+
+    def select_sku(self):
+        # Get the WebDriver instance
+        my_webdriver = self.selenium_abstract_driver.get_driver()
+
+        # List of CSS selectors to traverse through shadow DOM
+        selectors = [
+            '#app',
+            '#contentViewManager',
+            'rock-content-view[id^="currentApp_"]',
+            'app-entity-discovery[id^="app-entity-discovery-component-"]',
+            '#entitySearchDiscoveryGrid'
+        ]
+
+        # Traverse through the shadow DOM elements and get the final shadow root
+        shadow_root = self.traverse_shadow_dom(my_webdriver, selectors)
+
+        # Now interact with the final element
+        final_element = shadow_root.find_element(By.CSS_SELECTOR, '#pebble-tag')
+        final_element.click()
+        time.sleep(2)
+
+    def filter_sku(self):
+        # Get the WebDriver instance
+        my_webdriver = self.selenium_abstract_driver.get_driver()
+
+        # List of CSS selectors to traverse through shadow DOM
+        selectors = [
+            '#app',
+            '#contentViewManager',
+            'rock-content-view[id^="currentApp_"]',
+            'app-entity-discovery[id^="app-entity-discovery-component-"]',
+            '#entitySearchDiscoveryGrid',
+            '#entityTypeModelLov',
+            '#typeMpdelLov',
+            'pebble-grid[customclassname="ag-lov-theme"]',
+            '#grid',
+            'div:nth-child(4) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > pebble-lov-item:nth-child(1)'
+        ]
+
+        # Traverse through the shadow DOM elements and get the final shadow root
+        shadow_root = self.traverse_shadow_dom(my_webdriver, selectors)
+
+        # Now interact with the final element
+        final_element = shadow_root.find_element(By.CSS_SELECTOR, '.only-badge')
+        # Perform a click using JavaScript
+        my_webdriver.execute_script("arguments[0].click();", final_element)
+
+        time.sleep(2)
 
     def select_weight_failures(self):
         # Get the WebDriver instance
