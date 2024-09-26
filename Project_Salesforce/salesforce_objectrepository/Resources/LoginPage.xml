@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Modules>
+  <Element>
+    <NameOfElement>UserNameTextBox</NameOfElement>
+    <ElementProperty>
+      <Type>id</Type>
+      <Value>username</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>PasswordTextBox</NameOfElement>
+    <ElementProperty>
+      <Type>id</Type>
+      <Value>password</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>LoginButton</NameOfElement>
+    <ElementProperty>
+      <Type>id</Type>
+      <Value>Login</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>SetupMenu</NameOfElement>
+    <ElementProperty>
+      <Type>xpath</Type>
+      <Value>//*[@class='slds-icon-waffle']</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>verificationCode</NameOfElement>
+    <ElementProperty>
+      <Type>xpath</Type>
+      <Value>//label[text()='Verification Code']//following-sibling::div/input</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>verifyBtn</NameOfElement>
+    <ElementProperty>
+      <Type>xpath</Type>
+      <Value>//input[@value='Verify']</Value>
+    </ElementProperty>
+  </Element>
+
+</Modules>
