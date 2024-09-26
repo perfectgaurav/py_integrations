@@ -337,7 +337,145 @@ class LoginPage:
         final_element = final_shadow_root.find_element(By.CSS_SELECTOR, '#attributes-Dimensions')
         final_element.click()
 
-        time.sleep(10)
+
+    def edit_details(self):
+        # Get the WebDriver instance
+        my_webdriver = self.selenium_abstract_driver.get_driver()
+
+        # List of CSS selectors to traverse through shadow DOM
+        selectors = [
+            "#app",
+            "#contentViewManager",
+            "rock-content-view[id^='currentApp_']",
+            'app-entity-manage[id^="app-entity-manage-component-"]',
+            "rock-entity-detail-tabs#rockDetailTabs",
+            "rock-tabs#rockTabs",
+            'rock-attribute-split-screen[id^="rock-attribute-split-screen-component-"]',
+            "rock-attribute-manage",
+            "rock-attribute-list",
+            'rock-attribute[mode="view"]'
+        ]
+
+        # Traverse through the shadow DOM elements and get the final shadow root
+        final_shadow_root = self.traverse_shadow_dom(my_webdriver, selectors)
+
+        # Now interact with the final element
+        final_element = final_shadow_root.find_element(By.CSS_SELECTOR, '#rsEdit')
+
+        actions = ActionChains(my_webdriver)
+        # Move to the element to hover
+        actions.move_to_element(final_element).perform()
+        # Wait for a few seconds to see the effect (optional)
+        time.sleep(2)
+
+        final_element.click()
+
+    def enter_height_value(self):
+        # Get the WebDriver instance
+        my_webdriver = self.selenium_abstract_driver.get_driver()
+
+        # List of CSS selectors to traverse through shadow DOM
+        selectors = [
+            "#app",
+            "#contentViewManager",
+            "rock-content-view[id^='currentApp_']",
+            'app-entity-manage[id^="app-entity-manage-component-"]',
+            "rock-entity-detail-tabs#rockDetailTabs",
+            "rock-tabs#rockTabs",
+            'rock-attribute-split-screen[id^="rock-attribute-split-screen-component-"]',
+            "rock-attribute-manage",
+            "rock-attribute-list",
+            'rock-attribute',
+            '#uomInput',
+            '#txtInputTag',
+            '#uom'
+        ]
+
+        # Traverse through the shadow DOM elements and get the final shadow root
+        final_shadow_root = self.traverse_shadow_dom(my_webdriver, selectors)
+
+        # Now interact with the final element
+        final_element = final_shadow_root.find_element(By.CSS_SELECTOR, '#pebble__textbox')
+        final_element.send_keys(200)
+
+    def measurement_dropdown(self):
+        # Get the WebDriver instance
+        my_webdriver = self.selenium_abstract_driver.get_driver()
+
+        # List of CSS selectors to traverse through shadow DOM
+        selectors = [
+            "#app",
+            "#contentViewManager",
+            "rock-content-view[id^='currentApp_']",
+            'app-entity-manage[id^="app-entity-manage-component-"]',
+            "rock-entity-detail-tabs#rockDetailTabs",
+            "rock-tabs#rockTabs",
+            'rock-attribute-split-screen[id^="rock-attribute-split-screen-component-"]',
+            "rock-attribute-manage",
+            "rock-attribute-list",
+            'rock-attribute',
+            '#uomInput',
+            '#txtInputTag',
+        ]
+
+        # Traverse through the shadow DOM elements and get the final shadow root
+        final_shadow_root = self.traverse_shadow_dom(my_webdriver, selectors)
+
+        # Now interact with the final element
+        final_element = final_shadow_root.find_element(By.CSS_SELECTOR, '.dropdown-icon.pebble-icon-size-12')
+        final_element.click()
+
+        value=final_shadow_root.find_element(By.CSS_SELECTOR, 'div[title="inch"]')
+        value.click()
+
+
+    def save_icon(self):
+        # Get the WebDriver instance
+        my_webdriver = self.selenium_abstract_driver.get_driver()
+
+        # List of CSS selectors to traverse through shadow DOM
+        selectors = [
+            "#app",
+            "#contentViewManager",
+            "rock-content-view[id^='currentApp_']",
+            'app-entity-manage[id^="app-entity-manage-component-"]',
+            "rock-entity-detail-tabs#rockDetailTabs",
+            "rock-tabs#rockTabs",
+            'rock-attribute-split-screen[id^="rock-attribute-split-screen-component-"]',
+            "rock-attribute-manage"
+        ]
+
+        # Traverse through the shadow DOM elements and get the final shadow root
+        final_shadow_root = self.traverse_shadow_dom(my_webdriver, selectors)
+
+        # Now interact with the final element
+        final_element = final_shadow_root.find_element(By.CSS_SELECTOR, '#buttonTextBox')
+        final_element.click()
+
+    def read_value(self):
+        # Get the WebDriver instance
+        my_webdriver = self.selenium_abstract_driver.get_driver()
+
+        # List of CSS selectors to traverse through shadow DOM
+        selectors = [
+            "#app",
+            "#contentViewManager",
+            "rock-content-view[id^='currentApp_']",
+            'app-entity-manage[id^="app-entity-manage-component-"]',
+            "rock-entity-detail-tabs#rockDetailTabs",
+            "rock-tabs#rockTabs",
+            'rock-attribute-split-screen[id^="rock-attribute-split-screen-component-"]',
+            "rock-attribute-manage",
+            "rock-attribute-list",
+            'rock-attribute'
+        ]
+
+        # Traverse through the shadow DOM elements and get the final shadow root
+        final_shadow_root = self.traverse_shadow_dom(my_webdriver, selectors)
+
+        # Now interact with the final element
+        final_element = final_shadow_root.find_element(By.CSS_SELECTOR, '.attribute-view-value')
+        final_element.click()
 
     def select_weight_attribute(self):
         # Get the WebDriver instance

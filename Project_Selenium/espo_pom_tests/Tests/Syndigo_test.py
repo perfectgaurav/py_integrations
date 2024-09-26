@@ -56,6 +56,10 @@ class TestLogin:
         login_page.select_sku_failures()
         login_page.select_dimensions_dropdown()
         login_page.select_dimensions_attribute()
+        login_page.edit_details()
+        login_page.enter_height_value()
+        login_page.measurement_dropdown()
+        #login_page.save_icon()
 
 
     @allure.severity(allure.severity_level.NORMAL)
