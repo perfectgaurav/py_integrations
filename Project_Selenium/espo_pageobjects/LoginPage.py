@@ -118,7 +118,7 @@ class LoginPage:
             "rock-dashboard-widgets",
             "rock-widget-panel",
             "#rock-business-conditions-summary",
-            "pebble-card-v2[id='2']"
+            "pebble-card-v2"
         ]
 
         # Traverse through the shadow DOM elements and get the final shadow root
@@ -294,6 +294,51 @@ class LoginPage:
         final_element = final_shadow_root.find_element(By.CSS_SELECTOR, 'div:nth-child(4) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2)')
         final_element.click()
 
+    def select_dimensions_dropdown(self):
+        # Get the WebDriver instance
+        my_webdriver = self.selenium_abstract_driver.get_driver()
+
+        # List of CSS selectors to traverse through shadow DOM
+        selectors = [
+            "#app",
+            "#contentViewManager",
+            "rock-content-view[id^='currentApp_']",
+            'app-entity-manage[id^="app-entity-manage-component-"]',
+            "rock-entity-detail-tabs#rockDetailTabs",
+            "rock-tabs#rockTabs",
+            "pebble-tab#tab-attributes"
+        ]
+
+        # Traverse through the shadow DOM elements and get the final shadow root
+        final_shadow_root = self.traverse_shadow_dom(my_webdriver, selectors)
+
+        # Now interact with the final element
+        final_element = final_shadow_root.find_element(By.CSS_SELECTOR, '.dropdown-trigger.pebble-icon-size-10')
+        final_element.click()
+
+    def select_dimensions_attribute(self):
+        # Get the WebDriver instance
+        my_webdriver = self.selenium_abstract_driver.get_driver()
+
+        # List of CSS selectors to traverse through shadow DOM
+        selectors = [
+            "#app",
+            "#contentViewManager",
+            "rock-content-view[id^='currentApp_']",
+            'app-entity-manage[id^="app-entity-manage-component-"]',
+            "rock-entity-detail-tabs#rockDetailTabs",
+            "rock-tabs#rockTabs"
+        ]
+
+        # Traverse through the shadow DOM elements and get the final shadow root
+        final_shadow_root = self.traverse_shadow_dom(my_webdriver, selectors)
+
+        # Now interact with the final element
+        final_element = final_shadow_root.find_element(By.CSS_SELECTOR, '#attributes-Dimensions')
+        final_element.click()
+
+        time.sleep(10)
+
     def select_weight_attribute(self):
         # Get the WebDriver instance
         my_webdriver = self.selenium_abstract_driver.get_driver()
@@ -307,7 +352,7 @@ class LoginPage:
             '#rockDetailTabs',
             '#rockTabs',
             'rock-entity-summary[id^="rock-entity-summary-component-"]',
-            '#rsyHuRpXhzoEQYq2BR',
+            'rock-widget-panel',
             '#rock-entity-tofix',
             'rock-entity-tofix[id^="rock-entity-tofix-component-"]'
         ]
@@ -318,6 +363,31 @@ class LoginPage:
         # Now interact with the final element
         final_element = final_shadow_root.find_element(By.CSS_SELECTOR, 'div:nth-child(3) > pebble-accordion:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1)')
         final_element.click()
+
+
+    def select_error_message(self):
+        # Get the WebDriver instance
+        my_webdriver = self.selenium_abstract_driver.get_driver()
+
+        # List of CSS selectors to traverse through shadow DOM
+        selectors = [
+            '#app',
+            '#contentViewManager',
+            'rock-content-view[id^="currentApp_"]',
+            'app-entity-manage[id^="app-entity-manage-component-"]',
+            'rock-entity-detail-tabs[id="rockDetailTabs"]',
+            'rock-tabs[id="rockTabs"]',
+            'rock-wizard-manage[id^="rock-wizard-manage-component-"]',
+            'rock-business-condition-step-provider[id^="rock-business-condition-step-provider-component-"]'
+        ]
+
+        # Traverse through the shadow DOM elements and get the final shadow root
+        final_shadow_root = self.traverse_shadow_dom(my_webdriver, selectors)
+
+        # Now interact with the final element
+        final_element = final_shadow_root.find_element(By.CSS_SELECTOR, '.default-message')
+        return final_element.text
+
 
     def login_to_syndigo(self, username, password):
         self.set_username(username)

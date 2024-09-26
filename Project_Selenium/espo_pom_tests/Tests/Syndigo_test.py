@@ -39,7 +39,8 @@ class TestLogin:
         login_page.select_weight_failures()
         login_page.select_sku_failures()
         login_page.select_weight_attribute()
-        assert_equals(login_page.page_title(), pagetitle)
+        error_message=login_page.select_error_message()
+        assert_equals(error_message, "M3 Net Wt is > 5% different than BPCS Wt for SKUs with both values")
 
 
     @allure.severity(allure.severity_level.CRITICAL)
@@ -52,6 +53,9 @@ class TestLogin:
         login_page.open_search_thing_domain()
         login_page.select_sku()
         login_page.filter_sku()
+        login_page.select_sku_failures()
+        login_page.select_dimensions_dropdown()
+        login_page.select_dimensions_attribute()
 
 
     @allure.severity(allure.severity_level.NORMAL)
