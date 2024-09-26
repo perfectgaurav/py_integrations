@@ -442,7 +442,8 @@ class LoginPage:
             "rock-entity-detail-tabs#rockDetailTabs",
             "rock-tabs#rockTabs",
             'rock-attribute-split-screen[id^="rock-attribute-split-screen-component-"]',
-            "rock-attribute-manage"
+            "rock-attribute-manage",
+            '#next'
         ]
 
         # Traverse through the shadow DOM elements and get the final shadow root
@@ -452,7 +453,33 @@ class LoginPage:
         final_element = final_shadow_root.find_element(By.CSS_SELECTOR, '#buttonTextBox')
         final_element.click()
 
-    def read_value(self):
+    def read_valueIN(self):
+        time.sleep(10)
+        # Get the WebDriver instance
+        my_webdriver = self.selenium_abstract_driver.get_driver()
+        self.click_refresh()
+        # List of CSS selectors to traverse through shadow DOM
+        selectors = [
+            "#app",
+            "#contentViewManager",
+            "rock-content-view[id^='currentApp_']",
+            'app-entity-manage[id^="app-entity-manage-component-"]',
+            "rock-entity-detail-tabs#rockDetailTabs",
+            "rock-tabs#rockTabs",
+            'rock-attribute-split-screen[id^="rock-attribute-split-screen-component-"]',
+            "rock-attribute-manage",
+            "rock-attribute-list",
+            'div.attribute-box[name="HeightIN"] > rock-attribute'
+        ]
+
+        # Traverse through the shadow DOM elements and get the final shadow root
+        final_shadow_root = self.traverse_shadow_dom(my_webdriver, selectors)
+
+        # Now interact with the final element
+        final_element = final_shadow_root.find_element(By.CSS_SELECTOR, '.attribute-view-value')
+        print(final_element.get_attribute("title"))
+
+    def read_valueMM(self):
         # Get the WebDriver instance
         my_webdriver = self.selenium_abstract_driver.get_driver()
 
@@ -467,7 +494,7 @@ class LoginPage:
             'rock-attribute-split-screen[id^="rock-attribute-split-screen-component-"]',
             "rock-attribute-manage",
             "rock-attribute-list",
-            'rock-attribute'
+            'div.attribute-box[name="HeightMM"] > rock-attribute'
         ]
 
         # Traverse through the shadow DOM elements and get the final shadow root
@@ -475,6 +502,29 @@ class LoginPage:
 
         # Now interact with the final element
         final_element = final_shadow_root.find_element(By.CSS_SELECTOR, '.attribute-view-value')
+        print(final_element.get_attribute("title"))
+
+    def click_refresh(self):
+        # Get the WebDriver instance
+        my_webdriver = self.selenium_abstract_driver.get_driver()
+
+        # List of CSS selectors to traverse through shadow DOM
+        selectors = [
+            "#app",
+            "#contentViewManager",
+            "rock-content-view[id^='currentApp_']",
+            'app-entity-manage[id^="app-entity-manage-component-"]',
+            "#entityManageHeader",
+            '#entityActions',
+            '#toolbar',
+            '#refresh'
+        ]
+
+        # Traverse through the shadow DOM elements and get the final shadow root
+        final_shadow_root = self.traverse_shadow_dom(my_webdriver, selectors)
+
+        # Now interact with the final element
+        final_element = final_shadow_root.find_element(By.CSS_SELECTOR, '.button-icon')
         final_element.click()
 
     def select_weight_attribute(self):
@@ -602,3 +652,5 @@ class LoginPage:
 
     def page_title(self):
         return self.selenium_abstract_driver.get_title()
+
+

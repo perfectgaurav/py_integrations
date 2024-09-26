@@ -59,7 +59,9 @@ class TestLogin:
         login_page.edit_details()
         login_page.enter_height_value()
         login_page.measurement_dropdown()
-        #login_page.save_icon()
+        login_page.save_icon()
+        login_page.read_valueIN()
+        login_page.read_valueMM()
 
 
     @allure.severity(allure.severity_level.NORMAL)
