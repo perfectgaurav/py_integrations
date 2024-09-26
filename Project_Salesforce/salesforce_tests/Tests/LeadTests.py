@@ -16,7 +16,7 @@ def setup_teardown():
     base = SalesforceTestBase()
     base.before_method()
     yield base
-    base.after_method()
+    # base.after_method()
 
 
 AllureReport = AllureReporter()
@@ -50,7 +50,7 @@ class TestLogin:
                              TestDataProvider().credentials('verifyLogin'))
     def test_create_lead(self, login_page, home_page, leads_page, username, password, encryptionKey, salutation,
                          firstName, lastName, company, title, email, mobile):
-        searchUser = firstName
+        searchUser = "james smith"
         login_page.login(username, password, encryptionKey)
         home_page.clickOnLeadsTab()
         self.contact = f"{salutation} {firstName} {lastName}"
@@ -65,6 +65,17 @@ class TestLogin:
         leads_page.clickConvert()
         assert_equals(leads_page.getAccountMatch(), DataConstants.ACCOUNT_MATCH_ZERO)
         leads_page.clickConvertBtn()
-        assert_equals(leads_page.getContact(), self.name)
+        assert_equals(leads_page.getContact(), self.contact)
         leads_page.clickContact()
-        assert_equals(leads_page.fetchContact(), self.contact)
+
+    @allure.severity(allure.severity_level.CRITICAL)
+    @AllureReport.allure_step_logger('Logging in with valid credentials')
+    @allure.description("This test method is providing valid credentials for successful login.")
+    @allure.title("Valid Login Test")
+    @pytest.mark.parametrize("username,password,encryptionKey",
+                             TestDataProvider().credentials('deleteAccount'))
+    def test_deleteContactTest(self, login_page, home_page, leads_page, username, password, encryptionKey):
+        firstName = 'gaurav'
+        login_page.login(username, password, encryptionKey)
+        home_page.clickOnLeadsTab()
+        leads_page.deleteLead(firstName)

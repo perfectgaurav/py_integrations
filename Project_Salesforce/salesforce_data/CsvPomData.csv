@@ -1,3 +1,3 @@
 TestMethodName,Username,Password,encryptionKey,salutation,firstName,lastName,company,title,email,mobile
-verifyLogin,sandbox123@nagarro.com,Password@123,JU3JQ6CZKOF3JX2QXCPDESFLS6WIJDJM,Mr.,Gaurav,Kaushik,Nagarro,IT,Demo@gmail.com,9090902323
-
+verifyLogin,sandbox123@nagarro.com,Password@123,JU3JQ6CZKOF3JX2QXCPDESFLS6WIJDJM,Mr.,Gaurav,Kaushik,Nagarro,IT,Demo@gmail.com,9090902323,
+deleteAccount,sandbox123@nagarro.com,Password@123,JU3JQ6CZKOF3JX2QXCPDESFLS6WIJDJM,

@@ -25,7 +25,7 @@ class LoginPage:
     def set_username(self, username):
         Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "UserNameTextBox").is_displayed())
         self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "UserNameTextBox").set_text(username)
-        self.selenium_abstract_driver.click_element(self.PAGE_NAME, "NextButton")
+        # self.selenium_abstract_driver.click_element(self.PAGE_NAME, "NextButton")
 
         time.sleep(2)
 

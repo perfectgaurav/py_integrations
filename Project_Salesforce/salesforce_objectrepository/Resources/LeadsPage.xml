@@ -113,7 +113,7 @@
     <NameOfElement>saveBtn</NameOfElement>
     <ElementProperty>
       <Type>xpath</Type>
-      <Value>//*[@title='Save']</Value>
+      <Value>//button[@name="SaveEdit"]</Value>
     </ElementProperty>
   </Element>
   <Element>
@@ -236,8 +236,29 @@
       <Type>xpath</Type>
       <Value>//input[@title='Search Users']</Value>
     </ElementProperty>
+    </Element>
+    <Element>
+    <NameOfElement>selectOwner</NameOfElement>
+    <ElementProperty>
+      <Type>xpath</Type>
+      <Value>//div[@class='entityMenu slds-p-left--xxx-small uiMenu']</Value>
+    </ElementProperty>
   </Element>
 
+<Element>
+    <NameOfElement>selectOwner-type</NameOfElement>
+    <ElementProperty>
+      <Type>xpath</Type>
+      <Value>//span[contains(text(),'Queues')]</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>confirmUser</NameOfElement>
+    <ElementProperty>
+      <Type>xpath</Type>
+      <Value>//div[@title='James Smith']</Value>
+    </ElementProperty>
+    </Element>
   <Element>
     <NameOfElement>changeownerbutton</NameOfElement>
     <ElementProperty>
@@ -245,6 +266,7 @@
       <Value>//button[@name='change owner']</Value>
     </ElementProperty>
   </Element>
+
 
   <Element>
     <NameOfElement>getLeadStatus</NameOfElement>
@@ -274,7 +296,7 @@
     <NameOfElement>convertbutton</NameOfElement>
     <ElementProperty>
       <Type>xpath</Type>
-      <Value>//button[@class='slds-button slds-button_brand runtime_sales_leadConvertModalFooter']</Value>
+      <Value>/html/body/div[4]/div[2]/div/div[2]/div/div[3]/span/button</Value>
     </ElementProperty>
   </Element>
 
@@ -282,7 +304,7 @@
     <NameOfElement>logCall</NameOfElement>
     <ElementProperty>
       <Type>xpath</Type>
-      <Value>//a[@title='Log a Call']</Value>
+      <Value>//*[@id="brandBand_2"]/div/div/div[3]/div/div/one-record-home-flexipage2/forcegenerated-adg-rollup_component___force-generated__flexipage_-record-page___-lead_-record_-page1___-lead___-v-i-e-w___-l-m-t___1727262063000/forcegenerated-flexipage_lead_record_page1_lead__view_js___lmt___1659522856000/record_flexipage-desktop-record-page-decorator/div[1]/records-record-layout-event-broker/slot/slot/flexipage-record-home-with-subheader-template-desktop2/div/div[3]/div[2]/slot/flexipage-component2[1]/slot/flexipage-aura-wrapper/div/div/runtime_sales_activities-activity-panel-composer/lightning-button-group[2]/div/slot/button</Value>
     </ElementProperty>
   </Element>
 
@@ -315,7 +337,7 @@
     <NameOfElement>contactName</NameOfElement>
     <ElementProperty>
       <Type>xpath</Type>
-      <Value>(//div[@class='bodyConvertedItem'])[2]//div[@class='primaryField truncate']/a</Value>
+      <Value>//span[contains(text(),'Contacts')]</Value>
     </ElementProperty>
   </Element>
 
@@ -350,7 +372,7 @@
     <NameOfElement>dropContactMenu</NameOfElement>
     <ElementProperty>
       <Type>xpath</Type>
-      <Value>(//a[@title='%s']/../../following::div[contains(@class,'forceVirtualAction')])[1]</Value>
+      <Value>//button[@class='slds-button slds-button_icon-border-filled fix-slds-button_icon-border-filled slds-button_last']</Value>
     </ElementProperty>
   </Element>
 
@@ -359,7 +381,7 @@
     <NameOfElement>delete</NameOfElement>
     <ElementProperty>
       <Type>xpath</Type>
-      <Value>(//a[contains(@title,'Delete')])</Value>
+      <Value>//span[contains(text(),'Delete')]</Value>
     </ElementProperty>
   </Element>
 
@@ -376,6 +398,41 @@
     <ElementProperty>
       <Type>xpath</Type>
       <Value>//a//div[@title='%s']/../..</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>deleteField</NameOfElement>
+    <ElementProperty>
+      <Type>xpath</Type>
+      <Value>//input[@class='slds-input']</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>selectUser</NameOfElement>
+    <ElementProperty>
+      <Type>xpath</Type>
+      <Value>//*[@id="brandBand_1"]/div/div/div/div/div[2]/div/div[1]/div[2]/div[2]/div[1]/div/div/table/tbody/tr/th/span/a</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>deleteDropDown</NameOfElement>
+    <ElementProperty>
+      <Type>xpath</Type>
+      <Value>//button[@class='slds-button slds-button_icon-border-filled fix-slds-button_icon-border-filled slds-button_last']</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>deleteDropDownButton</NameOfElement>
+    <ElementProperty>
+      <Type>xpath</Type>
+      <Value>//span[contains(text(),'Delete')]</Value>
+    </ElementProperty>
+  </Element>
+<Element>
+    <NameOfElement>closeToastMessage</NameOfElement>
+    <ElementProperty>
+      <Type>xpath</Type>
+      <Value>//button[@class='slds-button slds-button_icon toastClose slds-notify__close slds-button--icon-inverse slds-button_icon-bare']</Value>
     </ElementProperty>
   </Element>
 

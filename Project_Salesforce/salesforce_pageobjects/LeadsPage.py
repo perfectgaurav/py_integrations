@@ -96,15 +96,17 @@ class LeadsPage:
         self.selenium_abstract_driver.click_element(self.PAGE_NAME, "changeowner")
 
     def setUser(self, searchUser):
-        self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "changeowner").scroll_to_element()
-        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "changeowner").is_displayed())
-        self.selenium_abstract_driver.click_element(self.PAGE_NAME, "changeowner")
-        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "industry-type").is_displayed())
-        self.selenium_abstract_driver.click_element(self.PAGE_NAME, "industry-type")
+        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "selectOwner").is_displayed())
+        self.selenium_abstract_driver.click_element(self.PAGE_NAME, "selectOwner")
+        Waiter.wait_for(
+            self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "searchUser").is_displayed())
+        self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "searchUser").set_text(searchUser)
+        self.selenium_abstract_driver.click_element(self.PAGE_NAME, "confirmUser")
 
     def clickChangeOwnerButton(self):
-        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "changeowner").is_displayed())
-        self.selenium_abstract_driver.click_element(self.PAGE_NAME, "changeowner")
+        Waiter.wait_for(
+            self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "changeownerbutton").is_displayed())
+        self.selenium_abstract_driver.click_element(self.PAGE_NAME, "changeownerbutton")
 
     def getToastMessage(self):
         SalesforceUtilities.get_toast_message(self)
@@ -131,8 +133,8 @@ class LeadsPage:
         SalesforceUtilities.click_link(self, self.PAGE_NAME, "convert", True)
 
     def clickConvertBtn(self):
-        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "Convert").is_displayed())
-        self.selenium_abstract_driver.click_element(self.PAGE_NAME, "Convert")
+        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "convertbutton").is_displayed())
+        self.selenium_abstract_driver.click_element(self.PAGE_NAME, "convertbutton")
 
     def clickContact(self):
         Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "contactName").is_displayed())
@@ -159,3 +161,26 @@ class LeadsPage:
         Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "contactFetch").is_displayed())
         return CommonUtilities.get_element_text(self, self.PAGE_NAME, "contactFetch")
 
+    def searchDeleteUser(self, value):
+        # Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "deleteField").is_displayed())
+        # self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "deleteField").set_text(value)
+        # self.selenium_abstract_driver.click_element(self.PAGE_NAME, "deleteField")
+        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "selectUser").is_displayed())
+        self.selenium_abstract_driver.click_element(self.PAGE_NAME, "selectUser")
+
+    def confirmDeleteUser(self):
+        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "deleteDropDown").is_displayed())
+        self.selenium_abstract_driver.click_element(self.PAGE_NAME, "deleteDropDown")
+        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "deleteDropDownButton").is_displayed())
+        self.selenium_abstract_driver.click_element(self.PAGE_NAME, "deleteDropDownButton")
+        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "deleteDropDown").is_displayed())
+        self.selenium_abstract_driver.click_element(self.PAGE_NAME, "deleteDropDown")
+        time.sleep(2)
+        Waiter.wait_for(
+            self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "confirmDelete").is_displayed())
+        time.sleep(2)
+        self.selenium_abstract_driver.click_element(self.PAGE_NAME, "confirmDelete")
+
+    def deleteLead(self, value):
+        self.searchDeleteUser(value)
+        self.confirmDeleteUser()

@@ -1,3 +1,5 @@
+import time
+
 from Core.utilities.Waiter import Waiter
 
 from Project_Salesforce.salesforce_pageobjects.utilities.CommonUtilities import CommonUtilities
@@ -89,6 +91,7 @@ class SalesforceUtilities:
     def get_toast_message(self):
         Waiter.wait_for(
             lambda: self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "toastMessage").isDisplayed())
+        time.sleep(4)
         message = self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "toastMessage").get_text()
         self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "closeToastMessage").click()
         return message
