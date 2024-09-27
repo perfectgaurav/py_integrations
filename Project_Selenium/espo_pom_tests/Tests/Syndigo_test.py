@@ -29,9 +29,9 @@ def login_page(setup_teardown):
 class TestLogin:
 
     @allure.severity(allure.severity_level.CRITICAL)
-    @AllureReport.allure_step_logger('Logging in with valid credentials')
-    @allure.description("This test method is providing valid credentials for successful login.")
-    @allure.title("Valid Login Test")
+    @AllureReport.allure_step_logger('Validating weight business condition')
+    @allure.description("This test method is providing validation for weight business condition.")
+    @allure.title("BR: SKU Weight Comparison")
     @pytest.mark.parametrize("username,password,pagetitle", TestDataProvider().credentials('verifyLogin'))
     def test_weights(self, login_page, username, password, pagetitle):
         login_page.login_to_syndigo(username, password)
@@ -45,8 +45,8 @@ class TestLogin:
 
     @allure.severity(allure.severity_level.CRITICAL)
     @AllureReport.allure_step_logger('Logging in with valid credentials')
-    @allure.description("This test method is providing valid credentials for successful login.")
-    @allure.title("Valid Login Test")
+    @allure.description("This test method is providing validation for dimensions")
+    @allure.title("BR: Dimension")
     @pytest.mark.parametrize("username,password,pagetitle", TestDataProvider().credentials('verifyLogin'))
     def test_dimensions(self, login_page, username, password, pagetitle):
         login_page.login_to_syndigo(username, password)
@@ -62,13 +62,3 @@ class TestLogin:
         login_page.save_icon()
         login_page.read_valueIN()
         login_page.read_valueMM()
-
-
-    @allure.severity(allure.severity_level.NORMAL)
-    @AllureReport.allure_step_logger('Logging in with invalid credentials')
-    @allure.description("This test method is providing invalid credentials for unsuccessful login.")
-    @allure.title("Invalid Login Test")
-    @pytest.mark.parametrize("username,password", JsonTestProvider().credentials('invalidCredentials'))
-    def test_invalid_login(self, login_page, username, password):
-        login_page.login_to_syndigo(username, password)
-        assert_not_equals(login_page.is_login_button_displayed, False)

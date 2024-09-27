@@ -102,7 +102,7 @@ class LoginPage:
             self.logs.info("Navigating to shadow dom for selector: "+selector)
             shadow_host = shadow_root.find_element(By.CSS_SELECTOR, selector)
             shadow_root = shadow_host.shadow_root
-            time.sleep(1)  # Optional: Keep for ensuring elements are loaded properly.
+            #time.sleep(0.5)  # Optional: Keep for ensuring elements are loaded properly.
         return shadow_root
 
     def expand_business_conditions(self):
@@ -124,9 +124,10 @@ class LoginPage:
         # Traverse through the shadow DOM elements and get the final shadow root
         final_shadow_root = self.traverse_shadow_dom(my_webdriver, selectors)
 
+        time.sleep(2)
         # Now interact with the final element
         final_element = final_shadow_root.find_element(By.CSS_SELECTOR, '#maximize')
-        final_element.click()
+        my_webdriver.execute_script("arguments[0].click();", final_element)
 
     def open_search_thing_domain(self):
         # Get the WebDriver instance
@@ -272,6 +273,7 @@ class LoginPage:
 
     def select_sku_failures(self):
         # Get the WebDriver instance
+        time.sleep(6)
         my_webdriver = self.selenium_abstract_driver.get_driver()
 
         # List of CSS selectors to traverse through shadow DOM
@@ -292,7 +294,16 @@ class LoginPage:
 
         # Now interact with the final element
         final_element = final_shadow_root.find_element(By.CSS_SELECTOR, 'div:nth-child(4) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2)')
-        final_element.click()
+        #                                                                 div:nth-child(4) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2)
+
+        # Step 3: Wait for the element inside the shadow DOM to be present
+        shadow_element = WebDriverWait(final_shadow_root, 15).until(
+            lambda shadow_root: shadow_root.find_element(By.CSS_SELECTOR, "div:nth-child(4) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2)")
+        )
+
+        # Step 4: Perform actions on the shadow DOM element (example: click)
+        shadow_element.click()
+
 
     def select_dimensions_dropdown(self):
         # Get the WebDriver instance
