@@ -40,6 +40,6 @@ class SalesforceUtilities:
         Waiter.wait_for(
             lambda: self.selenium_abstract_driver.element_by_name(PAGE_NAME, "toastMessage").isDisplayed())
         message = self.selenium_abstract_driver.element_by_name(PAGE_NAME, "toastMessage").get_text()
-        time.sleep(4)
+        time.sleep(2)
         self.selenium_abstract_driver.element_by_name(PAGE_NAME, "closeToastMessage").click()
         return message

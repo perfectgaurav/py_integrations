@@ -153,7 +153,6 @@ class LeadsPage:
     def getAccountMatch(self):
         Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "accountMatch").is_displayed())
         element = self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "accountMatch").get_text()
-        print("ELEMENT2", element)
         return element
 
     def getAccount(self):

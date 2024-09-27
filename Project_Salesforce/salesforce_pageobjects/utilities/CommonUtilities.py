@@ -1,3 +1,5 @@
+import time
+
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.support.ui import WebDriverWait
@@ -19,6 +21,7 @@ class CommonUtilities:
                 "arguments[0].click();")
         else:
             self.selenium_abstract_driver.element(page_name, element_name).click()
+        time.sleep(2)
 
     def get_element_text(self, page_name, element_name):
         Waiter.wait_for(self.selenium_abstract_driver.element_by_name(page_name, element_name))
