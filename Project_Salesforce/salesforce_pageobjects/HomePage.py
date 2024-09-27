@@ -18,3 +18,6 @@ class HomePage:
 
     def clickOnLeadsTab(self):
         CommonUtilities.perform_click(self, self.PAGE_NAME, "leadsTab", True)
+
+    def clickOnContactsTab(self):
+        CommonUtilities.perform_click(self, self.PAGE_NAME, "contactsTab", True)

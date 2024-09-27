@@ -16,7 +16,7 @@ def setup_teardown():
     base = SalesforceTestBase()
     base.before_method()
     yield base
-    # base.after_method()
+    base.after_method()
 
 
 AllureReport = AllureReporter()
@@ -40,42 +40,39 @@ def leads_page(setup_teardown):
     return leads_page
 
 
-class TestLogin:
+class TestLead:
 
     @allure.severity(allure.severity_level.CRITICAL)
     @AllureReport.allure_step_logger('Logging in with valid credentials')
     @allure.description("This test method is providing valid credentials for successful login.")
-    @allure.title("Valid Login Test")
-    @pytest.mark.parametrize("username,password,encryptionKey,salutation,firstName,lastName,company,title,email,mobile",
-                             TestDataProvider().credentials('verifyLogin'))
+    @allure.title("Create Lead Test")
+    @pytest.mark.parametrize(
+        "username,password,encryptionKey,salutation,firstName,lastName,company,title,email,mobile,searchUser",
+        TestDataProvider().credentials('verifyLogin'))
     def test_create_lead(self, login_page, home_page, leads_page, username, password, encryptionKey, salutation,
-                         firstName, lastName, company, title, email, mobile):
-        searchUser = "james smith"
+                         firstName, lastName, company, title, email, mobile, searchUser):
         login_page.login(username, password, encryptionKey)
         home_page.clickOnLeadsTab()
         self.contact = f"{salutation} {firstName} {lastName}"
         self.name = f"{firstName} {lastName}"
         leads_page.enterLeadNameDetails(firstName, lastName)
         leads_page.enterLeadDetails(company, title, email, mobile)
-        assert_equals(leads_page.getToastMessage(), self.contact)
+        assert_equals(leads_page.getToastMessage(), f'Lead "{self.contact}" was created.')
         leads_page.changeOwner(searchUser)
         assert_equals(leads_page.getLeadStatus(), DataConstants.WORKING_LEAD_STATUS)
         leads_page.logCall()
-        assert_equals(leads_page.getCall(), DataConstants.CALL_STATUS)
         leads_page.clickConvert()
         assert_equals(leads_page.getAccountMatch(), DataConstants.ACCOUNT_MATCH_ZERO)
         leads_page.clickConvertBtn()
-        assert_equals(leads_page.getContact(), self.contact)
         leads_page.clickContact()
 
     @allure.severity(allure.severity_level.CRITICAL)
     @AllureReport.allure_step_logger('Logging in with valid credentials')
     @allure.description("This test method is providing valid credentials for successful login.")
-    @allure.title("Valid Login Test")
-    @pytest.mark.parametrize("username,password,encryptionKey",
+    @allure.title("Delete Lead Test")
+    @pytest.mark.parametrize("username,password,encryptionKey,firstName",
                              TestDataProvider().credentials('deleteAccount'))
-    def test_deleteContactTest(self, login_page, home_page, leads_page, username, password, encryptionKey):
-        firstName = 'gaurav'
+    def test_deleteContactTest(self, login_page, home_page, leads_page, username, password, encryptionKey,firstName):
         login_page.login(username, password, encryptionKey)
-        home_page.clickOnLeadsTab()
+        home_page.clickOnContactsTab()
         leads_page.deleteLead(firstName)

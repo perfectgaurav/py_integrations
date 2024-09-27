@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Modules>
   <Element>
+    <NameOfElement>contactsTab</NameOfElement>
+    <ElementProperty>
+      <Type>xpath</Type>
+      <Value>//span[contains(text(),'Contacts')]</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
     <NameOfElement>createNewContact</NameOfElement>
     <ElementProperty>
       <Type>xpath</Type>
@@ -95,7 +102,7 @@
     <NameOfElement>saveBtn</NameOfElement>
     <ElementProperty>
       <Type>xpath</Type>
-      <Value>//*[@title='Save']</Value>
+      <Value>//button[@name='SaveEdit']</Value>
     </ElementProperty>
   </Element>
   <Element>
@@ -159,6 +166,20 @@
     <ElementProperty>
       <Type>xpath</Type>
       <Value>//input[@name='country']</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>toastMessage</NameOfElement>
+    <ElementProperty>
+      <Type>xpath</Type>
+      <Value>//span[contains(@class,'toastMessage')]</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>closeToastMessage</NameOfElement>
+    <ElementProperty>
+      <Type>xpath</Type>
+      <Value>//button[@class='slds-button slds-button_icon toastClose slds-notify__close slds-button--icon-inverse slds-button_icon-bare']</Value>
     </ElementProperty>
   </Element>
 </Modules>

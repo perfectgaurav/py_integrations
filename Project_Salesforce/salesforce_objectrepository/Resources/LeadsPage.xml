@@ -272,7 +272,7 @@
     <NameOfElement>getLeadStatus</NameOfElement>
     <ElementProperty>
       <Type>xpath</Type>
-      <Value>//lightning-formatted-text[(text()='Working - Contacted')]</Value>
+      <Value>//span[contains(text(),'Working - Contacted')]</Value>
     </ElementProperty>
   </Element>
 
@@ -304,7 +304,7 @@
     <NameOfElement>logCall</NameOfElement>
     <ElementProperty>
       <Type>xpath</Type>
-      <Value>//*[@id="brandBand_2"]/div/div/div[3]/div/div/one-record-home-flexipage2/forcegenerated-adg-rollup_component___force-generated__flexipage_-record-page___-lead_-record_-page1___-lead___-v-i-e-w___-l-m-t___1727262063000/forcegenerated-flexipage_lead_record_page1_lead__view_js___lmt___1659522856000/record_flexipage-desktop-record-page-decorator/div[1]/records-record-layout-event-broker/slot/slot/flexipage-record-home-with-subheader-template-desktop2/div/div[3]/div[2]/slot/flexipage-component2[1]/slot/flexipage-aura-wrapper/div/div/runtime_sales_activities-activity-panel-composer/lightning-button-group[2]/div/slot/button</Value>
+      <Value>//button[@title='Log a Call']</Value>
     </ElementProperty>
   </Element>
 
@@ -320,7 +320,7 @@
     <NameOfElement>call</NameOfElement>
     <ElementProperty>
       <Type>xpath</Type>
-      <Value>//a[@title='Call']</Value>
+      <Value>(//a[text()='Call'])[1]</Value>
     </ElementProperty>
   </Element>
 
@@ -345,7 +345,7 @@
     <NameOfElement>contactFetch</NameOfElement>
     <ElementProperty>
       <Type>xpath</Type>
-      <Value>(//div[@class='testonly-outputNameWithHierarchyIcon slds-grid sfaOutputNameWithHierarchyIcon']/span)[1]</Value>
+      <Value>//a[@class='slds-truncate outputLookupLink slds-truncate outputLookupLink-003J300000A0rh3IAB-7196:0 forceOutputLookup']</Value>
     </ElementProperty>
   </Element>
 
@@ -433,6 +433,13 @@
     <ElementProperty>
       <Type>xpath</Type>
       <Value>//button[@class='slds-button slds-button_icon toastClose slds-notify__close slds-button--icon-inverse slds-button_icon-bare']</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>goToLeadsBtn</NameOfElement>
+    <ElementProperty>
+      <Type>xpath</Type>
+      <Value>//button[@type='button' and contains(@class, 'slds-button_brand') and text()='Go to Leads']</Value>
     </ElementProperty>
   </Element>
 

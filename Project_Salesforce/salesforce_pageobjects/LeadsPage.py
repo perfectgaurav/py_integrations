@@ -89,7 +89,9 @@ class LeadsPage:
         self.clickOnSaveBtn()
 
     def getLeadStatus(self):
-        CommonUtilities.get_element_text(self, self.PAGE_NAME, "getLeadStatus")
+        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "getLeadStatus"))
+        element = self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "getLeadStatus").get_text()
+        return element
 
     def clickChangeOwner(self):
         Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "changeowner").is_displayed())
@@ -109,7 +111,7 @@ class LeadsPage:
         self.selenium_abstract_driver.click_element(self.PAGE_NAME, "changeownerbutton")
 
     def getToastMessage(self):
-        SalesforceUtilities.get_toast_message(self)
+        return SalesforceUtilities.get_toast_message(self, self.PAGE_NAME)
 
     def changeOwner(self, searchUser):
         self.clickChangeOwner()
@@ -135,6 +137,8 @@ class LeadsPage:
     def clickConvertBtn(self):
         Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "convertbutton").is_displayed())
         self.selenium_abstract_driver.click_element(self.PAGE_NAME, "convertbutton")
+        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "goToLeadsBtn").is_displayed())
+        self.selenium_abstract_driver.click_element(self.PAGE_NAME, "goToLeadsBtn")
 
     def clickContact(self):
         Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "contactName").is_displayed())
@@ -142,20 +146,25 @@ class LeadsPage:
 
     def getCall(self):
         Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "call").is_displayed())
-        self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "call").scroll_to_element()
-        return CommonUtilities.get_element_text(self, self.PAGE_NAME, "call")
+        element = self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "call").scroll_to_element()
+        print("ELEMENT", element)
+        return element
 
     def getAccountMatch(self):
         Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "accountMatch").is_displayed())
-        return CommonUtilities.get_element_text(self, self.PAGE_NAME, "accountMatch")
+        element = self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "accountMatch").get_text()
+        print("ELEMENT2", element)
+        return element
 
     def getAccount(self):
         Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "getAccount").is_displayed())
         return CommonUtilities.get_element_text(self, self.PAGE_NAME, "getAccount")
 
     def getContact(self):
-        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "contactName").is_displayed())
-        return CommonUtilities.get_element_text(self, self.PAGE_NAME, "contactName")
+        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "contactFetch").is_displayed())
+        element = CommonUtilities.get_element_text(self, self.PAGE_NAME, "contactFetch")
+        print("ELEMENT3", element)
+        return element
 
     def fetchContact(self):
         Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "contactFetch").is_displayed())
@@ -171,15 +180,12 @@ class LeadsPage:
     def confirmDeleteUser(self):
         Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "deleteDropDown").is_displayed())
         self.selenium_abstract_driver.click_element(self.PAGE_NAME, "deleteDropDown")
-        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "deleteDropDownButton").is_displayed())
-        self.selenium_abstract_driver.click_element(self.PAGE_NAME, "deleteDropDownButton")
-        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "deleteDropDown").is_displayed())
-        self.selenium_abstract_driver.click_element(self.PAGE_NAME, "deleteDropDown")
-        time.sleep(2)
         Waiter.wait_for(
-            self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "confirmDelete").is_displayed())
+            self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "deleteDropDownButton").is_displayed())
+        self.selenium_abstract_driver.click_element(self.PAGE_NAME, "deleteDropDownButton")
         time.sleep(2)
-        self.selenium_abstract_driver.click_element(self.PAGE_NAME, "confirmDelete")
+        Waiter.wait_for(self.selenium_abstract_driver.element_by_name(self.PAGE_NAME, "confirmDelete").is_displayed())
+        CommonUtilities.perform_click(self, self.PAGE_NAME, "confirmDelete", True)
 
     def deleteLead(self, value):
         self.searchDeleteUser(value)

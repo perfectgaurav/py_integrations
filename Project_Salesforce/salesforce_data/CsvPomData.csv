@@ -1,3 +1,4 @@
-TestMethodName,Username,Password,encryptionKey,salutation,firstName,lastName,company,title,email,mobile
-verifyLogin,sandbox123@nagarro.com,Password@123,JU3JQ6CZKOF3JX2QXCPDESFLS6WIJDJM,Mr.,Gaurav,Kaushik,Nagarro,IT,Demo@gmail.com,9090902323,
-deleteAccount,sandbox123@nagarro.com,Password@123,JU3JQ6CZKOF3JX2QXCPDESFLS6WIJDJM,
+TestMethodName,Username,Password,encryptionKey,salutation,firstName,lastName,company,title,email,mobile,phone,department,fax,street,city,state,zipcode,country,contact,searchUser
+verifyLogin,sandbox123@nagarro.com,Password@123,JU3JQ6CZKOF3JX2QXCPDESFLS6WIJDJM,Mr.,Gaurav,Kaushik,Nagarro,IT,Demo@gmail.com,9090902323,,,,,,,,,,james smith
+deleteAccount,sandbox123@nagarro.com,Password@123,JU3JQ6CZKOF3JX2QXCPDESFLS6WIJDJM,,gaurav
+contactdetails,sandbox123@nagarro.com,Password@123,JU3JQ6CZKOF3JX2QXCPDESFLS6WIJDJM,,Gaurav,Kaushik,,IT,test@nagarro.com,9023874512,9023874512,IT,123,ST123,GGN,HR,123001,IN,Gaurav Kaushik
