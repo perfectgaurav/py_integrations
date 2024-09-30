@@ -4,13 +4,13 @@ from Core.utilities.logger_helper import setup_logging
 from selenium.common import NoSuchElementException
 from selenium.webdriver import ActionChains
 from selenium.webdriver.support import expected_conditions as EC
-
+from Reporter.allure_reporter.allure_report import AllureReporter
 from Client.client_selenium.SeleniumDriverFactory import SeleniumDriverFactory
 from Core.utilities.Waiter import Waiter
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.wait import WebDriverWait
 
-
+AllureReport = AllureReporter()
 class LoginPage:
     PAGE_NAME = "LoginPage"
 
@@ -105,6 +105,7 @@ class LoginPage:
             #time.sleep(0.5)  # Optional: Keep for ensuring elements are loaded properly.
         return shadow_root
 
+    @AllureReport.allure_step_logger('Expand the business conditions')
     def expand_business_conditions(self):
         # Get the WebDriver instance
         my_webdriver = self.selenium_abstract_driver.get_driver()
@@ -129,6 +130,7 @@ class LoginPage:
         final_element = final_shadow_root.find_element(By.CSS_SELECTOR, '#maximize')
         my_webdriver.execute_script("arguments[0].click();", final_element)
 
+    @AllureReport.allure_step_logger('Open Search Thing Domain')
     def open_search_thing_domain(self):
         # Get the WebDriver instance
         my_webdriver = self.selenium_abstract_driver.get_driver()
@@ -177,6 +179,7 @@ class LoginPage:
         final_element.click()
         time.sleep(2)
 
+    @AllureReport.allure_step_logger('Select SKU')
     def select_sku(self):
         # Get the WebDriver instance
         my_webdriver = self.selenium_abstract_driver.get_driver()
@@ -198,6 +201,7 @@ class LoginPage:
         final_element.click()
         time.sleep(2)
 
+    @AllureReport.allure_step_logger('Select the Filters from SKU')
     def filter_sku(self):
         # Get the WebDriver instance
         my_webdriver = self.selenium_abstract_driver.get_driver()
@@ -226,6 +230,7 @@ class LoginPage:
 
         time.sleep(2)
 
+    @AllureReport.allure_step_logger('Select Weight Failuire')
     def select_weight_failures(self):
         # Get the WebDriver instance
         my_webdriver = self.selenium_abstract_driver.get_driver()
@@ -271,11 +276,13 @@ class LoginPage:
         except NoSuchElementException:
             print("No items found.")
 
+
+    @AllureReport.allure_step_logger('Select the SKU Failure')
     def select_sku_failures(self):
         # Get the WebDriver instance
         time.sleep(6)
         my_webdriver = self.selenium_abstract_driver.get_driver()
-
+        time.sleep(6)
         # List of CSS selectors to traverse through shadow DOM
         selectors = [
             '#app',
@@ -296,15 +303,10 @@ class LoginPage:
         final_element = final_shadow_root.find_element(By.CSS_SELECTOR, 'div:nth-child(4) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2)')
         #                                                                 div:nth-child(4) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2)
 
-        # Step 3: Wait for the element inside the shadow DOM to be present
-        shadow_element = WebDriverWait(final_shadow_root, 15).until(
-            lambda shadow_root: shadow_root.find_element(By.CSS_SELECTOR, "div:nth-child(4) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2)")
-        )
-
         # Step 4: Perform actions on the shadow DOM element (example: click)
-        shadow_element.click()
+        final_element.click()
 
-
+    @AllureReport.allure_step_logger('Select the dimensions dropdown')
     def select_dimensions_dropdown(self):
         # Get the WebDriver instance
         my_webdriver = self.selenium_abstract_driver.get_driver()
@@ -327,6 +329,7 @@ class LoginPage:
         final_element = final_shadow_root.find_element(By.CSS_SELECTOR, '.dropdown-trigger.pebble-icon-size-10')
         final_element.click()
 
+    @AllureReport.allure_step_logger('Select the attribute named dimension')
     def select_dimensions_attribute(self):
         # Get the WebDriver instance
         my_webdriver = self.selenium_abstract_driver.get_driver()
@@ -348,7 +351,7 @@ class LoginPage:
         final_element = final_shadow_root.find_element(By.CSS_SELECTOR, '#attributes-Dimensions')
         final_element.click()
 
-
+    @AllureReport.allure_step_logger('Edit the details for the SKU')
     def edit_details(self):
         # Get the WebDriver instance
         my_webdriver = self.selenium_abstract_driver.get_driver()
@@ -381,6 +384,7 @@ class LoginPage:
 
         final_element.click()
 
+    @AllureReport.allure_step_logger('Enter the height value')
     def enter_height_value(self):
         # Get the WebDriver instance
         my_webdriver = self.selenium_abstract_driver.get_driver()
@@ -409,6 +413,7 @@ class LoginPage:
         final_element = final_shadow_root.find_element(By.CSS_SELECTOR, '#pebble__textbox')
         final_element.send_keys(200)
 
+    @AllureReport.allure_step_logger('Select the measurement dropdown')
     def measurement_dropdown(self):
         # Get the WebDriver instance
         my_webdriver = self.selenium_abstract_driver.get_driver()
@@ -439,7 +444,7 @@ class LoginPage:
         value=final_shadow_root.find_element(By.CSS_SELECTOR, 'div[title="inch"]')
         value.click()
 
-
+    @AllureReport.allure_step_logger('Click on save icon')
     def save_icon(self):
         # Get the WebDriver instance
         my_webdriver = self.selenium_abstract_driver.get_driver()
@@ -464,11 +469,13 @@ class LoginPage:
         final_element = final_shadow_root.find_element(By.CSS_SELECTOR, '#buttonTextBox')
         final_element.click()
 
+    @AllureReport.allure_step_logger('Read Value in IN')
     def read_valueIN(self):
         time.sleep(10)
         # Get the WebDriver instance
         my_webdriver = self.selenium_abstract_driver.get_driver()
         self.click_refresh()
+        time.sleep(5)
         # List of CSS selectors to traverse through shadow DOM
         selectors = [
             "#app",
@@ -490,10 +497,11 @@ class LoginPage:
         final_element = final_shadow_root.find_element(By.CSS_SELECTOR, '.attribute-view-value')
         print(final_element.get_attribute("title"))
 
+    @AllureReport.allure_step_logger('Read Value in MM')
     def read_valueMM(self):
         # Get the WebDriver instance
         my_webdriver = self.selenium_abstract_driver.get_driver()
-
+        time.sleep(10)
         # List of CSS selectors to traverse through shadow DOM
         selectors = [
             "#app",
@@ -538,6 +546,7 @@ class LoginPage:
         final_element = final_shadow_root.find_element(By.CSS_SELECTOR, '.button-icon')
         final_element.click()
 
+    @AllureReport.allure_step_logger('Select the attribute weight')
     def select_weight_attribute(self):
         # Get the WebDriver instance
         my_webdriver = self.selenium_abstract_driver.get_driver()
@@ -563,7 +572,7 @@ class LoginPage:
         final_element = final_shadow_root.find_element(By.CSS_SELECTOR, 'div:nth-child(3) > pebble-accordion:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1)')
         final_element.click()
 
-
+    @AllureReport.allure_step_logger('Select the weight message from the screen')
     def select_error_message(self):
         # Get the WebDriver instance
         my_webdriver = self.selenium_abstract_driver.get_driver()
@@ -587,7 +596,7 @@ class LoginPage:
         final_element = final_shadow_root.find_element(By.CSS_SELECTOR, '.default-message')
         return final_element.text
 
-
+    @AllureReport.allure_step_logger('Logging into the syndigo Application')
     def login_to_syndigo(self, username, password):
         self.set_username(username)
         self.set_password(password)
