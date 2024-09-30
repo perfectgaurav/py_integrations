@@ -1,7 +1,7 @@
 import pytest
 import allure
 from Reporter.allure_reporter.allure_report import AllureReporter
-from Project_Win.win_tests.Test.base.WinAppTestBase import WinAppTestBase
+from Project_Win.win_tests.Tests.base.WinAppTestBase import WinAppTestBase
 
 
 @pytest.fixture(autouse=True)
