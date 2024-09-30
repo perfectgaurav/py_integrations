@@ -8,8 +8,7 @@ class PageObject:
     def __init__(self, app, main_window, locator_file):
         self.page_name = "Orders"
         self.helper = HelperMethods(app, main_window)
-        self.locators = self.load_locators(
-            locator_file=r"C:\AQT_Projects\New folder\A2A.DRIVEN_PythonIntegrations\Project_Win\win_objectrepository\Resources\Orders.json")
+        self.locators = self.load_locators("C:\\Users\\sanyamgupta\\OneDrive - Nagarro\\AQT PROJECT\\Windows Automation\\Integration\\A2A.DRIVEN_PythonIntegrations\\Project_Win\\win_objectrepository\\Resources\\Orders.json")
 
     def load_locators(self, locator_file):
         """Load locators from a JSON file."""
@@ -53,6 +52,7 @@ class PageObject:
         """Closes the current order window."""
         locator = self.get_locator('CLOSE_BTN')
         self.helper.click(locator)
+        time.sleep(1)
 
     def delete_order(self):
         """Deletes the current order."""
