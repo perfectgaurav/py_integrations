@@ -1,4 +1,4 @@
-
+from Project_Win.win_tests.Config.Config_Holder import ConfigHolder
 from Client.client_win.DriverFactory import AppConnection
 from Project_Win.win_pageobjects.ordersPage import PageObject
 
@@ -10,9 +10,11 @@ class WinAppTestBase:
         self.main_window = None
         self.page = None
         self.app_connection = AppConnection()
+        self.app_path = ConfigHolder.get_instance().app_path
+        self.window_title = ConfigHolder.get_instance().window_title
 
     def before_class(self):
-        self.app, self.main_window = self.app_connection.start_app()
+        self.app, self.main_window = self.app_connection.start_app(self.app_path, self.window_title)
         self.page = PageObject(self.app, self.main_window)
 
     def after_class(self):

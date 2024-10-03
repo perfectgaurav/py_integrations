@@ -1,3 +1,4 @@
 class Config:
     def __init__(self):
-        pass
+        self.app_path = r"C:\Orders.exe"
+        self.window_title = "OrdersDemo - Untitled"
