@@ -2,7 +2,7 @@ from Client.client_win.HelperMethods import HelperMethods
 from Client.client_win.WebLocatorsLoader import WebLocatorLoader
 
 
-class PageObject:
+class OrdersPage:
     def __init__(self, app, main_window):
         self.page_name = "Orders"
         self.helper = HelperMethods(app, main_window)
@@ -31,12 +31,10 @@ class PageObject:
     def close_order(self):
         locator = self.web_locator.load_locators_for_page(self.page_name, "CLOSE_BTN")
         self.helper.click(locator)
-        # time.sleep(1)
 
     def delete_order(self):
         locator = self.web_locator.load_locators_for_page(self.page_name, "DELETE_ORDER_BTN")
         self.helper.click_input(locator)
-        # time.sleep(1)
         confirm_locator = self.web_locator.load_locators_for_page(self.page_name, "CONFIRM_DELETE_YES_BTN")
         self.helper.click_input(confirm_locator)
 

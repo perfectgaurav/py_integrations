@@ -7,9 +7,9 @@ from Project_Win.win_tests.Tests.base.WinAppTestBase import WinAppTestBase
 @pytest.fixture(autouse=True)
 def setup_teardown():
     base = WinAppTestBase()
-    base.before_class()
+    base.before_method()
     yield base
-    base.after_class()
+    base.after_method()
 
 
 AllureReport = AllureReporter()
@@ -17,7 +17,7 @@ AllureReport = AllureReporter()
 
 @pytest.fixture(autouse=True)
 def orders_page(setup_teardown):
-    return setup_teardown.page
+    return setup_teardown.orders_page
 
 
 class TestOrder:
