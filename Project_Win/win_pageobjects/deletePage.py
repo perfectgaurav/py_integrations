@@ -9,10 +9,6 @@ class DeletePage:
         self.helper = HelperMethods(app, main_window)
         self.web_locator = WebLocatorLoader()
 
-    def maximize_window(self):
-        locator = self.web_locator.load_locators_for_page(self.page_name, "MAXIMIZE_BTN")
-        self.helper.click_input(locator)
-
     def delete_order(self):
         locator = self.web_locator.load_locators_for_page(self.page_name, "DELETE_ORDER_BTN")
         self.helper.click_input(locator)
@@ -25,6 +21,6 @@ class DeletePage:
         locator2 = self.web_locator.load_locators_for_page(self.page_name, "SAVE_NO_BTN")
         self.helper.click_input(locator2)
 
-    def create_order(self):
+    def delete_orders(self):
         self.delete_order()
         self.save_btn()

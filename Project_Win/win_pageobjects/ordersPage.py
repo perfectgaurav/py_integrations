@@ -32,24 +32,10 @@ class OrdersPage:
         locator = self.web_locator.load_locators_for_page(self.page_name, "CLOSE_BTN")
         self.helper.click(locator)
 
-    def delete_order(self):
-        locator = self.web_locator.load_locators_for_page(self.page_name, "DELETE_ORDER_BTN")
-        self.helper.click_input(locator)
-        confirm_locator = self.web_locator.load_locators_for_page(self.page_name, "CONFIRM_DELETE_YES_BTN")
-        self.helper.click_input(confirm_locator)
-
-    def save_btn(self):
-        locator1 = self.web_locator.load_locators_for_page(self.page_name, "CLOSE_BTN")
-        self.helper.click_input(locator1)
-        locator2 = self.web_locator.load_locators_for_page(self.page_name, "SAVE_NO_BTN")
-        self.helper.click_input(locator2)
-
-    def create_order(self):
+    def create_order(self, name, quantity):
         self.maximize_window()
         self.create_new_order()
-        self.set_quantity(10)
-        self.set_customer_name("Gaurav")
+        self.set_quantity(quantity)
+        self.set_customer_name(name)
         self.select_mastercard()
         self.close_order()
-        self.delete_order()
-        self.save_btn()
