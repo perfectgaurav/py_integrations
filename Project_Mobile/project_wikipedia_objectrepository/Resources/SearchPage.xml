@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Modules>
+  	<Element>
+		<NameOfElement>SkipButton</NameOfElement>
+		<ElementProperty>
+			<Type>id</Type>
+			<Value>org.wikipedia:id/fragment_onboarding_skip_button</Value>
+		</ElementProperty>
+	</Element>
   <Element>
     <NameOfElement>TextBoxContainer</NameOfElement>
     <ElementProperty>
@@ -19,13 +26,6 @@
     <ElementProperty>
       <Type>xpath</Type>
       <Value>(//android.widget.TextView[contains(@resource-id, 'page_list_item_title')])[1]</Value>
-    </ElementProperty>
-  </Element>
-    <Element>
-    <NameOfElement>Heading</NameOfElement>
-    <ElementProperty>
-      <Type>id</Type>
-      <Value>org.wikipedia:id/view_page_title_text</Value>
     </ElementProperty>
   </Element>
 </Modules>

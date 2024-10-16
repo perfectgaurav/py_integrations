@@ -16,14 +16,15 @@ if not exist "%REPORTS_DIR%" (
 )
 
 REM Delete the Reports directory if it exists
-if exist "%ROOT_DIR%\Allure_Reports\allure-results" (
-    rmdir /S /Q "%ROOT_DIR%\Allure_Reports\allure-results")
+REM if exist "%ROOT_DIR%\Allure_Reports\allure-results" (
+REM     rmdir /S /Q "%ROOT_DIR%\Allure_Reports\allure-results"
+REM )
 
 REM Change directory to the project root
 cd ../..
 
 REM Run pytest
-pytest -v api_espo_bdd_pytest_tests/StepDefinition/GET_stepdefinition.py api_espo_bdd_pytest_tests/StepDefinition/POST_stepdefinition.py api_espo_bdd_pytest_tests/StepDefinition/PUT_stepdefinition.py api_espo_bdd_pytest_tests/StepDefinition/DELETE_stepdefinition.py --alluredir=%ROOT_DIR%\Allure_Reports\allure-results
+pytest -v project_wikipedia_ios_test/Tests/search_test_ios.py --alluredir=%ROOT_DIR%\Allure_Reports\allure-results
 
 REM Move environment.properties to allure-results
 move /y environment.properties "%ROOT_DIR%\Allure_Reports\allure-results/"

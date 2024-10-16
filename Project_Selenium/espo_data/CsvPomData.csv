@@ -1,5 +1,5 @@
 TestMethodName,Username,Password,PageTitle,,,
-verifyLogin,admin,84749789,EspoCRM,,,
+verifyLogin,admin,Nagarro@123,EspoCRM,,,
 invalidCredentials,admin,nagarro@124,,,,
 verifyLoginWithInvalidCredentials,admin,123,,,,
 ,,,,,,
@@ -10,7 +10,7 @@ verifyCreateAllaccounts,admin,nagarro@123,,,,
 verifyDeleteAllaccounts,admin,nagarro@123,,,,
 ,,,,,,
 ,,,Account,Address,phone,Website
-updateDetailsOnOverview,admin,84749789,Mona Mary,Plot 13 Gurgaon,9483749234,http://abcde.com
+updateDetailsOnOverview,admin,Nagarro@123,Mona Mary,Plot 13 Gurgaon,9483749234,http://abcde.com
 ,,,,,,
 ,,,Website,,,
 verifyEditedWebsiteUrlForUserAccount,admin,nagarro@123,http://nagarro.com,,,

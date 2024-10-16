@@ -1,5 +1,6 @@
 from Project_Mobile.project_wikipedia_test.config.wiki_config import WikiConfig
 
+
 class WikiConfigHolder:
     _instance = None  # Class-level attribute to hold the singleton instance
 
