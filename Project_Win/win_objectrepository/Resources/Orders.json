@@ -1,0 +1,73 @@
+{
+  "Modules": {
+    "Element": [
+      {
+        "NameOfElement": "MAXIMIZE_BTN",
+        "ElementProperty": {
+          "title": "Maximize",
+          "control_type": "Button"
+        }
+      },
+      {
+        "NameOfElement": "NEW_ORDER_BTN",
+        "ElementProperty": {
+          "title": "New Order",
+          "control_type": "Button"
+        }
+      },
+      {
+        "NameOfElement": "QUANTITY_FIELD",
+        "ElementProperty": {
+          "title": "1",
+          "control_type": "Edit"
+        }
+      },
+      {
+        "NameOfElement": "CUSTOMER_NAME_FIELD",
+        "ElementProperty": {
+          "AutoID": "Edit7",
+          "Name": "Customer Name:Edit"
+        }
+      },
+      {
+        "NameOfElement": "MASTERCARD_RADIO_BTN",
+        "ElementProperty": {
+          "title": "MasterCard",
+          "control_type": "RadioButton"
+        }
+      },
+      {
+        "NameOfElement": "CLOSE_BTN",
+        "ElementProperty": {
+          "title": "Close",
+          "control_type": "Button"
+        }
+      },
+      {
+        "NameOfElement": "DELETE_ORDER_BTN",
+        "ElementProperty": {
+          "title": "Delete Order",
+          "control_type": "Button"
+        }
+      },
+      {
+        "NameOfElement": "CONFIRM_DELETE_YES_BTN",
+        "ElementProperty": {
+          "title": "Yes",
+          "auto_id": "6",
+          "control_type": "Button"
+        }
+      },
+      {
+        "NameOfElement": "SAVE_NO_BTN",
+        "ElementProperty": {
+          "title": "No",
+          "auto_id": "7",
+          "control_type": "Button"
+        }
+      }
+    ],
+    "_xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+    "_xsi:type": "Modules"
+  }
+}
