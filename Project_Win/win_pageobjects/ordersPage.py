@@ -1,3 +1,5 @@
+import time
+
 from Client.client_win.HelperMethods import HelperMethods
 from Client.client_win.WebLocatorsLoader import WebLocatorLoader
 
@@ -28,6 +30,10 @@ class OrdersPage:
         locator = self.web_locator.load_locators_for_page(self.page_name, "MASTERCARD_RADIO_BTN")
         self.helper.click_input(locator)
 
+    def select_visa(self):
+        locator = self.web_locator.load_locators_for_page(self.page_name, "Visa_RADIO_BTN")
+        self.helper.click_input(locator)
+
     def close_order(self):
         locator = self.web_locator.load_locators_for_page(self.page_name, "CLOSE_BTN")
         self.helper.click(locator)
@@ -39,3 +45,19 @@ class OrdersPage:
         self.set_customer_name(name)
         self.select_mastercard()
         self.close_order()
+        time.sleep(1)
+
+    def edit_order(self, name):
+        self.edit_created_order()
+        self.set_new_customer_name(name)
+        self.select_visa()
+        self.close_order()
+
+    def set_new_customer_name(self, name):
+        locator = self.web_locator.load_locators_for_page(self.page_name, "CUSTOMER_NAME_FIELD")
+        self.helper.set_type_keys(locator, name)
+
+    def edit_created_order(self):
+        locator = self.web_locator.load_locators_for_page(self.page_name, "EDIT_ORDER_BTN")
+        print("THIS IS LOCATOR", locator)
+        self.helper.click_input(locator)

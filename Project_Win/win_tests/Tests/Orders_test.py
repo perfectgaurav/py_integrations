@@ -32,7 +32,8 @@ class TestOrder:
     @AllureReport.allure_step_logger('Creating a new order')
     @allure.description("This test method creates a new order.")
     @allure.title("Create Order Test")
-    @pytest.mark.parametrize("name, quantity", TestDataProvider().credentials('CreateOrder'))
-    def test_create_order(self, orders_page, delete_page, name, quantity):
+    @pytest.mark.parametrize("name, quantity,new_name", TestDataProvider().credentials('CreateOrder'))
+    def test_create_order(self, orders_page, delete_page, name, quantity,new_name):
         orders_page.create_order(name, quantity)
+        orders_page.edit_order(new_name)
         delete_page.delete_orders()

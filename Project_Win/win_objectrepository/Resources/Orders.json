@@ -13,6 +13,12 @@
         "ElementProperty": {
           "title": "New Order",
           "control_type": "Button"
+        }},
+        {
+        "NameOfElement": "EDIT_ORDER_BTN",
+        "ElementProperty": {
+          "title": "Edit Order",
+          "control_type": "Button"
         }
       },
       {
@@ -33,6 +39,12 @@
         "NameOfElement": "MASTERCARD_RADIO_BTN",
         "ElementProperty": {
           "title": "MasterCard",
+          "control_type": "RadioButton"
+        }
+      },{
+        "NameOfElement": "Visa_RADIO_BTN",
+        "ElementProperty": {
+          "title": "Visa",
           "control_type": "RadioButton"
         }
       },
