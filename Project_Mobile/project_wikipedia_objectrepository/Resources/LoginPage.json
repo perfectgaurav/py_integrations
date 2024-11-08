@@ -1,0 +1,78 @@
+{
+  "Modules": {
+    "Element": [
+      {
+        "NameOfElement": "SkipButton",
+        "ElementProperty": {
+          "Type": "id",
+          "Value": "org.wikipedia:id/fragment_onboarding_skip_button"
+        }
+      },
+      {
+        "NameOfElement": "Options",
+        "ElementProperty": {
+          "Type": "id",
+          "Value": "org.wikipedia:id/nav_more_container"
+        }
+      },
+      {
+        "NameOfElement": "LoginTab",
+        "ElementProperty": {
+          "Type": "id",
+          "Value": "org.wikipedia:id/main_drawer_login_button"
+        }
+      },
+      {
+        "NameOfElement": "CreateAccountLoginTab",
+        "ElementProperty": {
+          "Type": "id",
+          "Value": "org.wikipedia:id/create_account_login_button"
+        }
+      },
+      {
+        "NameOfElement": "UserNameField",
+        "ElementProperty": {
+          "Type": "xpath",
+          "Value": "//*[@text='Username']"
+        }
+      },
+      {
+        "NameOfElement": "PasswordField",
+        "ElementProperty": {
+          "Type": "xpath",
+          "Value": "//*[@text='Password']"
+        }
+      },
+      {
+        "NameOfElement": "SubmitButton",
+        "ElementProperty": {
+          "Type": "id",
+          "Value": "org.wikipedia:id/login_button"
+        }
+      },
+      {
+        "NameOfElement": "DialogCheckBox",
+        "ElementProperty": {
+          "Type": "id",
+          "Value": "org.wikipedia:id/dialog_checkbox"
+        }
+      },
+      {
+        "NameOfElement": "NoThanksButton",
+        "ElementProperty": {
+          "Type": "xpath",
+          "Value": "//*[@text='NO THANKS']"
+        }
+      },
+      {
+        "NameOfElement": "LogoutButton",
+        "ElementProperty": {
+          "Type": "xpath",
+          "Value": "//*[@text='LOG OUT']"
+        }
+      }
+    ],
+    "_xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+    "_xsi:type": "Modules"
+  }
+}

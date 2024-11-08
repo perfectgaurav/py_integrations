@@ -1,0 +1,34 @@
+{
+  "Modules": {
+    "Element": [
+      {
+        "NameOfElement": "SkipButton",
+        "ElementProperty": {
+          "Type": "id",
+          "Value": "org.wikipedia:id/fragment_onboarding_skip_button"
+        }
+      },
+      {
+        "NameOfElement": "TextBoxContainer",
+        "ElementProperty": {
+          "Type": "id",
+          "Value": "org.wikipedia:id/search_container"
+        }
+      },
+      {
+        "NameOfElement": "InputBox",
+        "ElementProperty": {
+          "Type": "id",
+          "Value": "org.wikipedia:id/search_src_text"
+        }
+      },
+      {
+        "NameOfElement": "FirstPage",
+        "ElementProperty": {
+          "Type": "xpath",
+          "Value": "(//android.widget.TextView[contains(@resource-id, 'page_list_item_title')])[1]"
+        }
+      }
+    ]
+  }
+}
