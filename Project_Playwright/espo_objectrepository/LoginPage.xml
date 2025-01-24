@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Modules>
+  <Element>
+    <NameOfElement>UserNameTextBox</NameOfElement>
+    <ElementProperty>
+      <Type>xpath</Type>
+      <Value>//input[@name='username']</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>PasswordTextBox</NameOfElement>
+    <ElementProperty>
+      <Type>xpath</Type>
+      <Value>input[name='password']</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>LoginButton</NameOfElement>
+    <ElementProperty>
+      <Type>xpath</Type>
+      <Value>//button[@id='btn-login']</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>NavigationMenu</NameOfElement>
+    <ElementProperty>
+      <Type>id</Type>
+      <Value>nav-menu-dropdown</Value>
+    </ElementProperty>
+  </Element>
+  <Element>
+    <NameOfElement>LogoutLink</NameOfElement>
+    <ElementProperty>
+      <Type>xpath</Type>
+      <Value>//a[@href='#logout']</Value>
+    </ElementProperty>
+  </Element>
+</Modules>
