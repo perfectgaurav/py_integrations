@@ -4,10 +4,11 @@ class WikiConfig:
 
         # Configuration for Android native application testing
         self.platform_name = "Android"  # Platform on which the app is running
-        self.device_name = "emulator-5554"  # Unique identifier for the Android device
+        self.device_name = "Android"  # Unique identifier for the Android device
         self.app = "project_wikipedia_test\\resources\\wikiLatest.apk"  # Path to the APK file of the Wikipedia app
         self.app_package = "org.wikipedia"  # Package name of the Wikipedia app
         self.app_activity = "org.wikipedia.main.MainActivity"  # Main activity of the Wikipedia app
         self.automation_name = "UiAutomator2"  # Automation engine used for testing
-        self.platform_version = "11"  # Version of the Android OS
+        self.platform_version = "16"  # Version of the Android OS
         self.no_reset = False  # Do not reset the app state between sessions
+1
