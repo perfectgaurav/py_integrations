@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Modules>
+   <Element>
+      <NameOfElement>username</NameOfElement>
+      <ElementProperty>
+         <Type>id</Type>
+         <Value>username</Value>
+      </ElementProperty>
+   </Element>
+   <Element>
+      <NameOfElement>password</NameOfElement>
+      <ElementProperty>
+         <Type>id</Type>
+         <Value>password</Value>
+      </ElementProperty>
+   </Element>
+   <Element>
+      <NameOfElement>login</NameOfElement>
+      <ElementProperty>
+         <Type>id</Type>
+         <Value>login</Value>
+      </ElementProperty>
+   </Element>
+   <Element>
+      <NameOfElement>accountDropdown</NameOfElement>
+      <ElementProperty>
+         <Type>xpath</Type>
+         <Value>/html/body/div[1]/div[2]/nav/div/div[2]/ul/li[3]</Value>
+      </ElementProperty>
+   </Element>
+   <Element>
+      <NameOfElement>usernameHolder</NameOfElement>
+      <ElementProperty>
+         <Type>xpath</Type>
+         <Value>/html/body/div[1]/div[2]/nav/div/div[2]/ul/li[3]/div/a[1]</Value>
+      </ElementProperty>
+   </Element>
+</Modules>
+
