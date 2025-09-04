@@ -1,0 +1,41 @@
+{
+  "Modules": {
+    "Element": [
+      {
+        "NameOfElement": "username",
+        "ElementProperty": {
+          "Type": "id",
+          "Value": "username"
+        }
+      },
+      {
+        "NameOfElement": "password",
+        "ElementProperty": {
+          "Type": "id",
+          "Value": "password"
+        }
+      },
+      {
+        "NameOfElement": "login",
+        "ElementProperty": {
+          "Type": "id",
+          "Value": "login"
+        }
+      },
+      {
+        "NameOfElement": "accountDropdown",
+        "ElementProperty": {
+          "Type": "xpath",
+          "Value": "/html/body/div[1]/div[2]/nav/div/div[2]/ul/li[3]"
+        }
+      },
+      {
+        "NameOfElement": "usernameHolder",
+        "ElementProperty": {
+          "Type": "xpath",
+          "Value": "/html/body/div[1]/div[2]/nav/div/div[2]/ul/li[3]/div/a[1]"
+        }
+      }
+    ]
+  }
+}
