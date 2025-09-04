@@ -3,8 +3,8 @@ class EspoConfig:
         # Initialize configuration parameters
         self.username = "admin"
         self.password = "Nagarro@123"
-        self.invalid_password = "123456"
-        self.application_url = "http://10.127.129.52/espocrm/"
+        self.invalid_password = "50497519"
+        self.application_url = "https://testespo.espocloud.com"
         self.initiate_browser = "CHROME"
         self.page_title = "EspoCRM"
         self.edit_test = 'Mona Mary'

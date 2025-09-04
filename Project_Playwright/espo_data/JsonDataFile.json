@@ -1,0 +1,44 @@
+{
+  "verifyLogin": [
+    {
+  "Username": "admin",
+  "Password": "50497519",
+  "PageTitle": "EspoCRM"
+    },
+    {
+      "Username": "admin",
+      "Password": "nagarro",
+      "PageTitle": "EspoCRM"
+    }
+    ],
+  "invalidCredentials": [
+    {
+  "Username": "admin",
+  "Password": "50497519"
+    }
+    ],
+  "verifySearchTextOnAccounts": [
+    {
+      "Username": "admin",
+      "Password": "50497519",
+      "Account": "Mona Mary"
+    }
+  ],
+  "verifyEditedWebsiteUrlForUserAccount": [
+    {
+      "Username": "admin",
+      "Password": "50497519",
+      "website": "http://nagarro.com"
+    }
+  ],
+  "updateDetailsOnOverview": [
+    {
+      "Username": "admin",
+      "Password": "50497519",
+      "Account": "Mona Mary",
+      "Address": "Plot 13 Gurgaon",
+      "phone": "9868605314",
+      "website": "http://abcde.com"
+    }
+  ]
+}
