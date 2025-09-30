@@ -1,11 +1,12 @@
 import allure
 import pytest
-from Client.client_api.api.ApiUtil import ApiUtil
 from Core.utilities.AssertUtil import *
-from Project_API.api_espo_pom_tests.EspoPOMTestBase import EspoTestBase
-from Project_API.api_espo_keywords.AccountKeywords import AccountKeywords
-from Project_API.api_espo_keywords.model.Account import Account
+from Client.client_api.api.ApiUtil import ApiUtil
 from Reporter.allure_reporter.allure_report import AllureReporter
+
+from Project_Playwright_Api.api_espo_keywords.AccountKeywords import AccountKeywords
+from Project_Playwright_Api.api_espo_keywords.model.Account import Account
+from Project_Playwright_Api.api_espo_pom_tests.EspoPOMTestBase import EspoTestBase
 
 
 @pytest.fixture(autouse=True)
@@ -16,7 +17,7 @@ def setup_teardown():
 
 @pytest.fixture(autouse=True)
 def account_data():
-    return Account("Kaushik", "Kaushik@example.com", "+91 91899989878", "www.example.com")
+    return Account("JohnJacobs", "JohnJacobs@gail.com", "+11111111109", "www.JohnJacobs.com")
 
 
 @pytest.fixture(autouse=True)
@@ -43,6 +44,7 @@ def account_deletion(account_keywords, account_data):
 
 
 class TestPostAccount:
+
     @allure.severity(allure.severity_level.CRITICAL)
     @AllureReport.allure_step_logger("Test: Creation of a new Account")
     def test_post_account(self, account_keywords, account_data):
@@ -51,4 +53,4 @@ class TestPostAccount:
         account_id = created_account.get("id")
         set_account_id(account_data, account_id)
         assert_not_null(response)
-        account_keywords.delete_account(account_data).get_status_code()
+        account_keywords.delete_account(account_data)

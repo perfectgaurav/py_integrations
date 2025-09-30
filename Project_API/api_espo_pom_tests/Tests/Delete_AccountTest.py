@@ -16,7 +16,7 @@ def setup_teardown():
 
 @pytest.fixture(autouse=True)
 def account_data():
-    return Account("Gaurav", "initial@example.com", "+91 91899989878", "www.example.com")
+    return Account("Gaurav", "initial@example.com", "+11111111109", "www.example.com")
 
 
 @pytest.fixture(autouse=True)
